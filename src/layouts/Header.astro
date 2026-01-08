@@ -1,0 +1,58 @@
+---
+import astroLogo from '../assets/astro.svg';
+---
+<div id="header">
+    <div class="fixed z-50 w-full h-10 bg-white text-neutral-700 px-10 flex items-center justify-between shadow-xs">
+        <button id="hambaga" class="group flex flex-col justify-around p-1 h-6 w-6 cursor-pointer">
+            <div class="w-full h-0.5 rounded bg-neutral-600"/>
+            <div class="w-3/4 group-hover:w-full h-0.5 rounded bg-neutral-600 duration-300"/>
+            <div class="w-1/2 group-hover:w-full h-0.5 rounded bg-neutral-600 duration-300"/>
+        </button>
+        <a href="https://astro.build">
+            <img src={astroLogo.src} width="115" height="48" alt="Astro Homepage" />
+        </a>
+    </div>
+
+    <div id="menuu" class="fixed top-10 translate-y-[-150%] left-0 w-50 h-[50%] py-10 px-4 pl-10 bg-linear-to-b from-white to-transparent flex flex-col gap-2 duration-500" style="display: flex;">
+        <span class="menu-items left-0 translate-x-[-100%] duration-400">about?</span>
+        <span class="menu-items left-0 translate-x-[-100%] duration-400">whattf</span>
+    </div>
+</div>
+
+<script>
+    const header = document.getElementById('header');
+    const hambaga = document.getElementById('hambaga');
+    const menu = document.getElementById('menuu');
+
+
+    if (hambaga && menu && header) {
+        const items = menu.getElementsByClassName('menu-items');
+
+        const openMenu = () => {
+            menu.style.translate = '0';
+            Array.from(items).forEach((item, index) => {
+                (item as HTMLElement).style.translate = '0';
+                (item as HTMLElement).style.transitionDelay = `${200 + (index + 1) * 100}ms`;
+            });
+        }
+        const closeMenu = () => {
+            menu.style.translate = '0 -150%';
+            Array.from(items).forEach((item) => {
+                (item as HTMLElement).style.translate = '-100%';
+            });
+        }
+
+        hambaga.addEventListener('click', () => {
+            hambaga.classList.toggle('clicked');
+
+            if (hambaga.classList.contains('clicked')) openMenu();
+            else closeMenu();
+        });
+
+        window.addEventListener('click', (e: MouseEvent) => {
+            if (!header.contains(e.target as Node)) {
+                closeMenu();
+                hambaga.classList.remove('clicked');}
+        });
+    }
+</script>
