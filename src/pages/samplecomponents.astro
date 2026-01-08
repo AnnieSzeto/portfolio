@@ -1,9 +1,14 @@
 ---
+import Divider from "../components/divider.astro";
+import InfiniteScrolling from "../components/InfiniteScrolling.astro";
+import Layout from "../layouts/Layout.astro";
 ---
 
-<div class="flex flex-col">
-    <h1>Sample Component Ideas</h1>
-    <ul>
+<Layout>
+  <div class="flex flex-col px-40 py-20 gap-10">
+    <section class="flex flex-col gap-4">
+      <h1 class="text-lg font-bold">Sample Component Ideas</h1>
+      <ul>
         <div class="font-bold">generated</div>
         <li>Interactive Form Component</li>
         <li>Dynamic List with Filtering</li>
@@ -17,9 +22,25 @@
         <li>Search Bar with Suggestions</li>
         <div class="font-bold">original</div>
         <li>css game?</li>
-        <li>want to try my own on a iframe injection that is injecting sth i did before</li>
+        <li>
+          want to try my own on a iframe injection that is injecting sth i did
+          before
+        </li>
         <li>gmaps demonstration like with the flatsharing</li>
         <li>carousel esque thing with the intersection observer</li>
-    </ul>
-    <h2>General formatting</h2>
-</div>
+        <li>infinite scrolling css logo thing -see the link ilina sent b4</li>
+      </ul>
+    </section>
+    <section class="flex flex-col gap-4">
+      <h1 class="text-lg font-bold">General formatting</h1>
+      <ul>
+        <li>fade in and out when scrolling</li>
+        <li>the bg image where it scrolls slower</li>
+      </ul>
+    </section>
+  </div>
+  <Divider />
+  <div class="flex p-30 border">
+    <InfiniteScrolling />
+  </div>
+</Layout>

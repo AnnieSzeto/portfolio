@@ -2,20 +2,20 @@
 import astroLogo from '../assets/astro.svg';
 ---
 <div id="header">
-    <div class="fixed z-50 w-full h-10 bg-white text-neutral-700 px-10 flex items-center justify-between shadow-xs">
+    <div class="fixed z-50 w-full h-10 bg-white text-neutral-700 px-10 flex items-center justify-between shadow-sm">
         <button id="hambaga" class="group flex flex-col justify-around p-1 h-6 w-6 cursor-pointer">
             <div class="w-full h-0.5 rounded bg-neutral-600"/>
             <div class="w-3/4 group-hover:w-full h-0.5 rounded bg-neutral-600 duration-300"/>
             <div class="w-1/2 group-hover:w-full h-0.5 rounded bg-neutral-600 duration-300"/>
         </button>
-        <a href="https://astro.build">
+        <a href="/">
             <img src={astroLogo.src} width="115" height="48" alt="Astro Homepage" />
         </a>
     </div>
 
-    <div id="menuu" class="fixed top-10 translate-y-[-150%] left-0 w-50 h-[50%] py-10 px-4 pl-10 bg-linear-to-b from-white to-transparent flex flex-col gap-2 duration-500" style="display: flex;">
-        <span class="menu-items left-0 translate-x-[-100%] duration-400">about?</span>
-        <span class="menu-items left-0 translate-x-[-100%] duration-400">whattf</span>
+    <div id="menuu" class="fixed top-10 translate-y-[-150%] left-0 w-100 h-[50%] py-10 px-4 pl-10 bg-linear-to-b from-white to-transparent flex flex-col gap-2 duration-500" style="display: flex;">
+        <li class="menu-items left-0 translate-x-[-100%] duration-400"><a href="/samplecomponents">Sample Components</a></li>
+        <li class="menu-items left-0 translate-x-[-100%] duration-400">whattf</li>
     </div>
 </div>
 
@@ -32,7 +32,7 @@ import astroLogo from '../assets/astro.svg';
             menu.style.translate = '0';
             Array.from(items).forEach((item, index) => {
                 (item as HTMLElement).style.translate = '0';
-                (item as HTMLElement).style.transitionDelay = `${200 + (index + 1) * 100}ms`;
+                (item as HTMLElement).style.transitionDelay = `${150 + (index + 1) * 150}ms`;
             });
         }
         const closeMenu = () => {
