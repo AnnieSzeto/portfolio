@@ -1,0 +1,17 @@
+---
+import Icon from "../../utility/Icon.astro";
+interface InfScrollItemProps {
+    icon: string;
+    text: string;
+}
+const { icon, text } = Astro.props as InfScrollItemProps
+---
+
+<li>
+    <div class="item">
+        <div class="item__icon">
+            <Icon icon={icon} />
+        </div>
+        <div class="item__text">{text}</div>
+    </div>
+</li>

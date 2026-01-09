@@ -1,0 +1,69 @@
+---
+import "./InfiniteScrolling.css";
+import Icon from "../../utility/Icon.astro";
+import InfiniteScrollingItem from "./InfiniteScrollingItem.astro";
+
+const items = [
+    {icon: "at", text: "jh3yy"},
+    {icon: "alchemy", text: "Creative"},
+    {icon: "bolt", text: "Performant"},
+    {icon: "bookmark", text: "Bookmark"},
+    {icon: "bubble", text: "Share"},
+    {icon: "htmltag", text: "CSS!"},
+    {icon: "monitor", text: "Responsive"},
+    {icon: "dollarsign", text: "Profit"},
+    {icon: "heart", text: "Like"},
+    {icon: "mouse", text: "Hover"},
+    {icon: "gift", text: "Gift"},
+    {icon: "gear", text: "Configurable"}
+]
+---
+
+<div id="inf-scroll-base" class="w-full relative">
+    <label for="theme">
+        <span class="sr-only">Toggle Theme</span>
+        <input class="sr-only" type="checkbox" id="theme" />
+        <Icon icon="moon" />
+    </label>
+
+    <div class="controls">
+        <label for="dimension">3D</label>
+        <input type="checkbox" id="dimension" checked />
+        <label for="overflow">Overflow</label>
+        <input type="checkbox" id="overflow" />
+        <label for="speed">Speed (s)</label>
+        <input type="range" min="2" step="1" max="20" value="10" id="speed" />
+    </div>
+    <div class="w-full px-2">
+        <article class="inf-scroll-article">
+            <div class="inf-scroll-header">
+                <h2>
+                    <span>CSS</span>
+                    <span>Masters</span>
+                </h2>
+            </div>
+            <div class="window">
+                <div class="scene">
+                    <ul class="grid">
+                        {items.map((item)=>
+                            <InfiniteScrollingItem icon={item.icon} text={item.text} />
+                        )}
+                    </ul>
+                </div>
+            </div>
+        </article>
+    </div>
+</div>
+
+<script>
+    const ranger = document.querySelector("#speed") as HTMLInputElement;
+    if (ranger) {
+        const speedUpdate = () => {
+            document.documentElement.style.setProperty(
+                "--speed",
+                `${ranger.value}s`
+            );
+        };
+        ranger.addEventListener("input", speedUpdate);
+    }
+</script>
