@@ -2,7 +2,8 @@
 import "../styles/global.css";
 import Header from "./Header.astro";
 import background from '../assets/background.svg';
-import Icon from "../utility/Icon.astro";
+import Icon from "../utils/Icon.astro";
+import Theme from "./Theme";
 ---
 
 <!doctype html>
@@ -13,6 +14,14 @@ import Icon from "../utility/Icon.astro";
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Portfolio</title>
+		<script is:inline>
+        const isDark = localStorage.getItem('theme') === 'dark' || 
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        
+        if (isDark) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
 	</head>
 	<body>
 		<Header title="Home" />
@@ -23,11 +32,7 @@ import Icon from "../utility/Icon.astro";
 			<slot />
 		</main>
 		<footer>
-			<label for="theme">
-				<span class="sr-only">Toggle Theme</span>
-				<input class="sr-only" type="checkbox" id="theme" />
-				<Icon icon="sun-moon" />
-			</label>
+			<Theme client:load/>
 		</footer>
 	</body>
 </html>

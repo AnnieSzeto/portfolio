@@ -81,6 +81,11 @@ const Icon: React.FC<IconProps> = ({icon, title, aria=true, ...restProps}) => {
         ...restProps 
     };
 
+    if ('class' in svgAttributes) {
+        svgAttributes.className = svgAttributes.class;
+        delete svgAttributes.class;
+    }
+
     return <svg
         {...svgAttributes}
         aria-hidden={ariaHidden}

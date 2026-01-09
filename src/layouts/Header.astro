@@ -1,5 +1,5 @@
 ---
-import Icon from '../utility/Icon.astro';
+import Icon from '../utils/Icon.astro';
 ---
 <header id="header">
     <div id="fixed-header" class="fixed z-50 w-full h-10 bg-white text-neutral-700 px-10 flex items-center justify-between shadow-sm">
@@ -13,9 +13,17 @@ import Icon from '../utility/Icon.astro';
         </a>
     </div>
 
-    <div id="menuu" class="fixed top-10 translate-y-[-150%] left-0 w-100 h-[50%] py-10 px-4 pl-10 bg-linear-to-b from-white to-transparent flex flex-col gap-2 duration-500" style="display: flex;">
-        <li class="menu-items left-0 translate-x-[-100%] duration-400"><a href="/samplecomponents">Sample Components</a></li>
-        <li class="menu-items left-0 translate-x-[-100%] duration-400">whattf</li>
+    <div id="menuu" class="fixed top-10 translate-y-[-150%] left-0 w-100 h-[50%] py-5 bg-linear-to-b from-white to-transparent flex flex-col duration-500" style="display: flex;">
+        <li class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer">
+            <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group">
+                <a class="group-hover:text-shadow-lg" href="/samplecomponents">Sample Components</a>
+            </div>
+        </li>
+        <li class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer">
+            <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group">
+                <a class="group-hover:text-shadow-lg" href="/">Haaaaah??</a>
+            </div>
+        </li>
     </div>
 </header>
 

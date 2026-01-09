@@ -4,6 +4,7 @@
     box-sizing: border-box;
     font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
         "Lucida Sans", Arial, sans-serif;
+    @apply duration-300;
 }
 
 html, body, main {
@@ -33,17 +34,25 @@ html, body, main {
     opacity: 1;
 }
 
-body:has(#theme:checked) {
+.dark body {
     #hambaga *{
         @apply bg-neutral-100
     }
 
     #fixed-header {
-        @apply bg-black text-neutral-100
+        @apply bg-black text-neutral-100 shadow-slate-700/50
     }
 
     #background {
         @apply bg-zinc-800
+    }
+
+    #menuu {
+        @apply from-black
+    }
+
+    #menuu a{
+        @apply text-shadow-slate-700
     }
 
     * {
