@@ -2,5 +2,51 @@
 
 * {
     box-sizing: border-box;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
+    font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+        "Lucida Sans", Arial, sans-serif;
+}
+
+html, body, main {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+
+[for="theme"] {
+    width: 48px;
+    aspect-ratio: 1;
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+}
+
+[for="theme"] svg {
+    width: 75%;
+}
+#theme + svg path:first-of-type,
+#theme:checked + svg path:last-of-type {
+    opacity: 0;
+}
+#theme:checked + svg path:first-of-type {
+    opacity: 1;
+}
+
+body:has(#theme:checked) {
+    #hambaga *{
+        @apply bg-neutral-100
+    }
+
+    #fixed-header {
+        @apply bg-black text-neutral-100
+    }
+
+    #background {
+        @apply bg-zinc-800
+    }
+
+    * {
+        @apply text-slate-200
+    }
 }

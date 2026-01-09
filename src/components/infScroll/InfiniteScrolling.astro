@@ -1,6 +1,5 @@
 ---
 import "./InfiniteScrolling.css";
-import Icon from "../../utility/Icon.astro";
 import InfiniteScrollingItem from "./InfiniteScrollingItem.astro";
 
 const items = [
@@ -20,12 +19,6 @@ const items = [
 ---
 
 <div id="inf-scroll-base" class="w-full relative">
-    <label for="theme">
-        <span class="sr-only">Toggle Theme</span>
-        <input class="sr-only" type="checkbox" id="theme" />
-        <Icon icon="moon" />
-    </label>
-
     <div class="controls">
         <label for="dimension">3D</label>
         <input type="checkbox" id="dimension" checked />

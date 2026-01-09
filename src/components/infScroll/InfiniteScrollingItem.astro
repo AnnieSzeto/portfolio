@@ -7,11 +7,11 @@ interface InfScrollItemProps {
 const { icon, text } = Astro.props as InfScrollItemProps
 ---
 
-<li>
-    <div class="item">
-        <div class="item__icon">
+<li class="inf-scroll-item">
+    <div class="item flex items-center justify-start h-full w-full p-2 gap-1 bg-white rounded-md text-slate-800 cursor-pointer border border-slate-100">
+        <div class="inf-scroll-item-icon w-6 text-slate-500">
             <Icon icon={icon} />
         </div>
-        <div class="item__text">{text}</div>
+        <div class="flex-1 text-center">{text}</div>
     </div>
 </li>

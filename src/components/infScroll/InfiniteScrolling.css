@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 /* @font-face {
     font-family: "Geist Sans";
     src: url("https://assets.codepen.io/605876/GeistVF.ttf") format("truetype");
@@ -14,21 +16,27 @@
     --transition: 0.15s;
 }
 
-#inf-scroll-base:has(#theme:checked) :is(body, .controls, .item) {
+body:has(#theme:checked) :is(.controls, .item) {
     background-color: hsl(0 0% 10%);
     color: hsl(0 0% 100%);
     border-color: hsl(0 0% 25%);
 }
-#inf-scroll-base:has(#theme:checked) .inf-scroll-article {
+body:has(#theme:checked) .inf-scroll-article {
     background-color: hsl(0 0% 10%);
     color: hsl(0 0% 100%);
     border-color: hsl(0 0% 25%);
     box-shadow: 0 10px 20px -5px hsl(0 0% 0% / 0.5);
 }
-#inf-scroll-base:has(#theme:checked) .item {
+body:has(#theme:checked) .item {
     background-color: black;
+    color: white;
 }
-#inf-scroll-base:has(#theme:checked) li::before {
+
+body:has(#theme:checked) .inf-scroll-item-icon {
+    @apply text-slate-300
+}
+
+body:has(#theme:checked) .inf-scroll-item::before {
     background-color: black;
 }
 
@@ -111,7 +119,7 @@ h2 span:last-of-type {
     border-width: 0;
 }
 
-[for="theme"] {
+/* [for="theme"] {
     width: 48px;
     aspect-ratio: 1;
     position: fixed;
@@ -131,7 +139,7 @@ h2 span:last-of-type {
 }
 #theme:checked + svg path:first-of-type {
     opacity: 1;
-}
+} */
 
 .controls {
     display: grid;
@@ -216,13 +224,13 @@ input {
     --rotate: 1;
 }
 
-li {
+.inf-scroll-item {
     min-height: 60px;
     transform-style: preserve-3d;
     width: 100%;
     z-index: calc(1 + var(--active));
 }
-li::before {
+.inf-scroll-item::before {
     content: "";
     position: absolute;
     inset: 4px 4px -2px -2px;
@@ -239,7 +247,7 @@ li::before {
     box-shadow: 0 0 #0000, 0 0 #0000, var(--tw-shadow);
 }
 
-.grid:hover li {
+.grid:hover .inf-scroll-item {
     animation-play-state: paused;
 }
 
@@ -249,68 +257,46 @@ li::before {
 }
 
 .item {
-    align-items: center;
-    background: hsl(0 0% 100%);
-    border: 1px solid hsl(0 0% 90%);
-    color: hsl(0 0% 10%);
-    border-radius: 6px;
-    cursor: pointer;
-    display: flex;
-    gap: 1rem;
-    height: 100%;
-    justify-content: start;
-    overflow: hidden;
-    padding: 1.25rem;
-    text-align: center;
-    width: 100%;
     transition: transform var(--transition), scale var(--transition),
         background-color 0.25s, color 0.25s, border 0.25s, box-shadow 0.25s;
     scale: calc(1 + (var(--active, 0) * 0.05));
     transform: translate3d(0, 0, calc(var(--active, 0) * 24px));
 }
-.item__icon {
-    width: 24px;
-    color: rgb(124, 58, 237);
-}
-.item__text {
-    flex: 1;
-    text-align: center;
-}
 
-li:nth-of-type(1) {
+.inf-scroll-item:nth-of-type(1) {
     --index: 0;
 }
-li:nth-of-type(2) {
+.inf-scroll-item:nth-of-type(2) {
     --index: 0;
 }
-li:nth-of-type(3) {
+.inf-scroll-item:nth-of-type(3) {
     --index: 1;
 }
-li:nth-of-type(4) {
+.inf-scroll-item:nth-of-type(4) {
     --index: 1;
 }
-li:nth-of-type(5) {
+.inf-scroll-item:nth-of-type(5) {
     --index: 2;
 }
-li:nth-of-type(6) {
+.inf-scroll-item:nth-of-type(6) {
     --index: 2;
 }
-li:nth-of-type(7) {
+.inf-scroll-item:nth-of-type(7) {
     --index: 3;
 }
-li:nth-of-type(8) {
+.inf-scroll-item:nth-of-type(8) {
     --index: 3;
 }
-li:nth-of-type(9) {
+.inf-scroll-item:nth-of-type(9) {
     --index: 4;
 }
-li:nth-of-type(10) {
+.inf-scroll-item:nth-of-type(10) {
     --index: 4;
 }
-li:nth-of-type(11) {
+.inf-scroll-item:nth-of-type(11) {
     --index: 5;
 }
-li:nth-of-type(12) {
+.inf-scroll-item:nth-of-type(12) {
     --index: 5;
 }
 
@@ -328,44 +314,44 @@ li:nth-of-type(12) {
         grid-template-columns: 1fr;
     }
 
-    li:nth-of-type(1) {
+    .inf-scroll-item:nth-of-type(1) {
         --index: 0;
     }
-    li:nth-of-type(2) {
+    .inf-scroll-item:nth-of-type(2) {
         --index: 1;
     }
-    li:nth-of-type(3) {
+    .inf-scroll-item:nth-of-type(3) {
         --index: 2;
     }
-    li:nth-of-type(4) {
+    .inf-scroll-item:nth-of-type(4) {
         --index: 3;
     }
-    li:nth-of-type(5) {
+    .inf-scroll-item:nth-of-type(5) {
         --index: 4;
     }
-    li:nth-of-type(6) {
+    .inf-scroll-item:nth-of-type(6) {
         --index: 5;
     }
-    li:nth-of-type(7) {
+    .inf-scroll-item:nth-of-type(7) {
         --index: 6;
     }
-    li:nth-of-type(8) {
+    .inf-scroll-item:nth-of-type(8) {
         --index: 7;
     }
-    li:nth-of-type(9) {
+    .inf-scroll-item:nth-of-type(9) {
         --index: 8;
     }
-    li:nth-of-type(10) {
+    .inf-scroll-item:nth-of-type(10) {
         --index: 9;
     }
-    li:nth-of-type(11) {
+    .inf-scroll-item:nth-of-type(11) {
         --index: 10;
     }
-    li:nth-of-type(12) {
+    .inf-scroll-item:nth-of-type(12) {
         --index: 11;
     }
 
-    li {
+    .inf-scroll-item {
         --duration: calc(var(--speed) * 2);
         --delay: calc((var(--duration) / var(--count)) * (var(--index, 0) - 8));
     }
@@ -376,14 +362,14 @@ li:nth-of-type(12) {
         gap: 0 2rem;
     }
 
-    li {
+    .inf-scroll-item {
         --duration: calc(var(--speed) * 1);
         --delay: calc((var(--duration) / var(--count)) * (var(--index, 0) - 8));
         animation: slide var(--duration) var(--delay) infinite linear;
         translate: 0%
             calc(((var(--count) - var(--index)) + var(--inset, 0)) * 100%);
     }
-    li:hover {
+    .inf-scroll-item:hover {
         --active: 1;
     }
     @keyframes slide {
@@ -392,7 +378,7 @@ li:nth-of-type(12) {
         }
     }
     @container (width < 400px) {
-        li {
+        .inf-scroll-item {
             --duration: calc(var(--speed) * 2);
             --delay: calc(
                 (var(--duration) / var(--count)) * (var(--index, 0) - 8)
