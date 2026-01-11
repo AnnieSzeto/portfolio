@@ -1,77 +1,51 @@
 @import "tailwindcss";
 
-/* @font-face {
-    font-family: "Geist Sans";
-    src: url("https://assets.codepen.io/605876/GeistVF.ttf") format("truetype");
-} */
-
-*,
-*:after,
-*:before {
-    box-sizing: border-box;
-}
-
-#inf-scroll-base {
-    --speed: 10s;
-    --transition: 0.15s;
-}
-
-.dark body :is(.controls, .item) {
+/* dark theme */
+.dark :is(.controls, .item) {
     background-color: hsl(0 0% 10%);
     color: hsl(0 0% 100%);
     border-color: hsl(0 0% 25%);
 }
-.dark body .inf-scroll-article {
+.dark .inf-scroll-article {
     background-color: hsl(0 0% 10%);
     color: hsl(0 0% 100%);
     border-color: hsl(0 0% 25%);
     box-shadow: 0 10px 20px -5px hsl(0 0% 0% / 0.5);
 }
-.dark body .item {
+.dark .item {
     background-color: black;
     color: white;
 }
-
-.dark body .inf-scroll-item-icon {
+.dark .inf-scroll-item-icon {
     @apply text-slate-300
 }
-
-.dark body .inf-scroll-item::before {
+.dark .inf-scroll-article a {
+    background: linear-gradient(to right, black, oklch(33.079% 0.05805 234.96)) 0 0 / 200% 100%
+        no-repeat;
+}
+.dark .inf-scroll-item::before {
     background-color: black;
 }
 
+/* variables */
+#inf-scroll-base {
+    --speed: 10s;
+    --transition: 0.15s;
+}
+
 .inf-scroll-article {
-    padding: 2rem;
-    margin: 0 auto;
-    width: 100%;
-    box-shadow: 0 10px 20px -5px hsl(0 0% 50% / 0.5);
-    border: 1px solid hsl(0 0% 90%);
-    border-radius: 6px;
-    background: hsl(0 0% 100%);
-    resize: horizontal;
-    overflow: hidden;
-    max-width: min(calc(600px + 8rem), calc(100vw - 2rem));
-    min-width: 340px;
     container-type: inline-size;
     transition: background-color 0.25s, color 0.25s, border 0.25s,
         box-shadow 0.25s;
 }
-h2 {
-    display: flex;
-    gap: 0.25ch;
-    font-size: clamp(1.5rem, 4cqi + 1rem, 3rem);
-    font-weight: 160;
-    margin: 0;
-    grid-column: 1 / -1;
-}
 
 h2 span:last-of-type {
-    display: inline-block;
-    background: linear-gradient(to right, #9333ea, #db2777, #9333ea) 0 0 / 400%
+    /* display: inline-block; */
+    background: linear-gradient(to right, oklch(78.9% 0.154 211.53), oklch(62.3% 0.214 259.815), oklch(78.9% 0.154 211.53)) 0 0 / 400%
         100% no-repeat;
     background-clip: text;
     color: transparent;
-    animation: shade 4s infinite linear;
+    animation: 4s shade infinite linear;
 }
 
 @keyframes shade {
@@ -89,16 +63,8 @@ h2 span:last-of-type {
 }
 
 .inf-scroll-article a {
-    align-self: start;
-    text-decoration: none;
-    justify-self: end;
-    border-radius: 100px;
-    padding: 0.5rem 2rem;
-    border: 0;
-    color: hsl(0 0% 100%);
-    font-weight: 120;
     cursor: pointer;
-    background: linear-gradient(to right, #9333ea, #db2777) 0 0 / 200% 100%
+    background: linear-gradient(to right, white, oklch(92.472% 0.04658 228.246)) 0 0 / 200% 100%
         no-repeat;
     transition: background-position 0.15s;
 }
@@ -107,52 +73,18 @@ h2 span:last-of-type {
     background-position: 100% 0;
 }
 
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-}
-
-.controls {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.5rem;
-    padding: 1rem;
-    border: 1px solid hsl(0 0% 90%);
-    border-radius: 6px;
-    background: hsl(0 0% 100%);
-    position: relative;
-    top: 1rem;
-    width: fit-content;
-    z-index: 2;
-}
-
 label,
 input {
-    accent-color: #db2777;
+    accent-color: oklch(62.3% 0.214 259.815);
     cursor: pointer;
 }
 
-/*	border: 2px solid red;*/
-.window {
-    height: 250px;
+.scene {
     container-type: inline-size;
     transform-style: preserve-3d;
-    width: 100%;
     outline: 4px dashed transparent;
     transition: outline 0.5s;
-}
-
-.scene {
     --buff: 3rem;
-    height: 100%;
-    width: 100%;
     mask: linear-gradient(
             transparent,
             white var(--buff) calc(100% - var(--buff)),
@@ -169,11 +101,10 @@ input {
 
 #inf-scroll-base:has(#overflow:checked) .scene {
     mask: unset;
+    outline: 4px dashed oklch(78.9% 0.154 211.53);
 }
-#inf-scroll-base:has(#overflow:checked) .window {
-    outline: 4px dashed #db2777;
-}
-#inf-scroll-base:has(#overflow:checked) .header {
+
+#inf-scroll-base:has(#overflow:checked) .inf-scroll-header {
     opacity: 0.2;
 }
 
@@ -203,11 +134,10 @@ input {
 }
 
 .inf-scroll-item {
-    min-height: 60px;
     transform-style: preserve-3d;
-    width: 100%;
     z-index: calc(1 + var(--active));
 }
+
 .inf-scroll-item::before {
     content: "";
     position: absolute;

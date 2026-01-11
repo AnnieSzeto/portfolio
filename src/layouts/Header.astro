@@ -1,7 +1,7 @@
 ---
 import Icon from '../utils/Icon.astro';
 ---
-<header id="header">
+<header id="header" class="z-99">
     <div id="fixed-header" class="fixed z-50 w-full h-10 bg-white text-neutral-700 px-10 flex items-center justify-between shadow-sm">
         <button id="hambaga" class="group flex flex-col justify-around p-1 h-6 w-6 cursor-pointer">
             <div class="w-full h-0.5 rounded bg-neutral-600"/>
@@ -13,7 +13,7 @@ import Icon from '../utils/Icon.astro';
         </a>
     </div>
 
-    <div id="menuu" class="fixed top-10 translate-y-[-150%] left-0 w-100 h-[50%] py-5 bg-linear-to-b from-white to-transparent flex flex-col duration-500" style="display: flex;">
+    <div id="menuu" class="fixed z-49 top-10 translate-y-[-150%] left-0 w-100 h-[50%] py-5 bg-linear-to-b from-white to-transparent flex flex-col duration-500" style="display: flex;">
         <li class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer">
             <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group">
                 <a class="group-hover:text-shadow-lg" href="/samplecomponents">Sample Components</a>
@@ -40,7 +40,7 @@ import Icon from '../utils/Icon.astro';
             menu.style.translate = '0';
             Array.from(items).forEach((item, index) => {
                 (item as HTMLElement).style.translate = '0';
-                (item as HTMLElement).style.transitionDelay = `${150 + (index + 1) * 150}ms`;
+                (item as HTMLElement).style.transitionDelay = `${100 + (index + 1) * 150}ms`;
             });
         }
         const closeMenu = () => {

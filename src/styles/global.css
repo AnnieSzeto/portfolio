@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* @font-face {
+    font-family: "Geist Sans";
+    src: url("https://assets.codepen.io/605876/GeistVF.ttf") format("truetype");
+} */
+
 * {
     box-sizing: border-box;
     font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
@@ -13,19 +18,18 @@ html, body, main {
     height: 100%;
 }
 
-[for="theme"] {
-    width: 48px;
-    aspect-ratio: 1;
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    display: grid;
-    place-items: center;
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
 }
 
-[for="theme"] svg {
-    width: 75%;
-}
 #theme + svg path:first-of-type,
 #theme:checked + svg path:last-of-type {
     opacity: 0;
@@ -33,7 +37,6 @@ html, body, main {
 #theme:checked + svg path:first-of-type {
     opacity: 1;
 }
-
 .dark body {
     #hambaga *{
         @apply bg-neutral-100
@@ -48,7 +51,7 @@ html, body, main {
     }
 
     #menuu {
-        @apply from-black
+        @apply from-neutral-950
     }
 
     #menuu a{

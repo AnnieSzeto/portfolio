@@ -10,6 +10,9 @@ const Theme: React.FC = () => {
             (!localStorage.getItem("theme") &&
                 window.matchMedia("(prefers-color-scheme: dark)").matches);
         setDark(isDark);
+        window
+            .matchMedia("(prefers-color-scheme: dark)")
+            .addEventListener("change", toggleTheme);
     }, []);
 
     const toggleTheme = () => {
@@ -20,7 +23,7 @@ const Theme: React.FC = () => {
     };
 
     return (
-        <label htmlFor="theme" className="cursor-pointer">
+        <label htmlFor="theme" className="fixed bottom-4 right-4 cursor-pointer">
             <span className="sr-only">Toggle Theme</span>
             <input
                 className="sr-only"
@@ -29,7 +32,7 @@ const Theme: React.FC = () => {
                 checked={dark}
                 onChange={toggleTheme}
             />
-            <Icon icon="sun-moon" />
+            <Icon icon="sun-moon" class="w-8"/>
         </label>
     );
 };

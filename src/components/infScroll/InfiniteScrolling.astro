@@ -3,46 +3,67 @@ import "./InfiniteScrolling.css";
 import InfiniteScrollingItem from "./InfiniteScrollingItem.astro";
 
 const items = [
-    {icon: "at", text: "jh3yy"},
-    {icon: "alchemy", text: "Creative"},
-    {icon: "bolt", text: "Performant"},
-    {icon: "bookmark", text: "Bookmark"},
-    {icon: "bubble", text: "Share"},
-    {icon: "htmltag", text: "CSS!"},
-    {icon: "monitor", text: "Responsive"},
-    {icon: "dollarsign", text: "Profit"},
-    {icon: "heart", text: "Like"},
-    {icon: "mouse", text: "Hover"},
-    {icon: "gift", text: "Gift"},
-    {icon: "gear", text: "Configurable"}
-]
+    { icon: "at", text: "jh3yy" },
+    { icon: "alchemy", text: "Creative" },
+    { icon: "bolt", text: "Performant" },
+    { icon: "bookmark", text: "Bookmark" },
+    { icon: "bubble", text: "Share" },
+    { icon: "htmltag", text: "CSS!" },
+    { icon: "monitor", text: "Responsive" },
+    { icon: "dollarsign", text: "Profit" },
+    { icon: "heart", text: "Like" },
+    { icon: "mouse", text: "Hover" },
+    { icon: "gift", text: "Gift" },
+    { icon: "gear", text: "Configurable" },
+];
+
+
+const 
 ---
 
-<div id="inf-scroll-base" class="w-full relative">
-    <div class="controls">
-        <label for="dimension">3D</label>
-        <input type="checkbox" id="dimension" checked />
-        <label for="overflow">Overflow</label>
-        <input type="checkbox" id="overflow" />
-        <label for="speed">Speed (s)</label>
-        <input type="range" min="2" step="1" max="20" value="10" id="speed" />
+<div id="inf-scroll-base" class="w-full relative mt-10 mb-40 flex flex-col gap-4">
+    <div class="controls bg-white rounded-md w-full min-w-100 max-w-200 p-5 px-10 mx-auto flex justify-between">
+        <div class="flex justify-center items-center gap-3">
+            <label for="dimension">3D</label>
+            <input type="checkbox" id="dimension" checked />
+        </div>
+        <div class="flex justify-center items-center gap-3">
+            <label for="overflow">Overflow</label>
+            <input type="checkbox" id="overflow" />
+        </div>
+        <div class="flex justify-center items-center gap-3">
+            <label for="speed">Speed (s)</label>
+            <input
+                type="range"
+                min="2"
+                step="1"
+                max="20"
+                value="10"
+                id="speed"
+            />
+        </div>
     </div>
-    <div class="w-full px-2">
-        <article class="inf-scroll-article">
+    <div class="w-full px-10">
+        <article
+            class="inf-scroll-article p-10 overflow-hidden mx-auto w-full min-w-100 max-w-200 shadow-lg border border-neutral-50 bg-white rounded-md"
+        >
             <div class="inf-scroll-header">
-                <h2>
+                <h2 class="text-4xl">
                     <span>CSS</span>
                     <span>Masters</span>
                 </h2>
             </div>
-            <div class="window">
-                <div class="scene">
-                    <ul class="grid">
-                        {items.map((item)=>
-                            <InfiniteScrollingItem icon={item.icon} text={item.text} />
-                        )}
-                    </ul>
-                </div>
+            <div class="scene h-65 w-full">
+                <ul class="grid">
+                    {
+                        items.map((item) => (
+                            <InfiniteScrollingItem
+                                icon={item.icon}
+                                text={item.text}
+                            />
+                        ))
+                    }
+                </ul>
             </div>
         </article>
     </div>
@@ -50,12 +71,11 @@ const items = [
 
 <script>
     const ranger = document.querySelector("#speed") as HTMLInputElement;
-    if (ranger) {
+    const base = document.querySelector("#inf-scroll-base") as HTMLElement;
+
+    if (ranger && base) {
         const speedUpdate = () => {
-            document.documentElement.style.setProperty(
-                "--speed",
-                `${ranger.value}s`
-            );
+            base.style.setProperty("--speed", `${ranger.value}s`);
         };
         ranger.addEventListener("input", speedUpdate);
     }
