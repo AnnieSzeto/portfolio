@@ -1,33 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-    --color-main: white;
-    --color-main-transparent: rgba(255,255,255, 0.6);
-    --color-main-clear: rgba(255,255,255, 0.2);
-    --color-shadow: rgba(0, 0, 0, 0.2);
-    --color-neutral: white;
+  --color-main: white;
+  --color-main-transparent: rgba(255, 255, 255, 0.6);
+  --color-main-clear: rgba(255, 255, 255, 0.2);
+  --color-shadow: rgba(0, 0, 0, 0.2);
+  --color-shade: rgba(0, 0, 0, 0.1);
+  --color-neutral: white;
 
-    --color-primary: oklch(96.8% 0.007 247.896);
-    --color-secondary: oklch(54.6% 0.245 262.881);
-    --color-glow: oklch(92.472% 0.04658 228.246);
-    --color-highlight: oklch(78.9% 0.154 211.53);
+  --color-primary: oklch(96.7% 0.001 286.375);
+  --color-secondary: oklch(54.6% 0.245 262.881);
+  --color-glow: oklch(92.472% 0.04658 228.246);
+  --color-highlight: oklch(78.9% 0.154 211.53);
 
-    --color-text: oklch(27.4% 0.006 286.033)
+  --color-text: oklch(37% 0.013 285.805);
 }
 
 .dark {
-    --color-main: black;
-    --color-main-transparent: rgba(0,0,0, 0.6);
-    --color-main-clear: rgba(0,0,0, 0.2);
-    --color-shadow: rgb(0, 0, 0);
-    --color-neutral: oklch(21% 0.006 285.885);
+  --color-main: black;
+  --color-main-transparent: rgba(0, 0, 0, 0.6);
+  --color-main-clear: rgba(0, 0, 0, 0.2);
+  --color-shadow: rgb(0, 0, 0);
+  --color-shade: oklch(41.245% 0.0793 235.853);
+  --color-neutral: oklch(21% 0.006 285.885);
 
-    --color-primary: oklch(21% 0.006 285.885);
-    --color-secondary: oklch(70.7% 0.165 254.624);
-    --color-glow: oklch(33.079% 0.05805 234.96);
-    --color-highlight: oklch(78.9% 0.154 211.53);
+  --color-primary: oklch(21% 0.006 285.885);
+  --color-secondary: oklch(70.7% 0.165 254.624);
+  --color-glow: oklch(33.079% 0.05805 234.96);
+  --color-highlight: oklch(78.9% 0.154 211.53);
 
-    --color-text: oklch(92% 0.004 286.32);
+  --color-text: oklch(92% 0.004 286.32);
 }
 
 /* @font-face {
@@ -36,56 +38,46 @@
 } */
 
 * {
-    box-sizing: border-box;
-    font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
-        "Lucida Sans", Arial, sans-serif;
-    @apply duration-200;
+  box-sizing: border-box;
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
+  transition:
+    all 0.2s,
+    color 0s;
 }
 
-html, body, main {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-    color: var(--color-text)
+html,
+body,
+main {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--color-text);
+}
+
+label,
+input {
+  accent-color: var(--color-secondary);
+  cursor: pointer;
 }
 
 .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 #theme + svg path:first-of-type,
 #theme:checked + svg path:last-of-type {
-    opacity: 0;
+  opacity: 0;
 }
 #theme:checked + svg path:first-of-type {
-    opacity: 1;
-}
-.dark body {
-    #hambaga *{
-        @apply bg-neutral-100
-    }
-
-    #fixed-header {
-        @apply bg-black text-neutral-100 shadow-slate-700/50
-    }
-
-    #background {
-        @apply bg-zinc-800
-    }
-
-    #menuu {
-        @apply from-neutral-950
-    }
-
-    #menuu a{
-        @apply text-shadow-slate-700
-    }
+  opacity: 1;
 }

@@ -1,66 +1,70 @@
 ---
-import Icon from '../utils/Icon.astro';
+import Icon from "../utils/Icon.astro";
 ---
-<header id="header" class="z-99">
-    <div id="fixed-header" class="fixed z-50 w-full h-10 bg-white text-neutral-700 px-10 flex items-center justify-between shadow-sm">
-        <button id="hambaga" class="group flex flex-col justify-around p-1 h-6 w-6 cursor-pointer">
-            <div class="w-full h-0.5 rounded bg-neutral-600"/>
-            <div class="w-3/4 group-hover:w-full h-0.5 rounded bg-neutral-600 duration-300"/>
-            <div class="w-1/2 group-hover:w-full h-0.5 rounded bg-neutral-600 duration-300"/>
-        </button>
-        <a href="/">
-            <Icon icon="astro" width="115" height="48" alt="Astro Homepage" class="text-inherit"/>
-        </a>
-    </div>
 
-    <div id="menuu" class="fixed z-49 top-10 translate-y-[-150%] left-0 w-100 h-[50%] py-5 bg-linear-to-b from-white to-transparent flex flex-col duration-500" style="display: flex;">
-        <li class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer">
-            <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group">
-                <a class="group-hover:text-shadow-lg" href="/samplecomponents">Sample Components</a>
-            </div>
-        </li>
-        <li class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer">
-            <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group">
-                <a class="group-hover:text-shadow-lg" href="/">Haaaaah??</a>
-            </div>
-        </li>
-    </div>
+<header id="header" class="z-99">
+  <div id="fixed-header" class="fixed z-50 w-full h-10 bg-main px-10 flex items-center justify-between shadow-sm" >
+    <button id="hambaga" class="group flex flex-col justify-around p-1 h-6 w-6 cursor-pointer" >
+      <div class="w-full h-0.5 rounded bg-text"></div>
+      <div class="w-3/4 group-hover:w-full h-0.5 rounded bg-text duration-300">
+      </div>
+      <div class="w-1/2 group-hover:w-full h-0.5 rounded bg-text duration-300">
+      </div>
+    </button>
+    <a href="/">
+      <Icon icon="astro" width="115" height="48" alt="Astro Homepage" />
+    </a>
+  </div>
+
+  <div id="menuu" class="fixed z-49 top-10 translate-y-[-150%] left-0 w-100 h-[50%] py-5 bg-linear-to-b from-main to-transparent flex flex-col duration-500" >
+    <li class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer" >
+      <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group" >
+        <a class="group-hover:text-shadow-md text-shadow-shade" href="/samplecomponents">Sample Components</a >
+      </div>
+    </li>
+    <li class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer" >
+      <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group" >
+        <a class="group-hover:text-shadow-md text-shadow-shade" href="/" >Haaaaah??</a >
+      </div>
+    </li>
+  </div>
 </header>
 
 <script>
-    const header = document.getElementById('header');
-    const hambaga = document.getElementById('hambaga');
-    const menu = document.getElementById('menuu');
+  const header = document.getElementById("header");
+  const hambaga = document.getElementById("hambaga");
+  const menu = document.getElementById("menuu");
 
+  if (hambaga && menu && header) {
+    const items = menu.getElementsByClassName("menu-items");
 
-    if (hambaga && menu && header) {
-        const items = menu.getElementsByClassName('menu-items');
+    const openMenu = () => {
+      menu.style.translate = "0";
+      Array.from(items).forEach((item, index) => {
+        (item as HTMLElement).style.translate = "0";
+        (item as HTMLElement).style.transitionDelay =
+          `${100 + (index + 1) * 150}ms`;
+      });
+    };
+    const closeMenu = () => {
+      menu.style.translate = "0 -150%";
+      Array.from(items).forEach((item) => {
+        (item as HTMLElement).style.translate = "-100%";
+      });
+    };
 
-        const openMenu = () => {
-            menu.style.translate = '0';
-            Array.from(items).forEach((item, index) => {
-                (item as HTMLElement).style.translate = '0';
-                (item as HTMLElement).style.transitionDelay = `${100 + (index + 1) * 150}ms`;
-            });
-        }
-        const closeMenu = () => {
-            menu.style.translate = '0 -150%';
-            Array.from(items).forEach((item) => {
-                (item as HTMLElement).style.translate = '-100%';
-            });
-        }
+    hambaga.addEventListener("click", () => {
+      hambaga.classList.toggle("clicked");
 
-        hambaga.addEventListener('click', () => {
-            hambaga.classList.toggle('clicked');
+      if (hambaga.classList.contains("clicked")) openMenu();
+      else closeMenu();
+    });
 
-            if (hambaga.classList.contains('clicked')) openMenu();
-            else closeMenu();
-        });
-
-        window.addEventListener('click', (e: MouseEvent) => {
-            if (!header.contains(e.target as Node)) {
-                closeMenu();
-                hambaga.classList.remove('clicked');}
-        });
-    }
+    window.addEventListener("click", (e: MouseEvent) => {
+      if (!header.contains(e.target as Node)) {
+        closeMenu();
+        hambaga.classList.remove("clicked");
+      }
+    });
+  }
 </script>

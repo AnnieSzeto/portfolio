@@ -1,5 +1,5 @@
 ---
-import { parse } from 'node-html-parser';
+import { parse } from "node-html-parser";
 
 const { icon, title, aria = true, ...props } = Astro.props;
 
@@ -12,15 +12,15 @@ const { icon, title, aria = true, ...props } = Astro.props;
 // }
 
 function diskLookup(icon) {
-    const filepath = `/src/assets/icons/${icon}.svg`;
+  const filepath = `/src/assets/icons/${icon}.svg`;
 
-    const files = import.meta.glob('/src/assets/icons/*.svg', {
-        eager: true,
-        query: '?raw',
-        import: 'default'
-    });
+  const files = import.meta.glob("/src/assets/icons/*.svg", {
+    eager: true,
+    query: "?raw",
+    import: "default",
+  });
 
-    return files?.[filepath];
+  return files?.[filepath];
 }
 
 const svgString = diskLookup(icon); //localsLookup(icon) ||
@@ -29,47 +29,47 @@ let attributes;
 let innerHtml;
 
 try {
-    if (svgString) {
-        const root = parse(svgString);
-        const svg = root.querySelector('svg');
+  if (svgString) {
+    const root = parse(svgString);
+    const svg = root.querySelector("svg");
 
-        if (title) {
-            const titleNode = svg?.querySelector('title');
+    if (title) {
+      const titleNode = svg?.querySelector("title");
 
-            if (titleNode) {
-                titleNode.remove();
-            }
-        }
-
-        attributes = svg?.attributes;
-        innerHtml = svg?.innerHTML;
-    } else {
-        console.log('No svg found:', icon);
+      if (titleNode) {
+        titleNode.remove();
+      }
     }
+
+    attributes = svg?.attributes;
+    innerHtml = svg?.innerHTML;
+  } else {
+    console.log("No svg found:", icon);
+  }
 } catch {
-    console.log('Error parsing svg', svgString);
+  console.log("Error parsing svg", svgString);
 }
 
 const fallbackInnerHtml =
-    '<rect width="24" height="24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />';
+  '<rect width="24" height="24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />';
 
 const fallbackAttributes = {
-    xmlns: 'http://www.w3.org/2000/svg',
-    fill: 'none',
-    viewBox: '0 0 24 24',
-    stroke: 'currentColor',
-    'aria-hidden': 'true'
+  xmlns: "http://www.w3.org/2000/svg",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor",
+  "aria-hidden": "true",
 };
 
 const svgAttributes = { ...(attributes || fallbackAttributes), ...props };
-const ICONS_WITHOUT_ARIA_HIDDEN = ['ingenuitycommerce'];
-const ariaHidden = ICONS_WITHOUT_ARIA_HIDDEN.includes(icon) ? 'false' : 'true';
+const ICONS_WITHOUT_ARIA_HIDDEN = ["ingenuitycommerce"];
+const ariaHidden = ICONS_WITHOUT_ARIA_HIDDEN.includes(icon) ? "false" : "true";
 ---
 
 <svg
-    set:html={innerHtml || fallbackInnerHtml}
-    {...svgAttributes}
-    aria-hidden={ariaHidden}
+  set:html={innerHtml || fallbackInnerHtml}
+  {...svgAttributes}
+  aria-hidden={ariaHidden}
 >
-    {title && <title>{title}</title>}
+  {title && <title>{title}</title>}
 </svg>
