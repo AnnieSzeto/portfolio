@@ -4,7 +4,7 @@
 .dark #inf-scroll-base:has(#overflow:checked) #overflow {
   @apply from-sky-500 from-40% to-blue-500 border-blue-500;
 }
-.dark .item {
+.dark .inf-scroll-item-a {
   --glow-color: rgba(27, 98, 111, var(--glow));
 }
 .dark h2 span:last-of-type {
@@ -17,66 +17,36 @@
   --transition: 0.15s;
 }
 
-h2 span:last-of-type {
-  background: linear-gradient(
-      to right,
-      var(--color-highlight),
-      var(--color-secondary),
-      var(--color-highlight)
-    )
-    0 0 / 400% 100% no-repeat;
-  color: transparent;
-  animation: 4s shade infinite linear;
-  text-shadow: 0px 2px 1px rgba(217, 252, 255, 0.4);
-  background-clip: text;
-}
-@keyframes shade {
-  to {
-    background-position: 100% 0;
-  }
-}
-
 .scene {
   container-type: inline-size;
   transform-style: preserve-3d;
   outline: 4px dashed transparent;
-  transition: outline 0.5s;
   mask:
-    linear-gradient(
-      transparent,
-      var(--color-main) 2rem calc(100% - 2rem),
-      transparent
-    ),
-    linear-gradient(
-      90deg,
-      transparent,
-      var(--color-main) 2rem calc(100% - 2rem),
-      transparent
-    );
+    linear-gradient( transparent, var(--color-main) 1rem calc(100% - 1rem), transparent ),
+    linear-gradient( 90deg, transparent, var(--color-main) 1rem calc(100% - 1rem), transparent );
   mask-composite: intersect;
 }
 
-/* overflow behaviours */
-#inf-scroll-base:has(#overflow:checked) .scene {
-  mask: unset;
-  outline: 4px dashed oklch(78.9% 0.154 211.53);
-}
-
-#inf-scroll-base:has(#overflow:checked) .inf-scroll-header {
-  opacity: 0.2;
-}
-#inf-scroll-base:has(#overflow:checked) .overflow-tick {
-  display: block;
+#inf-scroll-base:has(#overflow:checked) {
+  .scene {
+    mask: unset;
+    outline: 4px dashed oklch(78.9% 0.154 211.53);
+  }
+  .inf-scroll-header {
+    opacity: 0.2;
+  }
+  .overflow-tick {
+    display: block;
+  }
 }
 
 .inf-scroll-grid {
   --count: 15;
-  /*	3D translation */
+  --rotate: 1;
   transform-style: preserve-3d;
   transform: rotateX(calc(var(--rotate, 0) * 10deg))
     rotateZ(calc(var(--rotate, 0) * -20deg))
     skewX(calc(var(--rotate, 0) * 30deg));
-  --rotate: 1;
 
   &:hover .inf-scroll-item {
     animation-play-state: paused;
@@ -86,28 +56,26 @@ h2 span:last-of-type {
 .inf-scroll-item {
   transform-style: preserve-3d;
   z-index: calc(1 + var(--active));
-}
 
-/* item shadow */
-.inf-scroll-item::before {
-  content: "";
-  position: absolute;
-  inset: 4px 4px -2px -2px;
-  border-radius: 6px;
-  background: var(--color-shadow);
-  z-index: -1;
-  box-shadow:
-    -4px 4px 6px -1px var(--color-shadow),
-    -2px 2px 4px -2px var(--color-shadow);
-  /* hover behaviour */
-  transition: all var(--transition);
-  transform-origin: 50% 0;
-  scale: 1 calc(1 + (var(--active, 0) * 0.05));
-  filter: blur(calc(var(--active, 0) * 8px));
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 4px 4px -2px -2px;
+    border-radius: 6px;
+    background: var(--color-shadow);
+    z-index: -1;
+    box-shadow:
+      -4px 4px 6px -1px var(--color-shadow),
+      -2px 2px 4px -2px var(--color-shadow);
+    /* hover behaviour */
+    transition: all var(--transition);
+    transform-origin: 50% 0;
+    scale: 1 calc(1 + (var(--active, 0) * 0.05));
+    filter: blur(calc(var(--active, 0) * 8px));
+  }
 }
-.item {
-  background: linear-gradient(to right, var(--color-main), var(--color-glow)) 0
-    0 / 120% 100% no-repeat;
+.inf-scroll-item-a {
+  background: linear-gradient(to right, var(--color-main), var(--color-glow)) 0 0 / 120% 100% no-repeat;
   transition: all var(--transition);
   scale: calc(1 + (var(--active, 0) * 0.05));
   transform: translate3d(0, 0, calc(var(--active, 0) * 50px));
@@ -130,25 +98,19 @@ h2 span:last-of-type {
   filter: drop-shadow(0px 0px 5px var(--glow-color));
 }
 
-.item:is(:hover, :focus-visible) {
+.inf-scroll-item-a:is(:hover, :focus-visible) {
   background-position: 100% 0;
   transition-duration: 0s;
 
   &::before {
-    background: linear-gradient(
-      90deg,
-      var(--color-main-transparent) 0%,
-      var(--color-main-clear) 80%
-    );
+    background: linear-gradient( 90deg, var(--color-main-transparent) 0%, var(--color-main-clear) 80% );
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .inf-scroll-item {
     --duration: calc(var(--speed) * 1);
-    --delay: calc(
-      (var(--duration) / var(--count)) * (var(--index) - var(--count))
-    );
+    --delay: calc((var(--duration) / var(--count)) * (var(--index) - var(--count)));
     animation: slide var(--duration) var(--delay) infinite linear;
   }
   .inf-scroll-item:hover {

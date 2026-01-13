@@ -2,6 +2,8 @@
 import Icon from "@utils/Icon.astro";
 import "./InfiniteScrolling.css";
 import InfiniteScrollingItem from "./InfiniteScrollingItem.astro";
+import henryGif from "../../assets/henry-stickmin-running.gif";
+
 
 const items = [
   { icon: "at", text: "one", imgUrl: "" },
@@ -79,7 +81,8 @@ const items = [
 
   if (ranger && base) {
     const speedUpdate = () => {
-      base.style.setProperty("--speed", `${ranger.value}s`);
+      const inverted = 22 - Number(ranger.value);
+      base.style.setProperty("--speed", `${inverted}s`);
     };
     ranger.addEventListener("input", speedUpdate);
   }

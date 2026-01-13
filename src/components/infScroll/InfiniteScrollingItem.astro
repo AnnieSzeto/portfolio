@@ -13,7 +13,7 @@ const { icon, text, imgUrl, index } = Astro.props as InfScrollItemProps;
 <li class="inf-scroll-item w-90 h-15" style={`--index: ${index}`}>
   <a
     style={imgUrl && "--glow: 1"}
-    class="item flex items-center justify-start h-full w-full gap-1 bg-white rounded-md overflow-hidden text-slate-800 cursor-pointer border border-primary"
+    class="inf-scroll-item-a flex items-center justify-start h-full w-full gap-1 bg-white rounded-md overflow-hidden text-slate-800 cursor-pointer border border-primary"
   >
     {
       imgUrl && (

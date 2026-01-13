@@ -67,9 +67,6 @@ const Picture: React.FC<PictureProps> = ({
 
     const properties = [];
 
-    // if (ipxProperties?.auto && ipxProperties.format) {
-    //     properties.push(`format=${ipxProperties.format}&auto=${ipxProperties.auto}`);
-    // }
     if (crop) {
       if (width && height) {
         properties.push(`crop=${width},${height},${safe ? "safe" : "smart"}`);
