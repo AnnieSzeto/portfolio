@@ -2,15 +2,13 @@
 import Divider from "@components/Divider.astro";
 import Wordle from "@components/wordle/Wordle";
 import Layout from "@layout/Layout.astro";
-
 ---
 
 <Layout wrapperClass="flex flex-col">
-    <h1>Mini projects done in the past</h1>
-    <p>summary?</p>
+  <h1>Mini projects done in the past</h1>
+  <p>summary?</p>
 
-    <Divider/>
-    
-    <Wordle client:only/>
+  <Divider />
 
+  <Wordle client:only />
 </Layout>

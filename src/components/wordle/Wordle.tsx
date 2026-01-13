@@ -20,7 +20,7 @@ const WordleNotification: React.FC = () => {
 };
 
 const Wordle: React.FC = () => {
-  const { currentRow } = useStore(wordle);
+  console.log(wordle.get().wordOfTheDay)
 
   useEffect(() => {
     focusOnInput();

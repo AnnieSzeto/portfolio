@@ -3,8 +3,8 @@ import { useStore } from "@nanostores/react";
 
 import { validateWord, wordle } from "@stores/wordle";
 import WordleBox from "./WordleBox";
-import { InvalidWordLengthError, WordNotFoundError } from "./errors";
-import type { wordleRows } from "./types";
+import { GameOverError, InvalidWordLengthError, WordNotFoundError } from "./errors";
+import { wordleGrade, type wordleRows } from "./types";
 
 interface WordleLineProps {
   row: wordleRows;
@@ -26,27 +26,41 @@ const WordleLine: React.FC<WordleLineProps> = ({ row }) => {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+
     if (!/[a-zA-Z]/i.test(e.key)) e.preventDefault();
+
     else if (e.key === "Enter") {
       try {
         setIncorrect("");
-        setLetters(validateWord());
+        const results = validateWord()
+        setLetters(results);
         wordle.setKey("currentRow", (row + 1).toString());
         wordle.setKey("guessssWord", "");
         wordle.setKey(row, word);
-        (
-          document.querySelector(
-            `#wordle-line-${row + 1} input`,
-          ) as HTMLInputElement
-        )?.focus();
-      } catch (e) {
-        if (e instanceof WordNotFoundError) {
-          wordle.setKey("message", "This word is not in the list!");
-        } else if (e instanceof InvalidWordLengthError) {
-          wordle.setKey("message", "Word must be 5 letters!");
+
+        if (results.every(r => r === wordleGrade.CORRECT)) {
+          throw new GameOverError(true);
         }
-        setIncorrect("shake");
-        wordle.setKey("messageTimeStamp", Date.now().toString());
+
+        const nextLine = (document.querySelector(`#wordle-line-${row + 1} input`) as HTMLInputElement)
+        if (nextLine) {
+          nextLine.focus();
+        } else {
+          throw new GameOverError(false, wordle.get().wordOfTheDay);
+        }
+
+      } catch (e) {
+        if (e instanceof GameOverError) {
+          console.log(e.message)
+        } else {
+          if (e instanceof WordNotFoundError) {
+            wordle.setKey("message", "This word is not in the list!");
+          } else if (e instanceof InvalidWordLengthError) {
+            wordle.setKey("message", "Word must be 5 letters!");
+          }
+          setIncorrect("shake");
+          wordle.setKey("messageTimeStamp", Date.now().toString());
+        }
       }
     }
   };

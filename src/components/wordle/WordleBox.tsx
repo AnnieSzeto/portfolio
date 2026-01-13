@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useStore } from "@nanostores/react";
 
 import { wordle } from "@stores/wordle";
@@ -15,9 +15,9 @@ const WordleBox: React.FC<WordleBoxProps> = ({ row, index, grade }) => {
   const [chara, setChara] = useState<string>(wordle.get()[row][index] || "");
 
   const colour = {
-    [wordleGrade.CORRECT]: "success",
-    [wordleGrade.CLOSE]: "warning",
-    [wordleGrade.INCORRECT]: "lighter",
+    [wordleGrade.CORRECT]: "bg-success",
+    [wordleGrade.CLOSE]: "bg-warning",
+    [wordleGrade.INCORRECT]: "bg-lighter",
   };
 
   useEffect(() => {
@@ -42,7 +42,7 @@ const WordleBox: React.FC<WordleBoxProps> = ({ row, index, grade }) => {
       className="wordle-card font-bold text-3xl w-14 h-14 relative flex justify-center items-center transform-3d"
     >
       <div
-        className={`w-full h-full bg-${colour[grade]} absolute z-[-1] rotate-x-180 text-white backface-hidden flex justify-center items-center`}
+        className={`w-full h-full ${colour[grade]} absolute z-[-1] rotate-x-180 text-white backface-hidden flex justify-center items-center`}
       >
         {chara}
       </div>

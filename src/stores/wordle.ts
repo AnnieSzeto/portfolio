@@ -27,7 +27,7 @@ export const wordle = persistentMap("wordle:", {
 
 export const resetWordOfTheDay = () => {
   const newRandomIndex = Math.floor(Math.random() * (allwords.length - 1));
-  console.log("Reset!");
+
   wordle.setKey("wordOfTheDay", allwords[newRandomIndex].toUpperCase());
   wordle.setKey("guessssWord", "");
   wordle.setKey("currentRow", "0");
@@ -37,6 +37,8 @@ export const resetWordOfTheDay = () => {
   wordle.setKey(3, "");
   wordle.setKey(4, "");
   wordle.setKey(5, "");
+  wordle.setKey("message", "");
+  wordle.setKey("messageTimeStamp", "");
 };
 
 export const focusOnInput = () => {
