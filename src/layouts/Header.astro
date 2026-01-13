@@ -1,5 +1,12 @@
 ---
 import Icon from "../utils/Icon.astro";
+
+const links = [
+  {src: "/", text: "Back To Home :)"},
+  {src: "/samplecomponents", text: "Sample Components"},
+  {src: "/miniprojects", text: "Mini Projects"},
+  {src: "/cv", text: "Online CV"},
+]
 ---
 
 <header id="header" class="z-99">
@@ -16,18 +23,15 @@ import Icon from "../utils/Icon.astro";
     </a>
   </div>
 
-  <div id="menuu" class="fixed z-49 top-10 translate-y-[-150%] left-0 w-100 h-[50%] py-5 bg-linear-to-b from-main to-transparent flex flex-col duration-500" >
-    <li class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer" >
-      <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group" >
-        <a class="group-hover:text-shadow-md text-shadow-shade" href="/samplecomponents">Sample Components</a >
-      </div>
-    </li>
-    <li class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer" >
-      <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group" >
-        <a class="group-hover:text-shadow-md text-shadow-shade" href="/" >Haaaaah??</a >
-      </div>
-    </li>
-  </div>
+  <ul id="menuu" class="fixed z-49 top-10 translate-y-[-150%] left-0 w-100 h-[50%] py-5 bg-linear-to-b from-main to-transparent flex flex-col duration-500" >
+    {links.map((link) => 
+      <li class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer" >
+        <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group" >
+          <a class="group-hover:text-shadow-md text-shadow-shade" href={link.src}>{link.text}</a >
+        </div>
+      </li>
+    )}
+  </ul>
 </header>
 
 <script>
