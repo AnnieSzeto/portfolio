@@ -1,36 +1,25 @@
 @import "tailwindcss";
 
 /* dark theme */
-.dark :is(.controls, .item) {
-    background-color: hsl(0 0% 10%);
-    color: hsl(0 0% 100%);
-    border-color: hsl(0 0% 25%);
-}
-.dark .inf-scroll-article {
-    background-color: hsl(0 0% 10%);
-    color: hsl(0 0% 100%);
-    border-color: hsl(0 0% 25%);
-    box-shadow: 0 10px 20px -5px hsl(0 0% 0% / 0.5);
+.dark #inf-scroll-base:has(#overflow:checked) #overflow {
+    @apply from-sky-500 from-40% to-blue-500 border-blue-500
 }
 .dark .item {
-    background-color: black;
-    color: white;
+    --glow-color: rgba(27, 98, 111, var(--glow));
 }
-.dark .inf-scroll-item-icon {
-    @apply text-slate-300
-}
-.dark .inf-scroll-article a {
-    background: linear-gradient(to right, black, oklch(33.079% 0.05805 234.96)) 0 0 / 200% 100%
-        no-repeat;
-}
-.dark .inf-scroll-item::before {
-    background-color: black;
+.dark h2 span:last-of-type {
+    text-shadow: 0px 2px 1px rgba(217, 252, 255, 0.2);
 }
 
 /* variables */
 #inf-scroll-base {
     --speed: 10s;
     --transition: 0.15s;
+}
+
+.controls, .inf-scroll-article {
+    background-color: var(--color-neutral);
+    box-shadow: 0 10px 20px -5px var(--color-shadow);
 }
 
 .inf-scroll-article {
@@ -40,37 +29,17 @@
 }
 
 h2 span:last-of-type {
-    /* display: inline-block; */
-    background: linear-gradient(to right, oklch(78.9% 0.154 211.53), oklch(62.3% 0.214 259.815), oklch(78.9% 0.154 211.53)) 0 0 / 400%
+    background: linear-gradient(to right, var(--color-highlight), var(--color-secondary), var(--color-highlight)) 0 0 / 400%
         100% no-repeat;
-    background-clip: text;
     color: transparent;
     animation: 4s shade infinite linear;
+    text-shadow: 0px 2px 1px rgba(217, 252, 255, 0.4);
+    background-clip: text;
 }
-
 @keyframes shade {
     to {
         background-position: 100% 0;
     }
-}
-
-.inf-scroll-header {
-    display: grid;
-    grid-template: auto 1fr / 6fr 4fr;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    transition: opacity 0.5s;
-}
-
-.inf-scroll-article a {
-    cursor: pointer;
-    background: linear-gradient(to right, white, oklch(92.472% 0.04658 228.246)) 0 0 / 200% 100%
-        no-repeat;
-    transition: background-position 0.15s;
-}
-
-.inf-scroll-article a:is(:hover, :focus-visible) {
-    background-position: 100% 0;
 }
 
 label,
@@ -84,21 +53,16 @@ input {
     transform-style: preserve-3d;
     outline: 4px dashed transparent;
     transition: outline 0.5s;
-    --buff: 3rem;
     mask: linear-gradient(
-            transparent,
-            white var(--buff) calc(100% - var(--buff)),
-            transparent
+            transparent, var(--color-main) 2rem calc(100% - 2rem), transparent
         ),
         linear-gradient(
-            90deg,
-            transparent,
-            white var(--buff) calc(100% - var(--buff)),
-            transparent
+            90deg, transparent, var(--color-main) 2rem calc(100% - 2rem), transparent
         );
     mask-composite: intersect;
 }
 
+/* overflow behaviours */
 #inf-scroll-base:has(#overflow:checked) .scene {
     mask: unset;
     outline: 4px dashed oklch(78.9% 0.154 211.53);
@@ -107,30 +71,22 @@ input {
 #inf-scroll-base:has(#overflow:checked) .inf-scroll-header {
     opacity: 0.2;
 }
-
-.grid {
-    --count: 6; /* The number of items you have */
-    --inset: 0; /* Controls the grid animation offset on entry/exit */
-    --outset: 2.5;
-    height: 100%;
-    width: 100%;
-    margin: 0;
-    list-style-type: none;
-    position: relative;
-    display: grid;
-    padding: 0 1rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 2rem;
-    transition: transform 0.5s;
-    /*	3D translation */
-    transform: rotateX(calc(var(--rotate, 0) * 20deg))
-        rotateZ(calc(var(--rotate, 0) * -20deg))
-        skewX(calc(var(--rotate, 0) * 20deg));
+#inf-scroll-base:has(#overflow:checked) .overflow-tick {
+    display: block;
 }
 
-#inf-scroll-base:has(#dimension:checked) .grid {
+.grid {
+    --count: 15;
+    /*	3D translation */
+    transform-style: preserve-3d;
+    transform: rotateX(calc(var(--rotate, 0) * 10deg))
+        rotateZ(calc(var(--rotate, 0) * -20deg))
+        skewX(calc(var(--rotate, 0) * 30deg));
     --rotate: 1;
+
+    &:hover .inf-scroll-item {
+        animation-play-state: paused;
+    }
 }
 
 .inf-scroll-item {
@@ -138,159 +94,70 @@ input {
     z-index: calc(1 + var(--active));
 }
 
+/* item shadow */
 .inf-scroll-item::before {
     content: "";
     position: absolute;
     inset: 4px 4px -2px -2px;
     border-radius: 6px;
-    background: hsl(0 0% 0% / 0.1);
-    filter: blur(calc(var(--active, 0) * 8px));
+    background: var(--color-shadow);
     z-index: -1;
-    transition: scale var(--transition), opacity var(--transition),
-        translate var(--transition), filter var(--transition);
+    box-shadow: -4px 4px 6px -1px var(--color-shadow), -2px 2px 4px -2px var(--color-shadow);
+    /* hover behaviour */
+    transition: all var(--transition);
     transform-origin: 50% 0;
     scale: 1 calc(1 + (var(--active, 0) * 0.05));
-    --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
-        0 2px 4px -2px rgb(0 0 0 / 0.1);
-    box-shadow: 0 0 #0000, 0 0 #0000, var(--tw-shadow);
+    filter: blur(calc(var(--active, 0) * 8px));
+    
 }
-
-.grid:hover .inf-scroll-item {
-    animation-play-state: paused;
-}
-
-.grid {
-    transform-style: preserve-3d;
-    gap: 1rem;
-}
-
 .item {
-    transition: transform var(--transition), scale var(--transition),
-        background-color 0.25s, color 0.25s, border 0.25s, box-shadow 0.25s;
+    background: linear-gradient(to right, var(--color-main), var(--color-glow)) 0 0 / 120% 100% no-repeat;
+    transition: all var(--transition);
     scale: calc(1 + (var(--active, 0) * 0.05));
-    transform: translate3d(0, 0, calc(var(--active, 0) * 24px));
+    transform: translate3d(0, 0, calc(var(--active, 0) * 50px));
+    --glow-color: rgba(220, 250, 255, var(--glow));
+
+    &::before {
+        content: '';
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        display: block;
+        position: absolute;
+        background: var(--color-main-transparent);
+    }
+}
+.inf-scroll-item-text {
+    text-shadow: 0px 0px 5px var(--glow-color);
+}
+.svgglow {
+    filter: drop-shadow(0px 0px 5px var(--glow-color))
 }
 
-.inf-scroll-item:nth-of-type(1) {
-    --index: 0;
-}
-.inf-scroll-item:nth-of-type(2) {
-    --index: 0;
-}
-.inf-scroll-item:nth-of-type(3) {
-    --index: 1;
-}
-.inf-scroll-item:nth-of-type(4) {
-    --index: 1;
-}
-.inf-scroll-item:nth-of-type(5) {
-    --index: 2;
-}
-.inf-scroll-item:nth-of-type(6) {
-    --index: 2;
-}
-.inf-scroll-item:nth-of-type(7) {
-    --index: 3;
-}
-.inf-scroll-item:nth-of-type(8) {
-    --index: 3;
-}
-.inf-scroll-item:nth-of-type(9) {
-    --index: 4;
-}
-.inf-scroll-item:nth-of-type(10) {
-    --index: 4;
-}
-.inf-scroll-item:nth-of-type(11) {
-    --index: 5;
-}
-.inf-scroll-item:nth-of-type(12) {
-    --index: 5;
-}
+.item:is(:hover, :focus-visible) {
+    background-position: 100% 0;
+    transition-duration: 0s;
 
-@container (width < 400px) {
-    .header {
-        grid-template: auto 1fr / 1fr;
-    }
-    .header a {
-        justify-self: start;
-    }
-    .grid {
-        --count: 12;
-        --inset: 0;
-        --outset: 3;
-        grid-template-columns: 1fr;
-    }
-
-    .inf-scroll-item:nth-of-type(1) {
-        --index: 0;
-    }
-    .inf-scroll-item:nth-of-type(2) {
-        --index: 1;
-    }
-    .inf-scroll-item:nth-of-type(3) {
-        --index: 2;
-    }
-    .inf-scroll-item:nth-of-type(4) {
-        --index: 3;
-    }
-    .inf-scroll-item:nth-of-type(5) {
-        --index: 4;
-    }
-    .inf-scroll-item:nth-of-type(6) {
-        --index: 5;
-    }
-    .inf-scroll-item:nth-of-type(7) {
-        --index: 6;
-    }
-    .inf-scroll-item:nth-of-type(8) {
-        --index: 7;
-    }
-    .inf-scroll-item:nth-of-type(9) {
-        --index: 8;
-    }
-    .inf-scroll-item:nth-of-type(10) {
-        --index: 9;
-    }
-    .inf-scroll-item:nth-of-type(11) {
-        --index: 10;
-    }
-    .inf-scroll-item:nth-of-type(12) {
-        --index: 11;
-    }
-
-    .inf-scroll-item {
-        --duration: calc(var(--speed) * 2);
-        --delay: calc((var(--duration) / var(--count)) * (var(--index, 0) - 8));
+    &::before {
+        background: linear-gradient(90deg, var(--color-main-transparent) 0%, var(--color-main-clear) 80%);
     }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .grid {
-        gap: 0 2rem;
-    }
-
     .inf-scroll-item {
         --duration: calc(var(--speed) * 1);
-        --delay: calc((var(--duration) / var(--count)) * (var(--index, 0) - 8));
+        --delay: calc((var(--duration) / var(--count)) * (var(--index) - var(--count)));
         animation: slide var(--duration) var(--delay) infinite linear;
-        translate: 0%
-            calc(((var(--count) - var(--index)) + var(--inset, 0)) * 100%);
     }
     .inf-scroll-item:hover {
         --active: 1;
     }
     @keyframes slide {
-        100% {
-            translate: 0% calc(calc((var(--index) + var(--outset, 0)) * -100%));
+        0% {
+            translate: calc(((round(down, var(--index), 5) * -22.7%)) + 215%);
         }
-    }
-    @container (width < 400px) {
-        .inf-scroll-item {
-            --duration: calc(var(--speed) * 2);
-            --delay: calc(
-                (var(--duration) / var(--count)) * (var(--index, 0) - 8)
-            );
+        100% {
+            translate: calc(((round(down, var(--index), 5) * -22.7%)) - 115%); 
         }
     }
 }

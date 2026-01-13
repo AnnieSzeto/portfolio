@@ -1,17 +1,21 @@
 ---
-import Icon from "../../utils/Icon.astro";
+import Icon from "@utils/Icon.astro";
+import Picture from "@utils/Picture.tsx";
 interface InfScrollItemProps {
     icon: string;
     text: string;
+    imgUrl: string;
+    index: number;
 }
-const { icon, text } = Astro.props as InfScrollItemProps
+const { icon, text, imgUrl, index } = Astro.props as InfScrollItemProps
 ---
 
-<li class="inf-scroll-item w-full min-h-15">
-    <a class="item flex items-center justify-start h-full w-full p-2 gap-1 bg-white rounded-md text-slate-800 cursor-pointer border border-slate-100">
-        <div class="inf-scroll-item-icon w-6 text-blue-500">
-            <Icon icon={icon} />
+<li class="inf-scroll-item w-90 h-15" style={`--index: ${index}`}>
+    <a style={imgUrl && '--glow: 1'} class="item flex items-center justify-start h-full w-full gap-1 bg-white rounded-md overflow-hidden text-slate-800 cursor-pointer border border-primary">
+        { imgUrl && <Picture src={imgUrl} wrapperClass="absolute w-full h-full" imgClasses="w-full h-full"/> }
+        <div class="z-2 inf-scroll-item-icon w-6 text-secondary px-4">
+            <Icon icon={icon} class="h-7 w-7 svgglow" id={icon} title={text}/>
         </div>
-        <div class="flex-1 text-center">{text}</div>
+        <div class="z-2 flex-1 text-center font-bold text-xl text-secondary inf-scroll-item-text uppercase">{index}: {text}</div>
     </a>
 </li>
