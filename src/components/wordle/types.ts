@@ -1,5 +1,7 @@
-export enum grade {
-    CORRECT = 1,
-    INCORRECT = -1,
-    CLOSE = 0,
+export enum wordleGrade {
+    CORRECT = 2,
+    INCORRECT = 0,
+    CLOSE = 1,
 }
+
+export type wordleRows = 0 | 1 | 2 | 3 | 4 | 5

@@ -7,6 +7,7 @@
   --color-shadow: rgba(0, 0, 0, 0.2);
   --color-shade: rgba(0, 0, 0, 0.1);
   --color-neutral: white;
+  --color-lighter: oklch(86.9% 0.022 252.894);
 
   --color-primary: oklch(96.7% 0.001 286.375);
   --color-secondary: oklch(54.6% 0.245 262.881);
@@ -14,6 +15,10 @@
   --color-highlight: oklch(78.9% 0.154 211.53);
 
   --color-text: oklch(37% 0.013 285.805);
+
+  --color-success: oklch(67.705% 0.18576 146.19);
+  --color-error: oklch(55.411% 0.18703 25.762);
+  --color-warning: oklch(81.169% 0.1415 93.66);
 }
 
 .dark {
@@ -23,6 +28,7 @@
   --color-shadow: rgb(0, 0, 0);
   --color-shade: oklch(41.245% 0.0793 235.853);
   --color-neutral: oklch(21% 0.006 285.885);
+  --color-lighter: oklch(37.2% 0.044 257.287);
 
   --color-primary: oklch(21% 0.006 285.885);
   --color-secondary: oklch(70.7% 0.165 254.624);
@@ -30,6 +36,10 @@
   --color-highlight: oklch(78.9% 0.154 211.53);
 
   --color-text: oklch(92% 0.004 286.32);
+  
+  --color-success:oklch(55.999% 0.14402 146.791);
+  --color-error:oklch(50.281% 0.1451 23.924);
+  --color-warning:oklch(67.793% 0.10724 93.393);
 }
 
 /* @font-face {
@@ -60,6 +70,7 @@ label,
 input {
   accent-color: var(--color-secondary);
   cursor: pointer;
+  outline: none;
 }
 
 .sr-only {

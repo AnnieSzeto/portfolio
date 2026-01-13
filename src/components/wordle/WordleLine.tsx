@@ -1,21 +1,75 @@
-import { useState } from "react"
-import WordleBox from "./WordleBox"
+import { useState } from "react";
+import { useStore } from "@nanostores/react";
+
+import { validateWord, wordle } from "@stores/wordle";
+import WordleBox from "./WordleBox";
+import { InvalidWordLengthError, WordNotFoundError } from "./errors";
+import type { wordleRows } from "./types";
 
 interface WordleLineProps {
-    row: number;
+  row: wordleRows;
 }
 
 const WordleLine: React.FC<WordleLineProps> = ({ row }) => {
+  const { currentRow } = useStore(wordle);
+  const initialWord = wordle.get()[row];
 
-    const letters = [0,1,2,3,4]
+  const [letters, setLetters] = useState(
+    initialWord ? validateWord(initialWord) : [0, 0, 0, 0, 0],
+  );
+  const [word, setWord] = useState<string>(initialWord || wordle.get().guessssWord ||  '');
+  const [incorrect, setIncorrect] = useState<"" | "shake">("");
 
-    return (
-        <div className="flex gap-2">
-            {letters.map((letter, index) => 
-                <WordleBox index={index} row={row}/>
-            )}
-        </div>
-    )
-}
+  const updateWord = (e: React.ChangeEvent<HTMLInputElement>) => {
+    wordle.setKey("guessssWord", e.target.value.toUpperCase());
+    setWord(e.target.value.toUpperCase());
+  };
 
-export default WordleLine
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!/[a-zA-Z]/i.test(e.key)) e.preventDefault();
+    else if (e.key === "Enter") {
+      try {
+        setIncorrect("");
+        setLetters(validateWord());
+        wordle.setKey("currentRow", (row + 1).toString());
+        wordle.setKey("guessssWord", "");
+        wordle.setKey(row, word);
+        (
+          document.querySelector(
+            `#wordle-line-${row + 1} input`,
+          ) as HTMLInputElement
+        )?.focus();
+      } catch (e) {
+        if (e instanceof WordNotFoundError) {
+          wordle.setKey("message", "This word is not in the list!");
+        } else if (e instanceof InvalidWordLengthError) {
+          wordle.setKey("message", "Word must be 5 letters!");
+        }
+        setIncorrect("shake");
+        wordle.setKey("messageTimeStamp", Date.now().toString());
+      }
+    }
+  };
+
+  return (
+    <div
+      onAnimationEnd={() => setIncorrect("")}
+      className={`flex gap-1 ${incorrect}`}
+      id={`wordle-line-${row}`}
+    >
+      <input
+        className="border absolute opacity-0"
+        maxLength={5}
+        onChange={updateWord}
+        onKeyDown={handleKeyDown}
+        value={word}
+        readOnly={!(Number(currentRow) === row)}
+      />
+      {letters.map((letter, index) => (
+        <WordleBox index={index} row={row} grade={letter} />
+      ))}
+    </div>
+  );
+};
+
+export default WordleLine;

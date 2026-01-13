@@ -1,44 +1,55 @@
-import React, { useEffect, useRef, useState } from "react";
-import { setLetter } from "src/stores/wordle";
+import { useEffect, useRef, useState } from "react";
+import { useStore } from "@nanostores/react";
+
+import { wordle } from "@stores/wordle";
+import { wordleGrade, type wordleRows } from "./types";
 
 interface WordleBoxProps {
-  row: number;
+  row: wordleRows;
   index: number;
+  grade: wordleGrade;
 }
 
-const WordleBox: React.FC<WordleBoxProps> = ({ row, index }) => {
-  const [chara, setChara] = useState<string>("A");
-  const cardRef = useRef<HTMLDivElement>(null)
+const WordleBox: React.FC<WordleBoxProps> = ({ row, index, grade }) => {
+  const { guessssWord, currentRow } = useStore(wordle);
+  const [chara, setChara] = useState<string>(wordle.get()[row][index] || "");
 
-  const setCharacter = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const char = e.target.value.charCodeAt(0);
-    if ((char >= 97 && char <= 122) || (char >= 65 && char <= 90)) {
-      setChara(e.target.value.toUpperCase());
-      setLetter(e.target.value.toUpperCase(), index);
-    }
+  const colour = {
+    [wordleGrade.CORRECT]: "success",
+    [wordleGrade.CLOSE]: "warning",
+    [wordleGrade.INCORRECT]: "lighter",
   };
 
-  useEffect(()=>{
-    if (cardRef.current) {
-      cardRef.current.style.transform = 'rotateX(180deg)'
+  useEffect(() => {
+    if (Number(currentRow) === row) {
+      setChara(guessssWord[index]);
     }
-  },[cardRef])
+  }, [currentRow, guessssWord]);
 
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (Number(currentRow) > row && cardRef.current) {
+      cardRef.current.style.transform = "rotateX(180deg)";
+    }
+  }, [cardRef, currentRow]);
 
   return (
-    <React.Fragment>
-    <div ref={cardRef} id={`wordle-card-${row}-${index}`} className="wordle-card w-8 h-8 relative flex text-center justify-center transform-3d">
-      <div className="w-full h-full border-3 border-red-500 absolute z-[-1] rotate-x-180 bg-white backface-hidden">
+    <div
+      ref={cardRef}
+      id={`wordle-card-${row}-${index}`}
+      style={{ transitionDelay: `${index * 200}ms` }}
+      className="wordle-card font-bold text-3xl w-14 h-14 relative flex justify-center items-center transform-3d"
+    >
+      <div
+        className={`w-full h-full bg-${colour[grade]} absolute z-[-1] rotate-x-180 text-white backface-hidden flex justify-center items-center`}
+      >
         {chara}
       </div>
-      <input
-        value={chara}
-        maxLength={1}
-        onChange={setCharacter}
-        className="w-full h-full border-2 border-neutral-500 z-1 text-center backface-hidden"
-      />
+      <div className="w-full h-full border-2 border-lighter z-1 text-center backface-hidden flex justify-center items-center">
+        {chara}
+      </div>
     </div>
-    </React.Fragment>
   );
 };
 
