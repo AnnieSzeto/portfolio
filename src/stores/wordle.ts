@@ -23,6 +23,7 @@ export const wordle = persistentMap("wordle:", {
   5: "",
   message: "",
   messageTimeStamp: "",
+  resetTimeStamp: "",
 });
 
 export const resetWordOfTheDay = () => {
@@ -39,6 +40,7 @@ export const resetWordOfTheDay = () => {
   wordle.setKey(5, "");
   wordle.setKey("message", "");
   wordle.setKey("messageTimeStamp", "");
+  wordle.setKey("resetTimeStamp", Date.now().toString());
 };
 
 export const focusOnInput = () => {

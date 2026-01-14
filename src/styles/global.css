@@ -7,6 +7,7 @@
   --color-shadow: rgba(0, 0, 0, 0.2);
   --color-shade: rgba(0, 0, 0, 0.1);
   --color-neutral: white;
+  --color-neutral-opposite: oklch(96.7% 0.001 286.375);
   --color-lighter: oklch(86.9% 0.022 252.894);
 
   --color-primary: oklch(96.7% 0.001 286.375);
@@ -28,6 +29,7 @@
   --color-shadow: rgb(0, 0, 0);
   --color-shade: oklch(41.245% 0.0793 235.853);
   --color-neutral: oklch(21% 0.006 285.885);
+  --color-neutral-opposite: black;
   --color-lighter: oklch(37.2% 0.044 257.287);
 
   --color-primary: oklch(21% 0.006 285.885);
