@@ -26,10 +26,12 @@ const WordleLine: React.FC<WordleLineProps> = ({ row }) => {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    e.stopPropagation();
 
     if (!/[a-zA-Z]/i.test(e.key)) e.preventDefault();
 
     else if (e.key === "Enter") {
+      e.preventDefault();
       try {
         setIncorrect("");
         const results = validateWord()
@@ -52,6 +54,7 @@ const WordleLine: React.FC<WordleLineProps> = ({ row }) => {
       } catch (e) {
         if (e instanceof GameOverError) {
           console.log(e.message)
+          window.components?.modal?.open('wordle-gameover', {message: e.message})
         } else {
           if (e instanceof WordNotFoundError) {
             wordle.setKey("message", "This word is not in the list!");
@@ -80,7 +83,7 @@ const WordleLine: React.FC<WordleLineProps> = ({ row }) => {
         readOnly={!(Number(currentRow) === row)}
       />
       {letters.map((letter, index) => (
-        <WordleBox index={index} row={row} grade={letter} />
+        <WordleBox key={index} index={index} row={row} grade={letter} />
       ))}
     </div>
   );

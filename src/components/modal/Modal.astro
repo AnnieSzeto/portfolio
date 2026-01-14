@@ -1,0 +1,203 @@
+---
+import { ModalWrapper } from "./ModalWrapper";
+
+
+const {
+    // altitude: { i18n, lang }
+} = Astro.locals;
+
+const { pageType } = Astro.props;
+---
+
+<div
+    id="modal"
+    class="modal-dialog cursor-pointer hidden"
+    aria-modal="false"
+    role="dialog"
+    aria-label="label!!!"
+>
+    <div class="fixed inset-0 z-[1] bg-black/50" id="modal-backdrop"></div>
+    <div class="skin-modal relative z-[2] max-w-[90vw] max-h-[90vh] bg-white rounded-site sm:max-w-[90vw] sm:max-h-[90vh] max-sm:max-w-[95vw] max-sm:max-h-[95vh] flex flex-col">
+        <div id="modal-content" class="h-full cursor-auto overflow-y-auto">
+            <div
+                class="modal-control-bar absolute top-6 right-6 z-20"
+                id="modal-close-form"
+            >
+                <button
+                    class="modal-close-button cursor-pointer bg-white w-6 h-6 rounded-full"
+                    aria-label="label!!!"
+                    data-testid="close-dialog-button"
+                    type="button"
+                >
+                    <span aria-hidden="true">✕</span>
+                </button>
+            </div>
+            <div id="modal-header" class="modal-header-bar hidden top-0 left-0 right-0 z-10 p-6 bg-primary sticky">
+                <div id="modal-title" class="text-neutral text-lg font-semibold uppercase tracking-wider">title?</div>
+            </div>
+            <ModalWrapper client:only="react" />
+        </div>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById('modal') as HTMLElement;
+    const modalBackdrop = document.getElementById('modal-backdrop') as HTMLElement;
+
+    // Focus trap handler - keeps focus within modal - Loops from last to first 
+    const handleFocusTrap = (event: KeyboardEvent) => {
+        if (event.key !== 'Tab' || modal?.classList.contains('hidden')) return;
+
+        const focusable = Array.from(
+            modal.querySelectorAll('a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])')
+        ).filter((el: Element) => {
+            const htmlEl = el as HTMLElement;
+            return !htmlEl.hasAttribute('disabled') && htmlEl.offsetParent !== null;
+        }) as HTMLElement[];
+
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    };
+
+    // When you press ESC to close modal, this variable helps restore focus to the element that opened the modal to be focused again
+    let previouslyFocusedElement: HTMLElement | null = null;
+
+    // Initialize modal state before any components mount
+    window.components = window.components || {};
+    window.components.modal = {
+        key: null as string | null,
+        data: {} as any,
+        open: (key: string, data = {}) => {
+            console.log('modal open called:', key, data)
+            if (!key) return;
+            
+            // Store the currently focused element before opening modal
+            previouslyFocusedElement = document.activeElement as HTMLElement;
+            
+            window.components.modal.key = key;
+            window.components.modal.data = data;
+            const modalKeys =  Object.keys(data);
+
+            const dialog = document.getElementById('modal') as HTMLElement;
+            if (dialog && modalKeys && modalKeys.length > 0) {
+
+                const modalKey = modalKeys[0].toLowerCase();
+                // const i18nAriaLabel =  window.altitude?.lang?.productpage?.modal?.[modalKey]?.arialabel;
+                // if(i18nAriaLabel) {
+                //     dialog.setAttribute('aria-label', i18nAriaLabel);
+                // }
+            }
+
+            const modalCloseForm = document.getElementById('modal-close-form');
+            const modalCloseButton = modalCloseForm?.querySelector('button');
+
+            console.log(modalCloseForm, modalCloseButton)
+
+            if (key === 'minimum-age-confirmation') {
+                if (modalCloseButton) modalCloseButton.setAttribute('disabled', 'true');
+                modalCloseForm?.classList.add('hidden');
+            } else {
+                if (modalCloseButton) modalCloseButton.removeAttribute('disabled');
+                modalCloseForm?.classList.remove('hidden');
+            }
+
+            const modalEvent = new Event('modal');
+            window.dispatchEvent(modalEvent);
+
+            document.body.classList.add('scrollBlock');
+
+            // Show modal by removing hidden class and setting aria-modal
+            console.log('b4',modal.classList)
+            modal?.classList.remove('hidden')
+            modal.removeAttribute('hidden')
+            console.log('after',modal.classList)
+            modal?.setAttribute('aria-modal', 'true');
+            console.log(modal)
+
+            // Focus first focusable element
+            const focusable = Array.from(
+                modal.querySelectorAll('a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])')
+            ).filter((el: Element) => {
+                const htmlEl = el as HTMLElement;
+                return !htmlEl.hasAttribute('disabled') && htmlEl.offsetParent !== null;
+            }) as HTMLElement[];
+            
+            if (focusable.length > 0) {
+                focusable[0].focus();
+            }
+        },
+        close: () => {
+            // Hide modal by adding hidden class and setting aria-modal to false
+            modal?.classList.add('hidden');
+            modal?.setAttribute('aria-modal', 'false');
+
+            // Trigger close event
+            if (document.getElementById('email-reengagement-modal')) {
+                document.cookie =
+                    'emailReEngagementCookie=newsletter-showed; path=/; secure;';
+            }
+            document.body.classList.remove('scrollBlock');
+            window.dispatchEvent(new Event('modalClosed'));
+            
+            // Restore focus to the element that opened the modal
+            if (previouslyFocusedElement) {
+                previouslyFocusedElement.focus();
+                previouslyFocusedElement = null;
+            }
+        }
+    };
+
+    // Add click handler for close button
+    const modalCloseButton = document.querySelector('#modal-close-form button');
+    modalCloseButton?.addEventListener('click', (e) => {
+        window.components.modal.close();
+    });
+
+    // Add click handler for backdrop/clickaway
+    modalBackdrop?.addEventListener('click', (event) => {
+        const isMinimumAgeConfirmation = window.components.modal.key === 'minimum-age-confirmation';
+
+        if (!isMinimumAgeConfirmation) {
+            window.components.modal.close();
+        }
+    });
+
+    // Focus trap listener
+    document.addEventListener('keydown', handleFocusTrap);
+
+    // ESC key to close modal
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            if (!modal?.classList.contains('hidden')) {
+                const isMinimumAgeConfirmation = window.components.modal.key === 'minimum-age-confirmation';
+
+                if (isMinimumAgeConfirmation) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    window.location.href = '/';
+                } else {
+                    event.preventDefault();
+                    window.components.modal.close();
+                }
+            }
+        }
+    });
+
+    // Open modal if initial state was set
+    if (window.sessionSettings?.intendedSettings) {
+        window.addEventListener('load', () => {
+            window.components.modal.open('intended-site', {});
+        });
+    }
+
+</script>

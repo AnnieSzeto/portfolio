@@ -41,7 +41,7 @@ const Wordle: React.FC = () => {
 
       <div key={resetTimeStamp} className="flex flex-col gap-1">
         {rows.map((row, index) => (
-          <WordleLine row={index as wordleRows} />
+          <WordleLine key={index} row={index as wordleRows} />
         ))}
       </div>
       <WordleNotification />
