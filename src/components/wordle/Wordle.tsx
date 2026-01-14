@@ -22,6 +22,7 @@ const Wordle: React.FC = () => {
 
   useEffect(() => {
     focusOnInput();
+    window.components?.modal?.open('wordle-gameover', 'hi')
   }, []);
 
   const rows = [0, 1, 2, 3, 4, 5];
