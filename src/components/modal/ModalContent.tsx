@@ -1,5 +1,6 @@
 // ModalContent.tsx
 import { lazy, Suspense, useEffect, useState } from "react";
+import WordleGameOverModal from "./WordleGameOverModal.tsx";
 
 const ModalContent = () => {
   const [key, setKey] = useState(window.components?.modal?.key);
@@ -16,12 +17,13 @@ const ModalContent = () => {
 
   switch (key) {
     case "wordle-gameover":
-      const WordleGameOver = lazy(() => import("./WordleGameOverModal.tsx"));
-      return (
-        <Suspense>
-          <WordleGameOver data={data} />
-        </Suspense>
-      );
+        return <WordleGameOverModal data={data} />
+    //   const WordleGameOver = lazy(() => import("./WordleGameOverModal.tsx"));
+    //   return (
+    //     <Suspense>
+    //       <WordleGameOver data={data} />
+    //     </Suspense>
+    //   );
     default:
       return null;
   }

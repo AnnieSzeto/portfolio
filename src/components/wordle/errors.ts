@@ -1,3 +1,5 @@
+import { GameOver } from "./types";
+
 export class InvalidWordLengthError extends Error {
   constructor(length: number) {
     super(`Word must be 5 letters, got ${length}`);
@@ -13,14 +15,14 @@ export class WordNotFoundError extends Error {
 }
 
 export class GameOverError extends Error {
-  public readonly won: boolean;
+  public readonly status: GameOver;
   
-  constructor(won: boolean, word?: string) {
-    const message = won 
-      ? `Congratulations! You won!` 
-      : `Game Over! The word was ${word}`;
+  constructor(status: GameOver, word?: string) {
+    const message = status === GameOver.WIN
+      ? `You've won!` 
+      : `The word was ${word}`;
     super(message);
     this.name = "GameOverError";
-    this.won = won;
+    this.status = status;
   }
 }

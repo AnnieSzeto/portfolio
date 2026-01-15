@@ -29,12 +29,12 @@
 // }
 
 interface Window {
-    components?: {
-        modal?: {
+    components: {
+        modal: {
             open: (key: string, data: any) => void;
+            close: () => void;
             key: string;
             data: any;
-            close: () => void;
         };
     };
 }

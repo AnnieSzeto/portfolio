@@ -5,3 +5,8 @@ export enum wordleGrade {
 }
 
 export type wordleRows = 0 | 1 | 2 | 3 | 4 | 5
+
+export enum GameOver {
+  WIN = 'win',
+  LOSE = 'lose'
+}

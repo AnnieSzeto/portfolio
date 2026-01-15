@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useStore } from "@nanostores/react";
 
 import { validateWord, wordle } from "@stores/wordle";
 import WordleBox from "./WordleBox";
 import { GameOverError, InvalidWordLengthError, WordNotFoundError } from "./errors";
-import { wordleGrade, type wordleRows } from "./types";
+import { GameOver, wordleGrade, type wordleRows } from "./types";
 
 interface WordleLineProps {
   row: wordleRows;
@@ -19,6 +19,7 @@ const WordleLine: React.FC<WordleLineProps> = ({ row }) => {
   );
   const [word, setWord] = useState<string>(initialWord || wordle.get().guessssWord ||  '');
   const [incorrect, setIncorrect] = useState<"" | "shake">("");
+  const pendingModalRef = useRef<{ type: GameOver; message: string } | null>(null);
 
   const updateWord = (e: React.ChangeEvent<HTMLInputElement>) => {
     wordle.setKey("guessssWord", e.target.value.toUpperCase());
@@ -41,20 +42,19 @@ const WordleLine: React.FC<WordleLineProps> = ({ row }) => {
         wordle.setKey(row, word);
 
         if (results.every(r => r === wordleGrade.CORRECT)) {
-          throw new GameOverError(true);
+          throw new GameOverError(GameOver.WIN);
         }
 
         const nextLine = (document.querySelector(`#wordle-line-${row + 1} input`) as HTMLInputElement)
         if (nextLine) {
           nextLine.focus();
         } else {
-          throw new GameOverError(false, wordle.get().wordOfTheDay);
+          throw new GameOverError(GameOver.LOSE, wordle.get().wordOfTheDay);
         }
 
       } catch (e) {
         if (e instanceof GameOverError) {
-          console.log(e.message)
-          window.components?.modal?.open('wordle-gameover', {message: e.message})
+          pendingModalRef.current = { type: e.status, message: e.message };
         } else {
           if (e instanceof WordNotFoundError) {
             wordle.setKey("message", "This word is not in the list!");
@@ -73,6 +73,12 @@ const WordleLine: React.FC<WordleLineProps> = ({ row }) => {
       onAnimationEnd={() => setIncorrect("")}
       className={`flex gap-1 ${incorrect}`}
       id={`wordle-line-${row}`}
+      onTransitionEnd={() => {
+        if (pendingModalRef.current) {
+          window.components.modal.open('wordle-gameover', pendingModalRef.current);
+          pendingModalRef.current = null;
+        }
+    }}
     >
       <input
         className="border absolute opacity-0"

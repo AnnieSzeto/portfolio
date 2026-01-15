@@ -76,13 +76,13 @@ main {
     border: none;
     padding: 0;
     margin: 0;
-    max-width: none;  /* Remove browser default max-width */
+    max-width: none;
     max-height: none;
     color: var(--color-text);
   }
   dialog::backdrop {
     background: var(--color-filter);
-    backdrop-filter: blur(10px); 
+    backdrop-filter: blur(5px); 
   }
 }
 

@@ -1,19 +1,16 @@
 ---
 import Icon from "@utils/Icon.astro";
 import ModalContent from "./ModalContent";
+import './modal.css'
 ---
 
-<dialog id="modal" class="cursor-pointer w-full sm:max-w-4/5 sm:m-auto border-2 border-red-500 bg-neutral" aria-modal="false">
-  <div class="skin-modal modal-container relative border border-green-500">
-    <div class="h-full cursor-auto overflow-y-auto border border-blue-500">
-      <form method="dialog" class="absolute top-3 right-3 z-20 border border-orange-500">
-        <button class="modal-close-button cursor-pointer flex items-end gap-2 p-2 border border-cyan-500">
-          <Icon icon="cross" class="h-8 w-8" />
-        </button>
-      </form>
-      <ModalContent client:only="react" />
-    </div>
-  </div>
+<dialog id="modal" class="cursor-pointer mt-auto rounded-t-xl sm:rounded-md min-w-full min-h-50 sm:min-w-60 sm:max-w-4/5 sm:m-auto overflow-y-auto bg-neutral" aria-modal="false">
+  <form method="dialog" class="absolute top-3 right-3 z-20">
+    <button class="modal-close-button cursor-pointer flex items-end">
+      <Icon icon="cross" class="h-6 w-6" />
+    </button>
+  </form>
+  <ModalContent client:only="react" />
 </dialog>
 
 <script>
@@ -21,17 +18,18 @@ import ModalContent from "./ModalContent";
 
   window.components = window.components || {};
   window.components.modal = {
-    key: null,
+    key: '',
     data: {},
     open: (key: string, data = {}) => {
       console.log("open seseme!");
       if (!key) return;
       window.components.modal.key = key;
       window.components.modal.data = data;
-
+      
       window.dispatchEvent(new Event("modal"));
       document.body.classList.add("scrollBlock");
       modal?.showModal();
+      modal.style.translate = '0 0';
     },
     close: () => {
       modal?.close();
@@ -40,6 +38,7 @@ import ModalContent from "./ModalContent";
 
   modal?.addEventListener("close", () => {
     document.body.classList.remove("scrollBlock");
+    modal.style.translate = '';
   });
 
   modal.addEventListener("click", e => {
