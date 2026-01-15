@@ -40,11 +40,10 @@ const WordleBox: React.FC<WordleBoxProps> = ({ row, index, grade }) => {
       id={`wordle-card-${row}-${index}`}
       style={{ transitionDelay: `${index * 200}ms` }}
       className="wordle-card font-bold text-3xl w-14 h-14 relative flex justify-center items-center transform-3d"
-      onTransitionEnd={(e) => index !== 4 && e.stopPropagation()}
+      onTransitionEnd={(e) => (e.target !== cardRef.current || index !== 4) && e.stopPropagation()}
     >
       <div
         className={`w-full h-full ${colour[grade]} absolute z-[-1] rotate-x-180 text-white backface-hidden flex justify-center items-center`}
-        onTransitionEnd={(e) => e.stopPropagation()}
       >
         {chara}
       </div>
