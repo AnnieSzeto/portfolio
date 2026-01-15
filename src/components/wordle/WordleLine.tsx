@@ -11,7 +11,7 @@ interface WordleLineProps {
 }
 
 const WordleLine: React.FC<WordleLineProps> = ({ row }) => {
-  const { currentRow } = useStore(wordle);
+  const { currentRow, disableInputs } = useStore(wordle);
   const initialWord = wordle.get()[row];
 
   const [letters, setLetters] = useState(
@@ -55,6 +55,7 @@ const WordleLine: React.FC<WordleLineProps> = ({ row }) => {
       } catch (e) {
         if (e instanceof GameOverError) {
           pendingModalRef.current = { type: e.status, message: e.message };
+          wordle.setKey('disableInputs', 'true')
         } else {
           if (e instanceof WordNotFoundError) {
             wordle.setKey("message", "This word is not in the list!");
@@ -87,6 +88,7 @@ const WordleLine: React.FC<WordleLineProps> = ({ row }) => {
         onKeyDown={handleKeyDown}
         value={word}
         readOnly={!(Number(currentRow) === row)}
+        disabled={disableInputs === "true"}
       />
       {letters.map((letter, index) => (
         <WordleBox key={index} index={index} row={row} grade={letter} />

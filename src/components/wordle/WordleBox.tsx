@@ -11,7 +11,7 @@ interface WordleBoxProps {
 }
 
 const WordleBox: React.FC<WordleBoxProps> = ({ row, index, grade }) => {
-  const { guessssWord, currentRow } = useStore(wordle);
+  const { guessssWord, currentRow, disableInputs} = useStore(wordle);
   const [chara, setChara] = useState<string>(wordle.get()[row][index] || "");
 
   const colour = {
@@ -48,7 +48,7 @@ const WordleBox: React.FC<WordleBoxProps> = ({ row, index, grade }) => {
       >
         {chara}
       </div>
-      <div className="w-full h-full border-2 border-lighter z-1 text-center backface-hidden flex justify-center items-center">
+      <div className={`w-full h-full ${disableInputs === "true" ? 'bg-lighter2 border-lighter2' : 'border-lighter'} border-2  z-1 text-center backface-hidden flex justify-center items-center`}>
         {chara}
       </div>
     </div>

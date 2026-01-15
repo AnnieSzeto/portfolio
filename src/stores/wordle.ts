@@ -9,10 +9,10 @@ import { wordleGrade } from "@components/wordle/types";
 import raw from "./words_alpha.txt?raw";
 
 const allwords = raw.split(/\r?\n/);
-const randomIndex = Math.floor(Math.random() * (allwords.length - 1));
+const getRandomWord = ():string => allwords[Math.floor(Math.random() * allwords.length - 1)].toUpperCase();
 
-export const wordle = persistentMap("wordle:", {
-  wordOfTheDay: allwords[randomIndex].toUpperCase(),
+const initialState = {
+  wordOfTheDay: getRandomWord(),
   guessssWord: "",
   currentRow: "0",
   0: "",
@@ -24,23 +24,17 @@ export const wordle = persistentMap("wordle:", {
   message: "",
   messageTimeStamp: "",
   resetTimeStamp: "",
-});
+  disableInputs: "false",
+}
+
+export const wordle = persistentMap("wordle:", initialState);
 
 export const resetWordOfTheDay = () => {
-  const newRandomIndex = Math.floor(Math.random() * (allwords.length - 1));
-
-  wordle.setKey("wordOfTheDay", allwords[newRandomIndex].toUpperCase());
-  wordle.setKey("guessssWord", "");
-  wordle.setKey("currentRow", "0");
-  wordle.setKey(0, "");
-  wordle.setKey(1, "");
-  wordle.setKey(2, "");
-  wordle.setKey(3, "");
-  wordle.setKey(4, "");
-  wordle.setKey(5, "");
-  wordle.setKey("message", "");
-  wordle.setKey("messageTimeStamp", "");
-  wordle.setKey("resetTimeStamp", Date.now().toString());
+  wordle.set({
+    ...initialState,
+    wordOfTheDay: getRandomWord(),
+    resetTimeStamp: Date.now().toString(),
+  })
 };
 
 export const focusOnInput = () => {
