@@ -4,13 +4,18 @@
 //     const content: string;
 //     export default content;
 // }
-// declare namespace App {
-//     interface Locals {
+declare namespace App {
+        interface Locals {
+        i18n: (callback: () => string, ...params: any[]) => string;
+        lang: any;
+        currentLang: string;
+    }
+    // interface Locals {
 //         altitude: {
-//             i18n: any;
-//             commerce: any;
+            // i18n: any;
+            // commerce: any;
 //             blog: any;
-//             lang: any;
+            // lang: any;
 //             imagePrefix: string;
 //             runtime: any;
 //             createCacheKey: function;
@@ -25,10 +30,13 @@
 //             country: string;
 //         };
 //         tenantInstance: any;
-//     }
-// }
+    // }
+}
 
 interface Window {
+    i18n: (callback: () => string, ...params: any[]) => string;
+    lang: any;
+    currentLang: string;
     components: {
         modal: {
             open: (key: string, data: any) => void;

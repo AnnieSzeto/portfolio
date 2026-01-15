@@ -1,6 +1,7 @@
 // ModalContent.tsx
 import { lazy, Suspense, useEffect, useState } from "react";
-import WordleGameOverModal from "./WordleGameOverModal.tsx";
+import WordleGameOverModal from "./modals/WordleGameOverModal";
+import LanguageSettingsModal from "./modals/LanguageSettingsModal";
 
 const ModalContent = () => {
   const [key, setKey] = useState(window.components?.modal?.key);
@@ -16,6 +17,8 @@ const ModalContent = () => {
   }, []);
 
   switch (key) {
+    case "language-settings":
+        return <LanguageSettingsModal data={data} />
     case "wordle-gameover":
         return <WordleGameOverModal data={data} />
     //   const WordleGameOver = lazy(() => import("./WordleGameOverModal.tsx"));

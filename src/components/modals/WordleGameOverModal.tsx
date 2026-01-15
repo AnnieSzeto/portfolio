@@ -1,8 +1,5 @@
 // import { sanitizeHtml } from "@utils/index";
 import { GameOver } from "@components/wordle/types";
-import Icon from "@utils/Icon";
-import Picture from "@utils/Picture";
-import React, { useEffect, useState } from "react";
 
 
 interface WordleGameOverModalProps {

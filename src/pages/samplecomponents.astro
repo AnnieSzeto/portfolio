@@ -2,6 +2,8 @@
 import Divider from "../components/Divider.astro";
 import InfiniteScrolling from "../components/infScroll/InfiniteScrolling.astro";
 import Layout from "../layouts/Layout.astro";
+
+const { i18n, lang } = Astro.locals
 ---
 
 <Layout>
@@ -44,6 +46,8 @@ import Layout from "../layouts/Layout.astro";
       </ul>
     </section>
   </div>
+
+  <div>{i18n(() => lang.button.test.more)}</div>
   <Divider />
   <div class="flex flex-col w-full">
     <InfiniteScrolling />

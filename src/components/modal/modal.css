@@ -1,6 +1,0 @@
-@media (max-width: 640px) {
-  #modal {
-    transition: all 0.5s;
-    translate: 0 100%;
-  }
-}

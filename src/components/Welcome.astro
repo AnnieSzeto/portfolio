@@ -1,5 +1,6 @@
 ---
 import Icon from "@utils/Icon.astro";
+const { i18n, lang } = Astro.locals;
 ---
 
 <div id="container" class="w-full h-full flex flex-col justify-center items-center gap-5" >
@@ -17,6 +18,8 @@ import Icon from "@utils/Icon.astro";
       >Join our Discord <Icon icon="discord" class="h-6 ml-2" />
     </a>
   </section>
+  <div>{i18n(() => lang.nav.home)}</div>
+  <div>{i18n(() => lang.button.test.more)}</div>
 </div>
 
 <style>

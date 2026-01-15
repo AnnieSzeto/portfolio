@@ -10,7 +10,7 @@
   --color-neutral: white;
   --color-neutral-opposite: oklch(96.7% 0.001 286.375);
   --color-lighter: oklch(86.9% 0.022 252.894);
-  --color-lighter2: oklch(91.314% 0.0145 254.734);
+  --color-lighter2: oklch(94.554% 0.00879 264.609);
 
   --color-primary: oklch(96.7% 0.001 286.375);
   --color-secondary: oklch(54.6% 0.245 262.881);
@@ -113,6 +113,13 @@ input {
 }
 #theme:checked + svg path:first-of-type {
   opacity: 1;
+}
+
+@media (max-width: 640px) {
+  #modal {
+    transition: all 0.5s;
+    translate: 0 100%;
+  }
 }
 
 h2 span:last-of-type {

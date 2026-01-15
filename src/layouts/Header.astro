@@ -1,5 +1,8 @@
 ---
 import Icon from "../utils/Icon.astro";
+import {LangSwitcher} from "./LangSwitcher"
+
+const { i18n, lang, currentLang } = Astro.locals
 
 const links = [
   {src: "/", text: "Back To Home :)"},
@@ -21,6 +24,7 @@ const links = [
     <a href="/">
       <Icon icon="astro" width="115" height="48" alt="Astro Homepage" />
     </a>
+    <LangSwitcher client:load i18n={i18n}, lang={lang}  currentLangugage={currentLang}/>
   </div>
 
   <ul id="menuu" class="fixed z-49 top-10 translate-y-[-150%] left-0 w-100 h-[50%] py-5 bg-linear-to-b from-main to-transparent flex flex-col duration-500" >

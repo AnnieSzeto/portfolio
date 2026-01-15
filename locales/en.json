@@ -1,0 +1,11 @@
+{
+  "nav": {
+    "home": "Honanime"
+  },
+  "button": {
+    "text": "click!",
+    "test" : {
+        "more": "more"
+    }
+  }
+}
