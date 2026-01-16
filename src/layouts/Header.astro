@@ -21,7 +21,7 @@ const links: { src: string; text: string }[] = lang.header.nav.links || [];
 
   <ul
     id="menuu"
-    class="fixed z-49 top-0 translate-y-[-150%] left-0 w-full sm:w-100 pt-15 pb-25 bg-linear-to-b from-main to-transparent flex flex-col duration-500"
+    class="fixed z-49 top-0 translate-y-[-150%] left-0 w-full sm:w-100 pt-15 pb-20 bg-linear-to-b from-main to-transparent flex flex-col duration-500"
   >
     {
       links.map((link, index) => (
@@ -60,7 +60,7 @@ const links: { src: string; text: string }[] = lang.header.nav.links || [];
     hambaga.addEventListener("click", toggleMenu);
 
     window.addEventListener("click", (e: MouseEvent) => {
-      if (!header.contains(e.target as Node)) toggleMenu()
+      if (isOpen && !header.contains(e.target as Node)) toggleMenu()
     });
   }
 

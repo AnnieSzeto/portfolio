@@ -165,7 +165,7 @@ select {
 }
 
 #menuu {
-  mask: linear-gradient(black, black, transparent);
+  mask: linear-gradient(black, black, black, transparent);
   backdrop-filter: blur(5px);
 }
 
