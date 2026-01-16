@@ -1,10 +1,11 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { wordle, resetWordOfTheDay, focusOnInput } from "@stores/wordle";
 import WordleLine from "./WordleLine";
 import "./wordle.css";
 import { useStore } from "@nanostores/react";
-import type { wordleRows } from "./types";
+import type { GameOver, wordleRows } from "./types";
 import Icon from "@utils/Icon";
+import WordleKeyboard from "./WordleKeyboard";
 
 const WordleNotification: React.FC = () => {
   const { message, messageTimeStamp } = useStore(wordle);
@@ -17,8 +18,13 @@ const WordleNotification: React.FC = () => {
 };
 
 const Wordle: React.FC = () => {
-  console.log(wordle.get().wordOfTheDay);
+  console.log("Word of the day", wordle.get().wordOfTheDay);
   const { resetTimeStamp } = useStore(wordle);
+  const [showKeyboard, setShowKeyboard] = useState(false);
+  const keyboardRef = useRef<HTMLDivElement>(null);
+  const pendingModalRef = useRef<{ type: GameOver; message: string } | null>(
+      null,
+    );
 
   useEffect(() => {
     focusOnInput();
@@ -26,33 +32,49 @@ const Wordle: React.FC = () => {
 
   const rows = [0, 1, 2, 3, 4, 5];
 
+  useEffect(() => {
+    if (!keyboardRef.current) return;
+    if (showKeyboard) {
+      keyboardRef.current.style.translate = "0 0";
+    } else {
+      keyboardRef.current.style.translate = "";
+    }
+  }, [showKeyboard]);
+
   return (
     <div
-      className="wordle mx-auto w-full min-w-100 max-w-250 p-10 flex flex-col gap-8 items-center bg-neutral shadow-shadow rounded-md"
+      className="wordle mx-auto my-20 w-full min-w-80 max-w-250 p-10 py-20 flex flex-col gap-2 sm:gap-4 items-center bg-neutral shadow-shadow rounded-md"
       onClick={focusOnInput}
     >
       <h2 className="text-4xl font-bold">
         <span>Mini-Wordle :D</span>
       </h2>
-      <details className="w-full min-w-50 max-w-100">
-        <summary className="">Click for notes</summary>
-        <p>time? some fun fact abt myself and playing wordle?</p>
-      </details>
-
-      <div key={resetTimeStamp} className="flex flex-col gap-1">
-        {rows.map((row, index) => (
-          <WordleLine key={index} row={index as wordleRows} />
-        ))}
-      </div>
-      <WordleNotification />
-
       <button
-        className="flex gap-2 rounded-full p-2 items-center hover:bg-neutral-opposite cursor-pointer"
+        className="flex gap-2 rounded-full p-2 items-center hover:bg-neutral-opposite active:bg-neutral-opposite cursor-pointer"
         onClick={resetWordOfTheDay}
       >
         <Icon icon="reload" className="h-8 w-8" strokeWidth="40" />
         <span className="pr-2">Reset Word</span>
       </button>
+
+      <div key={resetTimeStamp} className="wordle-grid flex flex-col gap-1">
+        {rows.map((row, index) => (
+          <WordleLine modalRef={pendingModalRef} key={index} row={index as wordleRows} />
+        ))}
+      </div>
+      <WordleNotification />
+      <button
+        className="flex gap-3 rounded-full p-2 px-4 items-center hover:bg-neutral-opposite active:bg-neutral-opposite cursor-pointer"
+        onClick={() => setShowKeyboard(!showKeyboard)}
+      >
+        <Icon icon="keyboard" className="h-8 w-8" />
+        Toggle Keyboard
+      </button>
+      <WordleKeyboard
+        modalRef={pendingModalRef}
+        keyboardRef={keyboardRef}
+        closeKeyboard={setShowKeyboard}
+      />
     </div>
   );
 };

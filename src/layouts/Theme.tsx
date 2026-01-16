@@ -23,7 +23,7 @@ const Theme: React.FC = () => {
   };
 
   return (
-    <label htmlFor="theme" className="fixed bottom-4 right-4 cursor-pointer">
+    <label htmlFor="theme" className="fixed bottom-2 right-2 sm:bottom-4 sm:right-4 cursor-pointer">
       <span className="sr-only">Toggle Theme</span>
       <input
         className="sr-only"

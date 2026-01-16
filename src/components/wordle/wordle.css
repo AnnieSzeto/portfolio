@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
-.wordle *{
+.wordle * {
+  transition: 0s;
+}
+
+.wordle .wordle-grid *{
   transition: 600ms;
 }
 

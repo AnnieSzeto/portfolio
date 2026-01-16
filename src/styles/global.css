@@ -14,6 +14,7 @@
 
   --color-primary: oklch(96.7% 0.001 286.375);
   --color-secondary: oklch(54.6% 0.245 262.881);
+  --color-faded: oklch(72.752% 0.02949 248.301);
   --color-glow: oklch(92.472% 0.04658 228.246);
   --color-highlight: oklch(78.9% 0.154 211.53);
 
@@ -33,11 +34,12 @@
   --color-shade: rgb(19, 81, 112);
   --color-neutral: oklch(21% 0.006 285.885);
   --color-neutral-opposite: black;
-  --color-lighter: oklch(37.2% 0.044 257.287);
+  --color-lighter: oklch(38.197% 0.04164 255.447);
   --color-lighter2: oklch(28.585% 0.04005 256.253);
 
   --color-primary: oklch(21% 0.006 285.885);
   --color-secondary: oklch(70.7% 0.165 254.624);
+  --color-faded: oklch(28.258% 0.03958 257.788);
   --color-glow: oklch(33.079% 0.05805 234.96);
   --color-highlight: oklch(78.9% 0.154 211.53);
 
@@ -67,8 +69,8 @@ html,
 body,
 main {
   margin: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   color: var(--color-text);
 }
 
@@ -158,11 +160,19 @@ select {
   backdrop-filter: blur(5px);
 }
 
-#modal {
+#wordle-keyboard {
+  transition: translate 0.5s;
+  translate: 0 100%;
+  button {
+    transition: all 0.3s;
+  }
+}
+
+#modal, #wordle-keyboard {
   box-shadow: 0px 0px 40px -5px var(--color-glow);
 }
 @media (max-width: 640px) {
-  #modal {
+  #modal{
     transition: all 0.5s;
     translate: 0 100%;
   }
