@@ -9,7 +9,9 @@ import ModalContent from "./ModalContent";
       <Icon icon="cross" class="h-6 w-6" />
     </button>
   </form>
-  <ModalContent client:only="react" />
+  <div class="min-h-100 sm:min-h-50">
+    <ModalContent client:only="react" />
+  </div>
 </dialog>
 
 <script>
@@ -26,7 +28,6 @@ import ModalContent from "./ModalContent";
       window.components.modal.data = data;
       
       window.dispatchEvent(new Event("modal"));
-      document.body.classList.add("scrollBlock");
       modal?.showModal();
       modal.style.translate = '0 0';
     },
@@ -36,7 +37,6 @@ import ModalContent from "./ModalContent";
   };
 
   modal?.addEventListener("close", () => {
-    document.body.classList.remove("scrollBlock");
     modal.style.translate = '';
   });
 

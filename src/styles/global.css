@@ -5,7 +5,7 @@
   --color-main-transparent: rgba(255, 255, 255, 0.6);
   --color-main-clear: rgba(255, 255, 255, 0.2);
   --color-shadow: rgba(0, 0, 0, 0.2);
-  --color-filter: rgba(0, 0, 0, 0.3);
+  --color-filter: rgba(0, 0, 0, 0.2);
   --color-shade: rgba(0, 0, 0, 0.1);
   --color-neutral: white;
   --color-neutral-opposite: oklch(96.7% 0.001 286.375);
@@ -29,7 +29,7 @@
   --color-main-transparent: rgba(0, 0, 0, 0.6);
   --color-main-clear: rgba(0, 0, 0, 0.2);
   --color-shadow: rgb(0, 0, 0);
-  --color-filter: rgba(19, 26, 29, 0.5);
+  --color-filter: rgba(34, 49, 55, 0.5);
   --color-shade: rgb(19, 81, 112);
   --color-neutral: oklch(21% 0.006 285.885);
   --color-neutral-opposite: black;
@@ -59,7 +59,7 @@
     "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
     Arial, sans-serif;
   transition:
-    all 0.2s,
+    all 0.3s,
     color 0s;
 }
 
@@ -153,6 +153,11 @@ select {
   opacity: 1;
 }
 
+#menuu {
+  mask: linear-gradient(black, black, transparent);
+  backdrop-filter: blur(5px);
+}
+
 #modal {
   box-shadow: 0px 0px 40px -5px var(--color-glow);
 }
@@ -163,7 +168,7 @@ select {
   }
 }
 
-#language-switch {
+.header-link {
   border: 1px solid transparent;
   &:hover {
     border-image: linear-gradient(transparent, var(--color-lighter), transparent) 1;

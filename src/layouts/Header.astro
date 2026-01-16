@@ -7,8 +7,8 @@ const links: {src:string, text:string}[] = lang.header.nav.links || []
 ---
 
 <header id="header" class="z-99">
-  <div id="fixed-header" class="fixed z-50 w-full h-10 bg-main px-10 flex items-center justify-between shadow-sm" >
-    <button id="hambaga" class="group flex flex-col justify-around p-1 h-6 w-6 cursor-pointer" >
+  <div id="fixed-header" class="fixed z-50 w-full h-10 bg-main px-10 flex items-center justify-between shadow-sm shadow-lighter2" >
+    <button id="hambaga" class="header-link group flex flex-col justify-around p-1 h-full w-10 p-3 cursor-pointer" >
       <div class="w-full h-0.5 rounded bg-text"></div>
       <div class="w-3/4 group-hover:w-full h-0.5 rounded bg-text duration-300">
       </div>
@@ -21,7 +21,7 @@ const links: {src:string, text:string}[] = lang.header.nav.links || []
     <LangSwitcher client:load i18n={i18n}, lang={lang}  currentLangugage={currentLang}/>
   </div>
 
-  <ul id="menuu" class="fixed z-49 top-10 translate-y-[-150%] left-0 w-100 h-[50%] py-5 bg-linear-to-b from-main to-transparent flex flex-col duration-500" >
+  <ul id="menuu" class="fixed z-49 top-10 translate-y-[-150%] left-0 w-full sm:w-100 pt-5 pb-20 bg-linear-to-b from-main to-transparent flex flex-col duration-500" >
     {links.map((link) => 
       <li class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer" >
         <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group" >
