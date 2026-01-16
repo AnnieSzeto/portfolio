@@ -21,7 +21,7 @@
   --color-text: oklch(37% 0.013 285.805);
 
   --color-success: oklch(67.705% 0.18576 146.19);
-  --color-error: oklch(55.411% 0.18703 25.762);
+  --color-error: oklch(58.283% 0.21487 27.117);
   --color-warning: oklch(81.169% 0.1415 93.66);
 }
 
@@ -44,10 +44,10 @@
   --color-highlight: oklch(78.9% 0.154 211.53);
 
   --color-text: oklch(92% 0.004 286.32);
-  
-  --color-success:oklch(55.999% 0.14402 146.791);
-  --color-error:oklch(50.281% 0.1451 23.924);
-  --color-warning:oklch(67.793% 0.10724 93.393);
+
+  --color-success: oklch(55.999% 0.14402 146.791);
+  --color-error: oklch(61.674% 0.18128 24.11);
+  --color-warning: oklch(67.793% 0.10724 93.393);
 }
 
 /* @font-face {
@@ -87,7 +87,7 @@ main {
   }
   dialog::backdrop {
     background: var(--color-filter);
-    backdrop-filter: blur(5px); 
+    backdrop-filter: blur(5px);
   }
 }
 
@@ -102,6 +102,15 @@ select {
   appearance: none;
 }
 
+.header-transition {
+  transition: transform 0.3s ease-in-out;
+  will-change: transform;
+}
+
+.header-hidden {
+  transform: translateY(-125%);
+}
+
 .radio-lang-input[type="radio"] {
   appearance: none;
   margin: 0;
@@ -110,7 +119,7 @@ select {
 
   height: 44px;
   width: 44px;
-  background:var(--color-lighter);
+  background: var(--color-lighter);
   border-radius: 50%;
 
   display: grid;
@@ -119,7 +128,7 @@ select {
 
 .radio-lang-input[type="radio"]::before {
   content: "";
-  
+
   height: 50px;
   width: 50px;
 
@@ -168,11 +177,12 @@ select {
   }
 }
 
-#modal, #wordle-keyboard {
+#modal,
+#wordle-keyboard {
   box-shadow: 0px 0px 40px -5px var(--color-glow);
 }
 @media (max-width: 640px) {
-  #modal{
+  #modal {
     transition: all 0.5s;
     translate: 0 100%;
   }
@@ -181,7 +191,12 @@ select {
 .header-link {
   border: 1px solid transparent;
   &:hover {
-    border-image: linear-gradient(transparent, var(--color-lighter), transparent) 1;
+    border-image: linear-gradient(
+        transparent,
+        var(--color-lighter),
+        transparent
+      )
+      1;
   }
 }
 

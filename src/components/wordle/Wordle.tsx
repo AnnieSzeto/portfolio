@@ -11,7 +11,7 @@ const WordleNotification: React.FC = () => {
   const { message, messageTimeStamp } = useStore(wordle);
 
   return (
-    <span key={messageTimeStamp} className="fade h-8">
+    <span key={messageTimeStamp} className="fade h-8 text-error">
       {message}
     </span>
   );

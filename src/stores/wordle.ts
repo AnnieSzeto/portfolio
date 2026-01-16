@@ -5,7 +5,12 @@ import {
   InvalidWordLengthError,
   WordNotFoundError,
 } from "@components/wordle/errors";
-import { GameOver, wordleGrade, type wordleLetters, type wordleRows } from "@components/wordle/types";
+import {
+  GameOver,
+  wordleGrade,
+  type wordleLetters,
+  type wordleRows,
+} from "@components/wordle/types";
 
 import raw from "./words_alpha.txt?raw";
 
@@ -67,7 +72,7 @@ export const resetWordOfTheDay = () => {
     wordOfTheDay: getRandomWord(),
     resetTimeStamp: Date.now().toString(),
   });
-  wordlekeys.set(initialKeyboard)
+  wordlekeys.set(initialKeyboard);
 };
 
 export const focusOnInput = () => {
@@ -97,69 +102,56 @@ export const validateWord = (word?: string) => {
   });
 
   return checkWord.split("").map((letter, index) => {
+    const key = letter as keyof typeof initialKeyboard;
+
     if (letter === wordOfTheDay[index]) {
-      wordlekeys.setKey(
-        letter as keyof typeof initialKeyboard,
-        wordleGrade.CORRECT.toString(),
-      );
+      wordlekeys.setKey(key, wordleGrade.CORRECT.toString());
       return wordleGrade.CORRECT;
-    } else if (letterCounts.get(letter)! > 0) {
-      if (
-        keystate[letter as keyof typeof initialKeyboard] !==
-        wordleGrade.CORRECT.toString()
-      ) {
-        wordlekeys.setKey(
-          letter as keyof typeof initialKeyboard,
-          wordleGrade.CLOSE.toString(),
-        );
+    }
+    if (letterCounts.get(letter)! > 0) {
+      if (keystate[key] !== wordleGrade.CORRECT.toString()) {
+        wordlekeys.setKey(key, wordleGrade.CLOSE.toString());
       }
       letterCounts.set(letter, letterCounts.get(letter)! - 1);
       return wordleGrade.CLOSE;
-    } else {
-      if (
-        !keystate[letter as keyof typeof initialKeyboard]
-      ) {
-        wordlekeys.setKey(
-          letter as keyof typeof initialKeyboard,
-          wordleGrade.INCORRECT.toString(),
-        );
-      }
-      return wordleGrade.INCORRECT;
     }
+    if (!keystate[key]) {
+      wordlekeys.setKey(key, wordleGrade.INCORRECT.toString());
+    }
+    return wordleGrade.INCORRECT;
   });
 };
 
 export const submitGuess = () => {
   const { currentRow, guessssWord, wordOfTheDay } = wordle.get();
   const row = Number(currentRow) as wordleRows;
-  
+
   try {
     const results = validateWord();
-    
+
     wordle.setKey(row, guessssWord);
     wordle.setKey("guessssWord", "");
     wordle.setKey("currentRow", (row + 1).toString());
-    
-    if (results.every(r => r === wordleGrade.CORRECT)) {
+
+    if (results.every((r) => r === wordleGrade.CORRECT)) {
       throw new GameOverError(GameOver.WIN);
     }
     if (row >= 5) {
       throw new GameOverError(GameOver.LOSE, wordOfTheDay);
     }
-    
+
     return { status: null, error: null };
-    
   } catch (e) {
     if (e instanceof GameOverError) {
-      wordle.setKey('disableInputs', 'true');
+      wordle.setKey("disableInputs", "true");
       return { status: e.status, message: e.message, error: null };
-    } else if (e instanceof WordNotFoundError) {
+    }
+
+    if (e instanceof WordNotFoundError) {
       wordle.setKey("message", "This word is not in the list!");
     } else if (e instanceof InvalidWordLengthError) {
       wordle.setKey("message", "Word must be 5 letters!");
     }
     wordle.setKey("messageTimeStamp", Date.now().toString());
-    
-    return { status: null, error: 'validation' };
   }
 };

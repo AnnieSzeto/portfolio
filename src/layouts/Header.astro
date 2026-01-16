@@ -1,72 +1,102 @@
 ---
 import Icon from "../utils/Icon.astro";
-import {LangSwitcher} from "./LangSwitcher"
+import { LangSwitcher } from "./LangSwitcher";
 
-const { i18n, lang, currentLang } = Astro.locals
-const links: {src:string, text:string}[] = lang.header.nav.links || []
+const { i18n, lang, currentLang } = Astro.locals;
+const links: { src: string; text: string }[] = lang.header.nav.links || [];
 ---
 
 <header id="header" class="z-99">
-  <div id="fixed-header" class="fixed z-50 w-full h-10 bg-main px-10 flex items-center justify-between shadow-sm shadow-lighter2" >
-    <button id="hambaga" class="header-link group flex flex-col justify-around p-1 h-full w-10 p-3 cursor-pointer" >
+  <div id="fixed-header" class="header-transition fixed z-50 w-full h-10 bg-main px-1 sm:px-5 md:px-10 flex items-center justify-between shadow-sm shadow-lighter2">
+    <button id="hambaga" class="header-link group flex flex-col justify-around p-1 h-full w-10 p-3 cursor-pointer">
       <div class="w-full h-0.5 rounded bg-text"></div>
-      <div class="w-3/4 group-hover:w-full h-0.5 rounded bg-text duration-300">
-      </div>
-      <div class="w-1/2 group-hover:w-full h-0.5 rounded bg-text duration-300">
-      </div>
+      <div class="w-3/4 group-hover:w-full h-0.5 rounded bg-text duration-300"></div>
+      <div class="w-1/2 group-hover:w-full h-0.5 rounded bg-text duration-300"></div>
     </button>
     <a href="/">
       <Icon icon="astro" width="115" height="48" alt="Astro Homepage" />
     </a>
-    <LangSwitcher client:load i18n={i18n}, lang={lang}  currentLangugage={currentLang}/>
+    <LangSwitcher client:load i18n={i18n} , lang={lang} currentLangugage={currentLang} />
   </div>
 
-  <ul id="menuu" class="fixed z-49 top-10 translate-y-[-150%] left-0 w-full sm:w-100 pt-5 pb-20 bg-linear-to-b from-main to-transparent flex flex-col duration-500" >
-    {links.map((link) => 
-      <li class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer" >
-        <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group" >
-          <a class="group-hover:text-shadow-md text-shadow-shade" href={link.src}>{i18n(()=> link.text)}</a >
-        </div>
-      </li>
-    )}
+  <ul
+    id="menuu"
+    class="fixed z-49 top-0 translate-y-[-150%] left-0 w-full sm:w-100 pt-15 pb-25 bg-linear-to-b from-main to-transparent flex flex-col duration-500"
+  >
+    {
+      links.map((link, index) => (
+        <li 
+        style={{ transitionDelay: `${100 + (index + 1) * 150}ms` }}
+        class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer">
+          <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group">
+            <a class="group-hover:text-shadow-md text-shadow-shade" href={link.src}>
+              {i18n(() => link.text)}
+            </a>
+          </div>
+        </li>
+      ))
+    }
   </ul>
 </header>
 
 <script>
   const header = document.getElementById("header");
+  const fixedheader = document.getElementById("fixed-header");
   const hambaga = document.getElementById("hambaga");
   const menu = document.getElementById("menuu");
 
   if (hambaga && menu && header) {
     const items = menu.getElementsByClassName("menu-items");
+    let isOpen = false;
 
-    const openMenu = () => {
-      menu.style.translate = "0";
-      Array.from(items).forEach((item, index) => {
-        (item as HTMLElement).style.translate = "0";
-        (item as HTMLElement).style.transitionDelay =
-          `${100 + (index + 1) * 150}ms`;
-      });
-    };
-    const closeMenu = () => {
-      menu.style.translate = "0 -150%";
-      Array.from(items).forEach((item) => {
-        (item as HTMLElement).style.translate = "-100%";
+    const toggleMenu = () => {
+      isOpen = !isOpen;
+      menu.style.translate = isOpen? "0" : "0 -150%";
+      Array.from(items).forEach(item => {
+        (item as HTMLElement).style.translate = isOpen? "0" : "-100%";
       });
     };
 
-    hambaga.addEventListener("click", () => {
-      hambaga.classList.toggle("clicked");
-
-      if (hambaga.classList.contains("clicked")) openMenu();
-      else closeMenu();
-    });
+    hambaga.addEventListener("click", toggleMenu);
 
     window.addEventListener("click", (e: MouseEvent) => {
-      if (!header.contains(e.target as Node)) {
-        closeMenu();
-        hambaga.classList.remove("clicked");
-      }
+      if (!header.contains(e.target as Node)) toggleMenu()
     });
   }
+
+  function initializeScrollBehavior() {
+    if (!fixedheader) return;
+
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+    const headerHeight = fixedheader.offsetHeight;
+
+    function updateHeader() {
+      const currentScrollY = window.scrollY;
+      const scrollingDown = currentScrollY > lastScrollY;
+
+      if (currentScrollY <= headerHeight) {
+        fixedheader?.classList.remove("header-hidden");
+      } else if (scrollingDown) {
+        fixedheader?.classList.add("header-hidden");
+      } else {
+        fixedheader?.classList.remove("header-hidden");
+      }
+
+      lastScrollY = currentScrollY;
+      ticking = false;
+    }
+
+    function handleScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+  }
+
+  initializeScrollBehavior();
 </script>
+
