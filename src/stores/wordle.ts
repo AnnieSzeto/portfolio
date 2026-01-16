@@ -8,6 +8,7 @@ import {
 import {
   GameOver,
   wordleGrade,
+  type SubmitGuessResult,
   type wordleLetters,
   type wordleRows,
 } from "@components/wordle/types";
@@ -83,7 +84,7 @@ export const focusOnInput = () => {
   )?.focus();
 };
 
-export const validateWord = (word?: string) => {
+export const validateWord = (word?: string): wordleGrade[] => {
   const { wordOfTheDay, guessssWord } = wordle.get();
   const keystate = wordlekeys.get();
 
@@ -122,7 +123,7 @@ export const validateWord = (word?: string) => {
   });
 };
 
-export const submitGuess = () => {
+export const submitGuess = (): SubmitGuessResult => {
   const { currentRow, guessssWord, wordOfTheDay } = wordle.get();
   const row = Number(currentRow) as wordleRows;
 
@@ -132,6 +133,7 @@ export const submitGuess = () => {
     wordle.setKey(row, guessssWord);
     wordle.setKey("guessssWord", "");
     wordle.setKey("currentRow", (row + 1).toString());
+    wordle.setKey("message", "");
 
     if (results.every((r) => r === wordleGrade.CORRECT)) {
       throw new GameOverError(GameOver.WIN);
@@ -140,7 +142,7 @@ export const submitGuess = () => {
       throw new GameOverError(GameOver.LOSE, wordOfTheDay);
     }
 
-    return { status: null, error: null };
+    return { status: null, message: "", error: null };
   } catch (e) {
     if (e instanceof GameOverError) {
       wordle.setKey("disableInputs", "true");
@@ -153,5 +155,7 @@ export const submitGuess = () => {
       wordle.setKey("message", "Word must be 5 letters!");
     }
     wordle.setKey("messageTimeStamp", Date.now().toString());
+
+    return { status: null, message: "", error: "validation" };
   }
 };

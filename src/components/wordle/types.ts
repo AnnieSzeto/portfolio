@@ -44,3 +44,9 @@ export const wordleColours = {
   [wordleGrade.CLOSE]: "bg-warning",
   [wordleGrade.INCORRECT]: "bg-faded",
 } as const;
+
+export type SubmitGuessResult = {
+  status: GameOver | null;
+  message: string;
+  error: "validation" | null;
+};
