@@ -1,15 +1,20 @@
+import { serverConfig } from '@config/server.js';
+
 export async function onRequest(context, next) {
     const { locals, cookies } = context;
     
-    const currentLang = cookies.get('lang')?.value || 'en';
+    const requestedLang = cookies.get('lang')?.value || serverConfig.languages.default;
+    const currentLang = serverConfig.languages.supported.includes(requestedLang) 
+        ? requestedLang 
+        : serverConfig.languages.default;
     
     let translations;
     try {
-        const translationsModule = await import(`../../locales/${currentLang}.json`);
+        const translationsModule = await serverConfig.translations[currentLang]();
         translations = translationsModule.default || translationsModule;
     } catch (error) {
-        console.warn(`Translation file not found for ${currentLang}, falling back to 'en'`);
-        const fallbackModule = await import(`../../locales/en.json`);
+        console.warn(`Translation file not found for ${currentLang}, falling back to default`);
+        const fallbackModule = await serverConfig.translations[serverConfig.languages.default]();
         translations = fallbackModule.default || fallbackModule;
     }
     

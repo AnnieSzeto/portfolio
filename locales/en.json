@@ -1,11 +1,32 @@
 {
+  "header": {
+    "nav": {
+      "links": [
+        { "src": "/", "text": "Back To Home :)" },
+        { "src": "/samplecomponents", "text": "Sample Components" },
+        { "src": "/miniprojects", "text": "Mini Projects" },
+        { "src": "/cv", "text": "Online CV" }
+      ]
+    },
+    "settings": {
+      "text": "Site Settings",
+      "language": "English"
+    }
+  },
+  "modal": {
+    "languagemodal": {
+      "title": "Your Settings",
+      "language": "Language:"
+    }
+  },
   "nav": {
-    "home": "Honanime"
+    "home": "Honanime",
+    "lang": "English"
   },
   "button": {
     "text": "click!",
-    "test" : {
-        "more": "more"
+    "test": {
+      "more": "more"
     }
   }
 }

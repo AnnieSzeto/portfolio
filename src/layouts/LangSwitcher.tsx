@@ -18,10 +18,9 @@ export const LangSwitcher: React.FC<LangSwitcherProps> = ({
     window.components.modal.open('language-settings', {})
   }
 
-  return <button onClick={openLangSettings}>
-    <Icon icon={`flag-${currentLangugage}`} className="h-8 w-8"/>
-    {i18n(() => lang.button.text)}
-    {currentLangugage}
+  return <button id="language-switch" className="flex h-full px-2 gap-2 items-center cursor-pointer text-sm" onClick={openLangSettings}>
+    <Icon icon={`flag-${currentLangugage}`} className="h-6 w-6"/>
+    {i18n(() => lang.nav.lang)}
   </button>
 }
 

@@ -1,11 +1,32 @@
 {
+  "header": {
+    "nav": {
+      "links": [
+        { "src": "/", "text": "回家 :)" },
+        { "src": "/samplecomponents", "text": "組件樣本" },
+        { "src": "/miniprojects", "text": "迷你項目" },
+        { "src": "/cv", "text": "網上簡歷" }
+      ]
+    },
+    "settings": {
+      "text": "Site Settings",
+      "language": "繁體中文"
+    }
+  },
+  "modal": {
+    "languagemodal": {
+      "title": "Your Settings",
+      "language": "Language:"
+    }
+  },
   "nav": {
-    "home": "hkhkhkhkh"
+    "home": "hkhkhkhkh",
+    "lang": "繁體中文"
   },
   "button": {
     "text": "hkhkhkhkh!",
-    "test" : {
-        "more": "hkhkhkhkhkhkhhkh"
+    "test": {
+      "more": "hkhkhkhkhkhkhhkh"
     }
   }
 }

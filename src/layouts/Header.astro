@@ -3,13 +3,7 @@ import Icon from "../utils/Icon.astro";
 import {LangSwitcher} from "./LangSwitcher"
 
 const { i18n, lang, currentLang } = Astro.locals
-
-const links = [
-  {src: "/", text: "Back To Home :)"},
-  {src: "/samplecomponents", text: "Sample Components"},
-  {src: "/miniprojects", text: "Mini Projects"},
-  {src: "/cv", text: "Online CV"},
-]
+const links: {src:string, text:string}[] = lang.header.nav.links || []
 ---
 
 <header id="header" class="z-99">
@@ -31,7 +25,7 @@ const links = [
     {links.map((link) => 
       <li class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer" >
         <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group" >
-          <a class="group-hover:text-shadow-md text-shadow-shade" href={link.src}>{link.text}</a >
+          <a class="group-hover:text-shadow-md text-shadow-shade" href={link.src}>{i18n(()=> link.text)}</a >
         </div>
       </li>
     )}

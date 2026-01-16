@@ -81,6 +81,7 @@ main {
     max-width: none;
     max-height: none;
     color: var(--color-text);
+    z-index: 30;
   }
   dialog::backdrop {
     background: var(--color-filter);
@@ -93,6 +94,43 @@ input {
   accent-color: var(--color-secondary);
   cursor: pointer;
   outline: none;
+}
+
+select {
+  appearance: none;
+}
+
+.radio-lang-input[type="radio"] {
+  appearance: none;
+  margin: 0;
+  font: inherit;
+  color: currentColor;
+
+  height: 44px;
+  width: 44px;
+  background:var(--color-lighter);
+  border-radius: 50%;
+
+  display: grid;
+  place-content: center;
+}
+
+.radio-lang-input[type="radio"]::before {
+  content: "";
+  
+  height: 50px;
+  width: 50px;
+
+  background: var(--color-secondary);
+  border-radius: 50%;
+  opacity: var(--selected);
+  z-index: -1;
+  transform: scale(1);
+  transition: 120ms transform ease-in-out;
+}
+
+.radio-lang-input[type="radio"]:checked::before {
+  opacity: 100%;
 }
 
 .sr-only {
@@ -115,10 +153,20 @@ input {
   opacity: 1;
 }
 
+#modal {
+  box-shadow: 0px 0px 40px -5px var(--color-glow);
+}
 @media (max-width: 640px) {
   #modal {
     transition: all 0.5s;
     translate: 0 100%;
+  }
+}
+
+#language-switch {
+  border: 1px solid transparent;
+  &:hover {
+    border-image: linear-gradient(transparent, var(--color-lighter), transparent) 1;
   }
 }
 
