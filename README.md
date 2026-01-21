@@ -15,5 +15,35 @@
 
 ### Docker build
 - bypass cert via: [forum post here](https://forums.docker.com/t/npm-install-in-docker-tutorial-is-taking-forever/139328/24)
+- on terminal `podman build -t portfolio-test .`
+- test locally: `docker run -p 8080:8080 portfolio-test`
+
 ### Cloudflare
 - for cloudflare cert path fixing, see [fuwarp](https://github.com/aberoham/fuwarp)
+
+
+
+# to read:
+## Install gcloud CLI
+gcloud init
+gcloud auth login
+
+## Deploy (one command!)
+gcloud run deploy portfolio \
+  --source . \
+  --platform managed \
+  --region us-central1 \
+  --allow-unauthenticated
+
+or
+gcloud run deploy portfolio \
+  --source . \
+  --platform managed \
+  --region us-central1 \
+  --allow-unauthenticated \
+  --port 8080
+
+### for env variables
+gcloud run deploy portfolio \
+  --set-env-vars "NODE_ENV=production" \
+  --source .
