@@ -137,7 +137,7 @@ export class TylerTheConnector extends Player {
   makeMove(board: Board): number {
     let bestMove = -1;
     const startTime = Date.now();
-    const timeLimit = 5000; // 10 seconds in milliseconds
+    const timeLimit = 6000; // 10 seconds in milliseconds
 
     for (let depth = 1; depth <= TylerTheConnector.MAX_DEPTH; depth++) {
       console.log(`Depth: ${depth}`);
@@ -375,15 +375,15 @@ export class TylerTheConnector extends Player {
             score += positionWeight;
 
             if (positionScore >= 400) {
-              score += 8000; // Huge reward for our own strong positions
+              score += 5000; // reward for strong positions
             }
           } else {
             score -= positionScore;
             score -= positionWeight;
 
             // Extra penalty for opponent threats
-            if (positionScore >= 400) {
-              score -= 8000;
+            if (positionScore > 400) {
+              score -= 15000;
             }
           }
         }
@@ -459,7 +459,11 @@ export class TylerTheConnector extends Player {
           if (previousPiece === counter) {
             gaps++;
           } else {
-            openStart = 1;
+            count > 0
+              ? gaps > 0
+                ? ((gaps -= 1), (openEnd = 1))
+                : (openEnd = 1)
+              : (openStart = 1);
           }
         } else {
           if (previousPiece === null) {
@@ -491,6 +495,7 @@ export class TylerTheConnector extends Player {
     ) {
       openEnd = 1;
     }
+
     return Math.max(
       maxScore,
       this.calculateScore(maxCount, gaps, openStart + openEnd, maxInARow),

@@ -156,7 +156,7 @@ function testScoreDirectionThreeGap(): void {
   );
 
   console.log(`Score: ${score}`);
-  console.log(score === 380 ? "✅ PASS" : "❌ FAIL");
+  console.log(score === 400 ? "✅ PASS" : "❌ FAIL");
 }
 
 function testScoreDirectionTwoGap(): void {
@@ -263,12 +263,56 @@ function testOpponentAboutToWinInColumn1(): void {
   );
 }
 
+function testImAboutToWinInToo(): void {
+  console.log("\n🧪 TEST: testOpponentAboutToWinInColumn1\n");
+
+  let board = new Board(new GameConfig(10, 8, 4));
+
+  board = new Board(board, 1, Counter.X);
+  board = new Board(board, 2, Counter.O);
+  board = new Board(board, 2, Counter.O);
+  board = new Board(board, 3, Counter.X);
+  board = new Board(board, 3, Counter.O);
+  board = new Board(board, 3, Counter.X);
+  board = new Board(board, 3, Counter.X);
+  board = new Board(board, 4, Counter.X);
+  board = new Board(board, 4, Counter.O);
+  board = new Board(board, 4, Counter.X);
+  board = new Board(board, 4, Counter.X);
+  board = new Board(board, 5, Counter.O);
+  board = new Board(board, 5, Counter.X);
+  board = new Board(board, 5, Counter.X);
+  board = new Board(board, 5, Counter.O);
+  board = new Board(board, 5, Counter.X);
+  board = new Board(board, 6, Counter.O);
+  board = new Board(board, 6, Counter.O);
+  board = new Board(board, 7, Counter.O);
+  board = new Board(board, 8, Counter.X);
+  board = new Board(board, 5, Counter.O);
+
+  printBoard(board);
+
+  const aiPlayer = new TylerTheConnector(Counter.X);
+  const chosenColumn = aiPlayer.makeMove(board);
+
+  const newBoard = new Board(board, chosenColumn, Counter.X);
+  console.log("Board after AI move:");
+  printBoard(newBoard);
+  console.log(
+    chosenColumn === 6
+      ? "✅ PASS: AI chose to win!"
+      : "❌ FAIL: AI chose to block the opponent's winning move!",
+  );
+}
+
 // Run all tests
 // testScoreDirectionThreeGap();
 // testScoreDirectionTwoGap();
 // testIsGameOver();
-// testOpponentAboutToWinInColumn1();
-// testScoreDirection();
+testOpponentAboutToWinInColumn1();
+testImAboutToWinInToo();
 // shouldReturnMove();
 
-simulateGame();
+// simulateGame();
+
+// to run tests: npx tsx .\src\components\connectfour\test.ts
