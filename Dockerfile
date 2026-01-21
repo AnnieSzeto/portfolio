@@ -1,21 +1,28 @@
-FROM node:lts
+FROM node:lts AS base
 WORKDIR /app
 
-# Copy package files
+# By copying only the package.json and package-lock.json here, we ensure that the following `-deps` steps are independent of the source code.
+# Therefore, the `-deps` steps will be skipped if only the source code changes.
 COPY package.json package-lock.json ./
 
-# Use yarn instead
-RUN corepack enable && yarn install
+COPY cacert.pem /usr/local/share/ca-certificates/cacert.pem
+RUN npm config set cafile /usr/local/share/ca-certificates/cacert.pem
 
-# Copy source
+FROM base AS prod-deps
+RUN npm install --omit=dev
+
+FROM base AS build-deps
+RUN npm install
+
+FROM build-deps AS build
 COPY . .
+RUN npm run build
 
-# Build
-RUN yarn build
+FROM base AS runtime
+COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=build /app/dist ./dist
 
-# Runtime
 ENV HOST=0.0.0.0
-ENV PORT=8080
-EXPOSE 8080
-
+ENV PORT=4321
+EXPOSE 4321
 CMD ["node", "./dist/server/entry.mjs"]
