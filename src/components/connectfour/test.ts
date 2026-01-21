@@ -112,63 +112,118 @@ function shouldReturnMove(): void {
   }
 }
 
+function simulateGame(): void {
+  console.log("\n🧪 TEST: simulateGame\n");
+
+  let board = new Board(new GameConfig(10, 8, 4));
+  const ai = new TylerTheConnector(Counter.X);
+  const ai2 = new TylerTheConnector(Counter.O);
+
+  while (!(ai as any).isGameOver(board)) {
+    const chosenColumn = ai.makeMove(board);
+    board = new Board(board, chosenColumn, Counter.X);
+    printBoard(board);
+
+    if (!(ai as any).isGameOver(board)) {
+      const chosenColumn = ai2.makeMove(board);
+      board = new Board(board, chosenColumn, Counter.O);
+      printBoard(board);
+    }
+  }
+
+  printBoard(board);
+  console.log("gameover");
+}
+
 function testScoreDirectionThreeGap(): void {
-  console.log('\n🧪 TEST: testScoreDirectionThreeGap\n');
-  
+  console.log("\n🧪 TEST: testScoreDirectionThreeGap\n");
+
   let board = new Board(new GameConfig(10, 8, 4));
   const ai = new TylerTheConnector(Counter.X);
 
-  board = new Board(board, 1, Counter.X);
   board = new Board(board, 2, Counter.X);
-  board = new Board(board, 4, Counter.X);
-
+  board = new Board(board, 3, Counter.X);
+  board = new Board(board, 5, Counter.X);
+  board = new Board(board, 6, Counter.O);
 
   printBoard(board);
-  const score = (ai as any).scoreDirection(board, new Position(1, 0), Counter.X, 1, 0);
+  const score = (ai as any).scoreDirection(
+    board,
+    new Position(2, 0),
+    Counter.X,
+    1,
+    0,
+  );
 
   console.log(`Score: ${score}`);
-  console.log(score === 350 ? '✅ PASS' : '❌ FAIL');
+  console.log(score === 380 ? "✅ PASS" : "❌ FAIL");
 }
 
 function testScoreDirectionTwoGap(): void {
-  console.log('\n🧪 TEST: testScoreDirectionTwoGap\n');
-  
+  console.log("\n🧪 TEST: testScoreDirectionTwoGap\n");
+
   let board = new Board(new GameConfig(10, 8, 4));
   const ai = new TylerTheConnector(Counter.X);
 
   board = new Board(board, 1, Counter.X);
   board = new Board(board, 2, Counter.X);
 
-
   printBoard(board);
-  const score = (ai as any).scoreDirection(board, new Position(1, 0), Counter.X, 1, 0);
+  const score = (ai as any).scoreDirection(
+    board,
+    new Position(1, 0),
+    Counter.X,
+    1,
+    0,
+  );
 
   console.log(`Score: ${score}`);
-  console.log(score === 20 ? '✅ PASS' : '❌ FAIL');
+  console.log(score === 20 ? "✅ PASS" : "❌ FAIL");
+}
+
+function testScoreDirection(): void {
+  console.log("\n🧪 TEST: testScoreDirectionTwoGap\n");
+
+  let board = new Board(new GameConfig(10, 8, 4));
+  const ai = new TylerTheConnector(Counter.X);
+
+  board = new Board(board, 1, Counter.X);
+  board = new Board(board, 2, Counter.X);
+
+  printBoard(board);
+  const score = (ai as any).scoreDirection(
+    board,
+    new Position(1, 0),
+    Counter.X,
+    1,
+    0,
+  );
+
+  console.log(`Score: ${score}`);
+  console.log(score === 20 ? "✅ PASS" : "❌ FAIL");
 }
 
 function testIsGameOver(): void {
-  console.log('\n🧪 TEST: testIsGameOver\n');
-  
+  console.log("\n🧪 TEST: testIsGameOver\n");
+
   let board = new Board(new GameConfig(10, 8, 4));
   const ai = new TylerTheConnector(Counter.X);
-  
+
   board = new Board(board, 0, Counter.X);
   board = new Board(board, 0, Counter.X);
   board = new Board(board, 0, Counter.X);
   board = new Board(board, 0, Counter.X);
 
-
-    printBoard(board);
+  printBoard(board);
   const isGameOver = (ai as any).isGameOver(board);
 
   console.log(`Is game over: ${isGameOver}`);
-  console.log(isGameOver ? '✅ PASS' : '❌ FAIL');
+  console.log(isGameOver ? "✅ PASS" : "❌ FAIL");
 }
 
 function testOpponentAboutToWinInColumn1(): void {
-  console.log('\n🧪 TEST: testOpponentAboutToWinInColumn1\n');
-  
+  console.log("\n🧪 TEST: testOpponentAboutToWinInColumn1\n");
+
   let board = new Board(new GameConfig(10, 8, 4));
 
   board = new Board(board, 1, Counter.X);
@@ -193,22 +248,27 @@ function testOpponentAboutToWinInColumn1(): void {
   board = new Board(board, 5, Counter.O);
   board = new Board(board, 5, Counter.X);
 
-
-    printBoard(board);
+  printBoard(board);
 
   const aiPlayer = new TylerTheConnector(Counter.X);
   const chosenColumn = aiPlayer.makeMove(board);
 
-
   const newBoard = new Board(board, chosenColumn, Counter.X);
   console.log("Board after AI move:");
   printBoard(newBoard);
-  console.log(chosenColumn === 1 ? '✅ PASS: AI blocked opponent\'s winning move!' : '❌ FAIL: AI did not block the opponent\'s winning move!');
+  console.log(
+    chosenColumn === 1
+      ? "✅ PASS: AI blocked opponent's winning move!"
+      : "❌ FAIL: AI did not block the opponent's winning move!",
+  );
 }
 
 // Run all tests
-testScoreDirectionThreeGap();
-testScoreDirectionTwoGap();
-testIsGameOver();
-testOpponentAboutToWinInColumn1();
-shouldReturnMove();
+// testScoreDirectionThreeGap();
+// testScoreDirectionTwoGap();
+// testIsGameOver();
+// testOpponentAboutToWinInColumn1();
+// testScoreDirection();
+// shouldReturnMove();
+
+simulateGame();

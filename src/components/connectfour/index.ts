@@ -1,13 +1,6 @@
 import { InvalidMoveException, TimeoutError } from "./errors";
 import { Counter } from "./types";
 
-// ============================================================================
-// CORE CLASSES
-// ============================================================================
-
-/**
- * Represents a position on the board
- */
 export class Position {
   constructor(
     private x: number,
@@ -23,9 +16,6 @@ export class Position {
   }
 }
 
-/**
- * Game configuration
- */
 export class GameConfig {
   constructor(
     private width: number,
@@ -46,9 +36,6 @@ export class GameConfig {
   }
 }
 
-/**
- * Game board
- */
 export class Board {
   private counterPlacements: (Counter | null)[][];
   private config: GameConfig;
@@ -122,9 +109,6 @@ export class Board {
   }
 }
 
-/**
- * Abstract player class
- */
 export abstract class Player {
   constructor(
     private counter: Counter,
@@ -142,13 +126,6 @@ export abstract class Player {
   }
 }
 
-// ============================================================================
-// AI IMPLEMENTATION
-// ============================================================================
-
-/**
- * Tyler The Connector - Connect 4 AI using Minimax with Alpha-Beta Pruning
- */
 export class TylerTheConnector extends Player {
   private static readonly MAX_DEPTH = 100;
   private readonly columnWeights = [0, 1, 4, 8, 14, 14, 8, 4, 1, 0];
@@ -160,7 +137,7 @@ export class TylerTheConnector extends Player {
   makeMove(board: Board): number {
     let bestMove = -1;
     const startTime = Date.now();
-    const timeLimit = 10000; // 10 seconds in milliseconds
+    const timeLimit = 5000; // 10 seconds in milliseconds
 
     for (let depth = 1; depth <= TylerTheConnector.MAX_DEPTH; depth++) {
       console.log(`Depth: ${depth}`);
@@ -173,7 +150,6 @@ export class TylerTheConnector extends Player {
           startTime,
           timeLimit,
         );
-        
       } catch (e) {
         if (e instanceof TimeoutError) {
           console.log(`TimeoutException: ${e.message}`);
@@ -218,7 +194,7 @@ export class TylerTheConnector extends Player {
             Number.MAX_SAFE_INTEGER,
             startTime,
             timeLimit,
-            depth
+            depth,
           );
           // console.log(`Column ${col}: score = ${score}`); // ADD THIS
 
@@ -236,7 +212,7 @@ export class TylerTheConnector extends Player {
       }
     }
 
-    console.log(`best score: ${bestScore}`);
+    // console.log(`best score: ${bestScore}`);
     return bestMove;
   }
 
@@ -248,7 +224,7 @@ export class TylerTheConnector extends Player {
     beta: number,
     startTime: number,
     timeLimit: number,
-  searchDepth: number, 
+    searchDepth: number,
   ): number {
     if (Date.now() - startTime >= timeLimit - 500) {
       throw new TimeoutError("Time limit reached");
@@ -272,7 +248,7 @@ export class TylerTheConnector extends Player {
               beta,
               startTime,
               timeLimit,
-              searchDepth
+              searchDepth,
             );
             maxEval = Math.max(maxEval, eval_);
             alpha = Math.max(alpha, eval_);
@@ -301,7 +277,7 @@ export class TylerTheConnector extends Player {
               beta,
               startTime,
               timeLimit,
-              searchDepth
+              searchDepth,
             );
             minEval = Math.min(minEval, eval_);
             beta = Math.min(beta, eval_);
@@ -389,36 +365,27 @@ export class TylerTheConnector extends Player {
           if (counter === null) continue;
 
           const positionScore = this.evaluatePosition(board, position, counter);
-        
-        if (counter === this.getCounter()) {
-          score += positionScore;
-          score += this.getPositionWeight(x, board.getConfig().getWidth());
-          
-          // Massive bonus for blocking opponent's 3-in-a-row
-          // Check if this position blocks an opponent threat
-          if (positionScore >= 300) {
-            score += 8000; // Huge reward for our own strong positions
-          }
-        } else {
-          score -= positionScore;
-          score -= this.getPositionWeight(x, board.getConfig().getWidth());
-          
-          // Extra penalty for opponent threats
-          if (positionScore >= 300) {
-            score -= 8000;
-          }
-        }
+          const positionWeight = this.getPositionWeight(
+            x,
+            board.getConfig().getWidth(),
+          );
 
-          // // Assign scores based on consecutive counters
-          // if (counter === this.getCounter()) {
-          //   score += this.evaluatePosition(board, position, counter);
-          //   score += this.getPositionWeight(x, board.getConfig().getWidth());
-          // } 
-          
-          // else {
-          //   score -= this.evaluatePosition(board, position, counter);
-          //   score -= this.getPositionWeight(x, board.getConfig().getWidth());
-          // }
+          if (counter === this.getCounter()) {
+            score += positionScore;
+            score += positionWeight;
+
+            if (positionScore >= 400) {
+              score += 8000; // Huge reward for our own strong positions
+            }
+          } else {
+            score -= positionScore;
+            score -= positionWeight;
+
+            // Extra penalty for opponent threats
+            if (positionScore >= 400) {
+              score -= 8000;
+            }
+          }
         }
       }
     }
@@ -457,53 +424,103 @@ export class TylerTheConnector extends Player {
     dx: number,
     dy: number,
   ): number {
-    let count = 0;
-    let openEnds = 0;
-    let gaps = 0;
     const x = position.getX();
     const y = position.getY();
 
-    const previousPosition = new Position(x - dx, y - dy);
+    let count = 0;
+    let openStart = 0;
+    let openEnd = 0;
+    let gaps = 0;
+    let inARow = 0;
+    let maxCount = 0;
+    let maxInARow = 0;
+    let maxScore = 0;
+    let previousPiece: Counter | null = null;
+
+    const previousPosition = new Position(x - 4 * dx, y - 4 * dy);
     if (
       board.isWithinBoard(previousPosition) &&
       !board.hasCounterAtPosition(previousPosition)
     ) {
-      openEnds++;
+      openStart = 1;
     }
 
-    // Count consecutive counters
-    for (let i = 0; i < 4; i++) {
+    for (let i = -3; i <= 3; i++) {
       const newPosition = new Position(x + i * dx, y + i * dy);
+      const piece = board.getCounterAtPosition(newPosition);
+
       if (board.isWithinBoard(newPosition)) {
-        const piece = board.getCounterAtPosition(newPosition)
-
-        if (counter === piece) {
+        if (piece === counter) {
           count++;
-
+          inARow++;
         } else if (piece === null) {
-          gaps ++
-        // } else if (!board.hasCounterAtPosition(newPosition)) {
-        //   openEnds++;
-        //   break;
+          maxInARow = Math.max(maxInARow, inARow);
+          inARow = 0;
+          if (previousPiece === counter) {
+            gaps++;
+          } else {
+            openStart = 1;
+          }
         } else {
-          break;
+          if (previousPiece === null) {
+            gaps > 0 ? (gaps -= 1) : (openStart = 0);
+            openEnd = 1;
+          }
+          maxCount = Math.max(maxCount, count);
+          maxScore = Math.max(
+            maxScore,
+            this.calculateScore(maxCount, gaps, openStart + openEnd, maxInARow),
+          );
+          count = 0;
+          openStart = 0;
+          openEnd = 0;
+          gaps = 0;
+          inARow = 0;
         }
+        previousPiece = piece;
       }
     }
 
-    // Scoring system for connected counters
-    if (count === 4) {
-      return 10000; // Winning position
-    } else if (count === 3 && openEnds === 2) {
-      return 400; // Strong position
-    } else if (count === 3 && openEnds === 1) {
-      return 300; // less Strong position
-    } else if (count === 2 && openEnds === 2) {
-      return 20; // Weak position
-    } else if (count === 2 && openEnds === 1) {
-      return 10; // Weaker position
-    }
+    maxCount = Math.max(maxCount, count);
+    maxInARow = Math.max(maxInARow, inARow);
 
+    const nextPosition = new Position(x + 4 * dx, y + 4 * dy);
+    if (
+      board.isWithinBoard(nextPosition) &&
+      !board.hasCounterAtPosition(nextPosition)
+    ) {
+      openEnd = 1;
+    }
+    return Math.max(
+      maxScore,
+      this.calculateScore(maxCount, gaps, openStart + openEnd, maxInARow),
+    );
+  }
+
+  private calculateScore(
+    count: number,
+    gaps: number,
+    openEnds: number,
+    maxInARow: number,
+  ): number {
+    if (maxInARow === 4) {
+      return 10000;
+    } else if (count >= 3 && gaps === 1) {
+      if (openEnds >= 1) {
+        return 400; // _XX_X
+      }
+      return 350; // XX_X
+    } else if (maxInARow === 3 && openEnds === 2) {
+      return 400; // _XXX_
+    } else if (maxInARow === 3 && openEnds === 1) {
+      return 300; // XXX_
+    } else if (maxInARow === 2 && gaps === 1 && openEnds >= 1) {
+      return 30; // X_X_, _X_X_
+    } else if (maxInARow === 2 && openEnds === 2) {
+      return 20; // _XX_
+    } else if (maxInARow === 2 && openEnds === 1) {
+      return 10; // XX_
+    }
     return 0;
   }
 
@@ -513,28 +530,4 @@ export class TylerTheConnector extends Player {
       board.isWithinBoard(position) && !board.hasCounterAtPosition(position)
     );
   }
-}
-
-// ============================================================================
-// EXAMPLE USAGE
-// ============================================================================
-
-/**
- * Example: Create a game and let the AI make a move
- */
-export function exampleUsage(): void {
-  // Create a standard Connect 4 board (7 wide, 6 tall, 4 in a row to win)
-  const config = new GameConfig(7, 6, 4);
-  const board = new Board(config);
-
-  // Create AI player
-  const ai = new TylerTheConnector(Counter.X);
-
-  // Make a move
-  const move = ai.makeMove(board);
-  console.log(`AI chose column: ${move}`);
-
-  // Apply the move
-  const newBoard = new Board(board, move, Counter.X);
-  console.log("Board after AI move:", newBoard.getCounterPlacements());
 }
