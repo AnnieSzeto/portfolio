@@ -24,4 +24,7 @@ pnpm-debug.log*
 .idea/
 
 # certs
-*.pem, *.pfx, *.cer, *.crt
+*.pem
+*.pfx
+*.cer
+*.crt
