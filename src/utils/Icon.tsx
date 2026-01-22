@@ -74,7 +74,7 @@ const Icon: React.FC<IconProps> = ({
   }, [svgContent, title, icon]);
 
   const fallbackInnerHTML =
-    '<rect width="24" height="24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />';
+    '<rect width="24" height="24" strokeLinecap="round" stroke-linejoin="round" strokeWidth="2" />';
   const fallbackAttributes = {
     xmlns: "http://www.w3.org/2000/svg",
     fill: "none",

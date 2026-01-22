@@ -1,8 +1,7 @@
 // test-minimax.ts
-
-import { GameConfig, Board, Position, TylerTheConnector } from "./index";
-import { InvalidMoveException, TimeoutError } from "./errors";
-import { Counter } from "./types";
+import { GameConfig, Board, Position, Counter } from "./core";
+import { InvalidMoveException } from "./errors";
+import { ConnectFourBot } from "./minimax";
 
 /**
  * Print board to console
@@ -22,14 +21,13 @@ export function printBoard(board: Board): void {
 
   tempBoard.reverse();
 
-  tempBoard.forEach((row) => {
-    process.stdout.write("| ");
-    row.forEach((c) => {
-      const character = c === null ? " " : c;
-      process.stdout.write(character + " | ");
-    });
-    console.log();
-  });
+  const output = tempBoard
+    .map((row) => {
+      return "| " + row.map((c) => (c === null ? " " : c)).join(" | ") + " |";
+    })
+    .join("\n");
+
+  console.log("\n" + output) + "\n";
 }
 
 /**
@@ -55,7 +53,7 @@ function shouldReturnMove(): void {
   const width = 10;
   const height = 8;
 
-  const homePlayer = new TylerTheConnector(Counter.O);
+  const homePlayer = new ConnectFourBot(Counter.O);
 
   let counters: (Counter | null)[][] = Array(height)
     .fill(null)
@@ -116,8 +114,8 @@ function simulateGame(): void {
   console.log("\n🧪 TEST: simulateGame\n");
 
   let board = new Board(new GameConfig(10, 8, 4));
-  const ai = new TylerTheConnector(Counter.X);
-  const ai2 = new TylerTheConnector(Counter.O);
+  const ai = new ConnectFourBot(Counter.X);
+  const ai2 = new ConnectFourBot(Counter.O);
 
   while (!(ai as any).isGameOver(board)) {
     const chosenColumn = ai.makeMove(board);
@@ -139,7 +137,7 @@ function testScoreDirectionThreeGap(): void {
   console.log("\n🧪 TEST: testScoreDirectionThreeGap\n");
 
   let board = new Board(new GameConfig(10, 8, 4));
-  const ai = new TylerTheConnector(Counter.X);
+  const ai = new ConnectFourBot(Counter.X);
 
   board = new Board(board, 2, Counter.X);
   board = new Board(board, 3, Counter.X);
@@ -163,7 +161,7 @@ function testScoreDirectionTwoGap(): void {
   console.log("\n🧪 TEST: testScoreDirectionTwoGap\n");
 
   let board = new Board(new GameConfig(10, 8, 4));
-  const ai = new TylerTheConnector(Counter.X);
+  const ai = new ConnectFourBot(Counter.X);
 
   board = new Board(board, 1, Counter.X);
   board = new Board(board, 2, Counter.X);
@@ -185,7 +183,7 @@ function testScoreDirection(): void {
   console.log("\n🧪 TEST: testScoreDirectionTwoGap\n");
 
   let board = new Board(new GameConfig(10, 8, 4));
-  const ai = new TylerTheConnector(Counter.X);
+  const ai = new ConnectFourBot(Counter.X);
 
   board = new Board(board, 1, Counter.X);
   board = new Board(board, 2, Counter.X);
@@ -207,7 +205,7 @@ function testIsGameOver(): void {
   console.log("\n🧪 TEST: testIsGameOver\n");
 
   let board = new Board(new GameConfig(10, 8, 4));
-  const ai = new TylerTheConnector(Counter.X);
+  const ai = new ConnectFourBot(Counter.X);
 
   board = new Board(board, 0, Counter.X);
   board = new Board(board, 0, Counter.X);
@@ -250,7 +248,7 @@ function testOpponentAboutToWinInColumn1(): void {
 
   printBoard(board);
 
-  const aiPlayer = new TylerTheConnector(Counter.X);
+  const aiPlayer = new ConnectFourBot(Counter.X);
   const chosenColumn = aiPlayer.makeMove(board);
 
   const newBoard = new Board(board, chosenColumn, Counter.X);
@@ -292,7 +290,7 @@ function testImAboutToWinInToo(): void {
 
   printBoard(board);
 
-  const aiPlayer = new TylerTheConnector(Counter.X);
+  const aiPlayer = new ConnectFourBot(Counter.X);
   const chosenColumn = aiPlayer.makeMove(board);
 
   const newBoard = new Board(board, chosenColumn, Counter.X);
@@ -309,8 +307,8 @@ function testImAboutToWinInToo(): void {
 // testScoreDirectionThreeGap();
 // testScoreDirectionTwoGap();
 // testIsGameOver();
-testOpponentAboutToWinInColumn1();
-testImAboutToWinInToo();
+// testOpponentAboutToWinInColumn1();
+// testImAboutToWinInToo();
 // shouldReturnMove();
 
 // simulateGame();

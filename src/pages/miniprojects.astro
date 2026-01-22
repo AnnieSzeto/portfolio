@@ -1,5 +1,6 @@
 ---
-import UI from "@components/connectfour/connectfourUI";
+import UI from "@components/connectfour/UI";
+import ConnectFourUI from "@components/connectfour/ConnectFourUI";
 import Divider from "@components/Divider.astro";
 import Wordle from "@components/wordle/Wordle";
 import Layout from "@layout/Layout.astro";
@@ -19,7 +20,8 @@ import Layout from "@layout/Layout.astro";
   </section>
 
   <section class="project-card">
-    <UI />
+    <ConnectFourUI client:load/>
+    ??
     <div class="project-links">
       <a href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/connectfour">View Source Code</a>
     </div>
