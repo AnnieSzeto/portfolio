@@ -21,6 +21,8 @@ const WordleKeyboard: React.FC<WordleKeyboardProps> = ({
   keyboardRef,
   closeKeyboard,
 }) => {
+  if (typeof window === "undefined") return null;
+
   const keyState = useStore(wordlekeys);
   const keys: string[][] = [
     ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],

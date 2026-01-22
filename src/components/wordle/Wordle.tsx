@@ -23,8 +23,8 @@ const Wordle: React.FC = () => {
   const [showKeyboard, setShowKeyboard] = useState(false);
   const keyboardRef = useRef<HTMLDivElement>(null);
   const pendingModalRef = useRef<{ type: GameOver; message: string } | null>(
-      null,
-    );
+    null,
+  );
 
   useEffect(() => {
     focusOnInput();
@@ -57,10 +57,23 @@ const Wordle: React.FC = () => {
         <span className="pr-2">Reset Word</span>
       </button>
 
-      <div key={resetTimeStamp} className="wordle-grid flex flex-col gap-1">
+      <div
+        key={resetTimeStamp}
+        className="wordle-grid flex flex-col gap-1 relative justify-center items-center"
+      >
         {rows.map((row, index) => (
-          <WordleLine modalRef={pendingModalRef} key={index} row={index as wordleRows} />
+          <WordleLine
+            modalRef={pendingModalRef}
+            key={index}
+            row={index as wordleRows}
+          />
         ))}
+        {typeof window === "undefined" && (
+          <Icon
+            icon="spinner"
+            class="absolute h-15 w-15 animate-spin text-faded"
+          />
+        )}
       </div>
       <WordleNotification />
       <button
