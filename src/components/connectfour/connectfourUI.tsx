@@ -1,11 +1,12 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
-import { Board, GameConfig, Counter, Position, Player } from "./core.ts";
+import React, { useState, useEffect, useMemo } from "react";
+import Icon from "@utils/Icon.tsx";
+import { Board, GameConfig, Counter, Player } from "./core.ts";
 import { ConnectFourBot } from "./minimax.ts";
 import { InvalidMoveException } from "./errors.ts";
-import { printBoard } from "./test.ts";
+import "./connectfour.css";
 
-const BOARD_HEIGHT = 8;
-const BOARD_WIDTH = 10;
+const BOARD_HEIGHT = 6;
+const BOARD_WIDTH = 7;
 
 export const ConnectFourUI: React.FC = () => {
   const [board, setBoard] = useState<Board>(
@@ -20,18 +21,17 @@ export const ConnectFourUI: React.FC = () => {
   const [isAIThinking, setIsAIThinking] = useState(false);
 
   useEffect(() => {
-    printBoard(board);
-    console.log(currentPlayer, board);
-  }, [board]);
-
-  useEffect(() => {
     if (
       currentPlayer instanceof ConnectFourBot &&
       !isGameOver &&
       !isAIThinking
     ) {
       setIsAIThinking(true);
+    }
+  }, [currentPlayer, isGameOver, isAIThinking]);
 
+  useEffect(() => {
+    if (isAIThinking) {
       const column = ai.makeMove(board);
       const newBoard = new Board(board, column, ai.getCounter());
       setBoard(newBoard);
@@ -43,7 +43,7 @@ export const ConnectFourUI: React.FC = () => {
       }
       setIsAIThinking(false);
     }
-  }, [currentPlayer, isGameOver, isAIThinking]);
+  }, [isAIThinking]);
 
   // Handle human column click
   const handleColumnClick = (column: number) => {
@@ -68,31 +68,31 @@ export const ConnectFourUI: React.FC = () => {
   };
 
   return (
-    <div className="connect-four">
-      <div className="columns">
-        {Array.from({ length: BOARD_WIDTH }, (_, col) => (
-          <button
-            key={col}
-            onClick={() => handleColumnClick(col)}
-            disabled={isAIThinking || isGameOver}
-            className="border-2 h-20 w-10"
-          >
-            Drop
-          </button>
-        ))}
-      </div>
-
-      {/* Render board */}
-      <div className="board flex">
-        {board.getCounterPlacements().map((column) => (
-          <div className="flex flex-col-reverse">
-            {column.map((counter) => (
-              <div className="border h-10 w-10">
-                {counter ? Counter.getStringRepresentation(counter) : ""}
-              </div>
-            ))}
-          </div>
-        ))}
+    <div className="connect-four w-full p-10 py-20 flex flex-col gap-2 sm:gap-4 items-center bg-neutral shadow-shadow rounded-t-md">
+      <h2 className="text-4xl font-bold">
+        <span>Connect 4 :)</span>
+      </h2>
+      <div className="relative connectfour-container flex gap-2 pt-20 justify-center ">
+        <div className="connectfour-board flex p-5 bg-neutral justify-center">
+          {board.getCounterPlacements().map((column, col) => (
+            <div key={col} className=" flex flex-col-reverse">
+              <button
+                onClick={() => handleColumnClick(col)}
+                disabled={isAIThinking || isGameOver}
+                className="absolute connectfour-buttons h-full w-10 mx-1.5 z-10"
+              />
+              {column.map((counter, row) => (
+                <div className="relative connectfour-cells h-10 w-10 m-1.5 rounded-full flex items-center justify-center">
+                  {counter && <CounterComponent key={row} counter={counter} />}
+                  <div className="hole"></div>
+                  <div className="hole-edges"></div>
+                  <div className="hole-corners"></div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="connectfour-shadow"></div>
       </div>
     </div>
   );
@@ -100,11 +100,14 @@ export const ConnectFourUI: React.FC = () => {
 
 export default ConnectFourUI;
 
-
-
-
-const CounterComponent: React.FC<{counter: Counter}> = ({counter}) => {
-  return <div>
-
-  </div>
-}
+const CounterComponent: React.FC<{ counter: Counter }> = ({ counter }) => {
+  return (
+    <div className="connectfour-counter">
+      {counter === Counter.O ? (
+        <Icon icon="counter" class="w-10 h-10 text-highlight" />
+      ) : (
+        <Icon icon="counter" class="w-10 h-10 text-success" />
+      )}
+    </div>
+  );
+};

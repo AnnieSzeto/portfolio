@@ -15,7 +15,6 @@ export class ConnectFourBot extends Player {
     const timeLimit = 6000; // 10 seconds in milliseconds
 
     for (let depth = 1; depth <= ConnectFourBot.MAX_DEPTH; depth++) {
-      console.log(`Depth: ${depth}`);
       let currentBestMove = -1;
 
       try {
@@ -27,7 +26,7 @@ export class ConnectFourBot extends Player {
         );
       } catch (e) {
         if (e instanceof TimeoutError) {
-          console.log(`TimeoutException: ${e.message}`);
+          // console.log(`TimeoutException: ${e.message}`);
           break;
         }
         throw e;
@@ -35,7 +34,7 @@ export class ConnectFourBot extends Player {
 
       if (currentBestMove !== -1) {
         bestMove = currentBestMove;
-        console.log(`Best move: ${bestMove}`);
+        console.log(`Depth: ${depth} Best move: ${bestMove}`);
       }
     }
 
