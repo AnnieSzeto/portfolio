@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import Icon from "@utils/Icon.tsx";
 import { Board, GameConfig, Counter, Player } from "./core.ts";
 import { ConnectFourBot } from "./minimax.ts";
@@ -20,20 +20,21 @@ export const ConnectFourUI: React.FC = () => {
   const [isGameOver, setIsGameOver] = useState(false);
   const [isAIThinking, setIsAIThinking] = useState(false);
 
-  useEffect(() => {
-    if (
-      currentPlayer instanceof ConnectFourBot &&
-      !isGameOver &&
-      !isAIThinking
-    ) {
-      setIsAIThinking(true);
-    }
-  }, [currentPlayer, isGameOver, isAIThinking]);
+  const workerRef = useRef<Worker | null>(null);
+  const boardRef = useRef<Board>(board);
 
   useEffect(() => {
-    if (isAIThinking) {
-      const column = ai.makeMove(board);
-      const newBoard = new Board(board, column, ai.getCounter());
+    boardRef.current = board;
+  }, [board]);
+
+  useEffect(() => {
+    workerRef.current = new Worker(new URL("./aiworker.ts", import.meta.url), {
+      type: "module",
+    });
+
+    workerRef.current.onmessage = (e: MessageEvent) => {
+      const { column } = e.data;
+      const newBoard = new Board(boardRef.current, column, ai.getCounter());
       setBoard(newBoard);
 
       if ((ai as any).isGameOver(newBoard)) {
@@ -42,10 +43,36 @@ export const ConnectFourUI: React.FC = () => {
         setCurrentPlayer(player);
       }
       setIsAIThinking(false);
-    }
-  }, [isAIThinking]);
+    };
 
-  // Handle human column click
+    return () => {
+      workerRef.current?.terminate();
+    };
+  }, [board]);
+
+  useEffect(() => {
+    if (
+      currentPlayer instanceof ConnectFourBot &&
+      !isGameOver &&
+      !isAIThinking
+    ) {
+      setIsAIThinking(true);
+      const boardData = {
+        config: {
+          width: board.getConfig().getWidth(),
+          height: board.getConfig().getHeight(),
+          numInARow: board.getConfig().getNumInARow(),
+        },
+        counterPlacements: board.getCounterPlacements(),
+      };
+
+      workerRef.current?.postMessage({
+        boardData: boardData,
+        counter: Counter.O,
+      });
+    }
+  }, [currentPlayer, isGameOver, isAIThinking]);
+
   const handleColumnClick = (column: number) => {
     if (isGameOver || currentPlayer instanceof ConnectFourBot || isAIThinking)
       return;
@@ -82,8 +109,11 @@ export const ConnectFourUI: React.FC = () => {
                 className="absolute connectfour-buttons h-full w-10 mx-1.5 z-10"
               />
               {column.map((counter, row) => (
-                <div className="relative connectfour-cells h-10 w-10 m-1.5 rounded-full flex items-center justify-center">
-                  {counter && <CounterComponent key={row} counter={counter} />}
+                <div
+                  key={row}
+                  className="relative connectfour-cells h-10 w-10 m-1.5 rounded-full flex items-center justify-center"
+                >
+                  {counter && <CounterComponent counter={counter} />}
                   <div className="hole"></div>
                   <div className="hole-edges"></div>
                   <div className="hole-corners"></div>
