@@ -4,7 +4,6 @@ import { Board, GameConfig, Counter } from "./core";
 self.onmessage = (e: MessageEvent) => {
   const { boardData, counter } = e.data;
 
-  // Properly reconstruct the board
   const config = new GameConfig(
     boardData.config.width,
     boardData.config.height,
@@ -13,7 +12,6 @@ self.onmessage = (e: MessageEvent) => {
 
   const board = new Board(config);
 
-  // Manually set the counter placements
   board.getCounterPlacements().forEach((column, colIndex) => {
     column.forEach((_, rowIndex) => {
       const counterValue = boardData.counterPlacements[colIndex][rowIndex];

@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useStore } from "@nanostores/react";
+
+import Icon from "@utils/Icon";
 import { wordle, resetWordOfTheDay, focusOnInput } from "@stores/wordle";
 import WordleLine from "./WordleLine";
-import "./wordle.css";
-import { useStore } from "@nanostores/react";
-import type { GameOver, wordleRows } from "./types";
-import Icon from "@utils/Icon";
 import WordleKeyboard from "./WordleKeyboard";
+import type { GameOver, wordleRows } from "./types";
+import "./wordle.css";
 
 const WordleNotification: React.FC = () => {
   const { message, messageTimeStamp } = useStore(wordle);

@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
+
 import Icon from "@utils/Icon.tsx";
 import { Board, GameConfig, Counter, Player } from "./core.ts";
 import { ConnectFourBot } from "./minimax.ts";
-import { InvalidMoveException } from "./errors.ts";
+import { GameOver, InvalidMoveException } from "./errors.ts";
 import "./connectfour.css";
 
 const BOARD_HEIGHT = 6;
@@ -22,6 +23,7 @@ export const ConnectFourUI: React.FC = () => {
 
   const workerRef = useRef<Worker | null>(null);
   const boardRef = useRef<Board>(board);
+  const modalRef = useRef<{ type: GameOver; message: string } | null>(null);
 
   useEffect(() => {
     boardRef.current = board;
@@ -38,7 +40,11 @@ export const ConnectFourUI: React.FC = () => {
       setBoard(newBoard);
 
       if ((ai as any).isGameOver(newBoard)) {
-        setIsGameOver(true);
+        setIsGameOver(true); //ai won
+        modalRef.current = {
+          type: GameOver.LOSE,
+          message: "You've Lost! :(",
+        };
       } else {
         setCurrentPlayer(player);
       }
@@ -83,7 +89,11 @@ export const ConnectFourUI: React.FC = () => {
 
       console.log("player move:", column);
       if ((ai as any).isGameOver(newBoard)) {
-        setIsGameOver(true);
+        setIsGameOver(true); //player won
+        modalRef.current = {
+          type: GameOver.WIN,
+          message: "You've Won! :D",
+        };
       } else {
         setCurrentPlayer(ai);
       }
@@ -100,7 +110,15 @@ export const ConnectFourUI: React.FC = () => {
         <span>Connect 4 :)</span>
       </h2>
       <div className="relative connectfour-container flex gap-2 pt-20 justify-center ">
-        <div className="connectfour-board flex p-5 bg-neutral justify-center">
+        <div
+          onAnimationEnd={() => {
+            if (modalRef.current) {
+              window.components.modal.open("wordle-gameover", modalRef.current);
+              modalRef.current = null;
+            }
+          }}
+          className="connectfour-board flex p-5 bg-neutral justify-center"
+        >
           {board.getCounterPlacements().map((column, col) => (
             <div key={col} className=" flex flex-col-reverse">
               <button

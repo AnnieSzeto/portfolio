@@ -60,20 +60,16 @@ export class Board {
     counter?: Counter,
   ) {
     if (configOrBoard instanceof GameConfig) {
-      // Initialize empty board
       this.config = configOrBoard;
       this.counterPlacements = Array(this.config.getWidth())
         .fill(null)
         .map(() => Array(this.config.getHeight()).fill(null));
     } else {
-      // Copy constructor with move
       const board = configOrBoard;
       this.config = board.config;
 
-      // Deep copy the board
       this.counterPlacements = board.counterPlacements.map((col) => [...col]);
 
-      // Apply the move if provided
       if (column !== undefined && counter !== undefined) {
         this.placeCounter(column, counter);
       }
@@ -81,7 +77,6 @@ export class Board {
   }
 
   private placeCounter(column: number, counter: Counter): void {
-    // Find the lowest empty position in the column
     for (let y = 0; y < this.config.getHeight(); y++) {
       if (this.counterPlacements[column][y] === null) {
         this.counterPlacements[column][y] = counter;

@@ -1,14 +1,9 @@
-import { useStore } from "@nanostores/react";
-import {
-  focusOnInput,
-  submitGuess,
-  validateWord,
-  wordle,
-  wordlekeys,
-} from "@stores/wordle";
-import { GameOver, wordleColours } from "./types";
-import Icon from "@utils/Icon";
 import type { RefObject } from "react";
+import { useStore } from "@nanostores/react";
+
+import Icon from "@utils/Icon";
+import { focusOnInput, submitGuess, wordle, wordlekeys } from "@stores/wordle";
+import { GameOver, wordleColours } from "./types";
 
 interface WordleKeyboardProps {
   modalRef: RefObject<{ type: GameOver; message: string } | null>;
