@@ -42,7 +42,6 @@ export const ConnectFourUI: React.FC = () => {
   const boardRef = useRef<Board>(board);
   const modalRef = useRef<{ type: GameOver; message: string } | null>(null);
 
-
   const scorePlayers = (winner: "player" | "bot") => {
     score.setKey(winner, (Number(connect4score[winner]) + 1).toString());
   };
@@ -69,7 +68,7 @@ export const ConnectFourUI: React.FC = () => {
       );
       if (!confirmed) return;
       else {
-        scorePlayers('bot')
+        scorePlayers("bot");
       }
     }
     setBoard(
@@ -97,7 +96,7 @@ export const ConnectFourUI: React.FC = () => {
           type: GameOver.WIN,
           message: "You've Won! :D",
         };
-        scorePlayers('player')
+        scorePlayers("player");
       } else {
         setCurrentPlayer(bot);
       }
@@ -132,7 +131,7 @@ export const ConnectFourUI: React.FC = () => {
           type: GameOver.LOSE,
           message: "You've Lost! :(",
         };
-        scorePlayers('bot')
+        scorePlayers("bot");
       } else {
         setCurrentPlayer(player);
       }
@@ -168,37 +167,44 @@ export const ConnectFourUI: React.FC = () => {
   }, [currentPlayer, isGameOver, isAIThinking]);
 
   return (
-    <div className="connect-four w-full p-10 py-20 flex flex-col gap-2 sm:gap-4 items-center bg-neutral shadow-shadow rounded-t-md">
-      <h2 className="text-4xl font-bold">
+    <div className="connect-four w-full sm:p-10 py-20 flex flex-col gap-2 sm:gap-4 items-center bg-neutral shadow-shadow rounded-t-md">
+      <h2 className="text-4xl font-bold mb-4">
         <span>Connect 4 :)</span>
       </h2>
-      <div className="w-full max-w-120 bg-neutral-opposite p-5">
-        <h3 className="mb-2 text-center text-lg uppercase">Scoreboard</h3>
-        <div className="grid grid-cols-3 ">
-          <p className="grid grid-cols-[auto_1fr] gap-2 ml-auto">
-            <Icon icon="counter" class="w-6 h-6 text-success self-center" />
-            <span className="text-lg self-center">Player</span>
-            <span className="col-span-2 text-center text-3xl">{connect4score.player}</span>
-          </p>
-          <p className="text-center self-center text-2xl">Vs</p>
-          <p className="grid grid-cols-[auto_1fr] gap-2 mr-auto">
-            <Icon icon="counter" class="w-6 h-6 text-highlight self-center" />
-            <span className="text-lg self-center">Connect4 Bot</span>
-            <span className="col-span-2 text-center text-3xl">{connect4score.bot}</span>
-          </p>
-        </div>
+      <div className="w-full max-w-120 bg-neutral-opposite p-5 grid grid-cols-[auto_auto_auto] sm:grid-cols-3 rounded-xl ">
+        <p className="grid grid-cols-[auto_1fr] gap-2 ml-auto">
+          <Icon icon="counter" class="w-6 h-6 text-success self-center" />
+          <span className="text-md sm:text-lg text-center self-center">Player</span>
+          <span className="col-span-2 text-center text-3xl">
+            {connect4score.player}
+          </span>
+        </p>
+        <p className="text-center self-center text-2xl mx-4">Vs</p>
+
+        <p className="grid grid-cols-[auto_1fr] gap-2 mr-auto">
+          <Icon icon="counter" class="w-6 h-6 text-highlight self-center" />
+          <span className="text-md sm:text-lg text-center self-center">Connect4 Bot</span>
+          <span className="col-span-2 text-center text-3xl">
+            {connect4score.bot}
+          </span>
+        </p>
       </div>
 
-      <div className="relative connectfour-container flex gap-2 m-5 mb-10 pt-20 justify-center ">
+      <div className="relative connectfour-container max-w-full flex gap-2 m-5 mb-10 pt-20 justify-center ">
         {isAIThinking && (
-          <span className="absolute top-0 flex items-center gap-2 text-secondary">
+          <span className="absolute top-7 flex items-center gap-2 text-secondary">
             <Icon icon="spinner" class="h-12 w-12 animate-spin " />
             Connect4 Bot thinking...
           </span>
         )}
+        {board.isEmpty() && (
+          <span className="absolute top-7 h-12 flex items-center gap-2 text-secondary">
+            Click on a column to place a counter.
+          </span>
+        )}
         {errorMessage && (
-          <span key={Date.now()} className="top-5 fade absolute text-error">
-            {errorMessage}
+          <span key={Date.now()} className="top-7 fade absolute text-error">
+            {errorMessage}!
           </span>
         )}
         <div
@@ -208,7 +214,7 @@ export const ConnectFourUI: React.FC = () => {
               modalRef.current = null;
             }
           }}
-          className="relative p-5 flex justify-center"
+          className="relative p-5 flex justify-center scale-75 sm:scale-85 md:scale-100"
         >
           {board.getCounterPlacements().map((column, col) => (
             <div
@@ -223,7 +229,7 @@ export const ConnectFourUI: React.FC = () => {
               <button
                 onClick={() => handleColumnClick(col)}
                 disabled={isAIThinking || isGameOver}
-                className="absolute connectfour-buttons h-[120%] w-10 mx-1.5 z-10 cursor-pointer disabled:cursor-auto"
+                className="absolute connectfour-buttons h-[120%] w-10 mx-1.5 z-2 cursor-pointer disabled:cursor-auto"
               />
               {column.map((counter, row) => (
                 <div
@@ -236,7 +242,7 @@ export const ConnectFourUI: React.FC = () => {
             </div>
           ))}
           <div
-            className="absolute top-0 z-5 h-full w-full bg-linear-to-b from-lighter to-glow"
+            className="absolute top-0 z-1 h-full w-full bg-linear-to-b from-lighter to-glow"
             style={{
               maskImage: `
                 ${Array.from(
@@ -254,7 +260,7 @@ export const ConnectFourUI: React.FC = () => {
             }}
           ></div>
         </div>
-        <div className="connectfour-shadow" />
+        <div className="connectfour-shadow scale-75 sm:scale-85 md:scale-100 bottom-11 sm:bottom-7 md:bottom-1" />
       </div>
       <div className="flex flex-col items-center rounded-3xl overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:gap-10  w-full justify-center sm:items-start">

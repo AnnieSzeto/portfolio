@@ -7,11 +7,11 @@ const links: { src: string; text: string }[] = lang.header.nav.links || [];
 ---
 
 <header id="header" class="z-99">
-  <div id="fixed-header" class="header-transition fixed z-50 w-full h-10 bg-main px-1 sm:px-5 md:px-10 flex items-center justify-between shadow-sm shadow-lighter2">
-    <button id="hambaga" class="header-link group flex flex-col justify-around p-1 h-full w-10 p-3 cursor-pointer">
-      <div class="w-full h-0.5 rounded bg-text"></div>
-      <div class="w-3/4 group-hover:w-full h-0.5 rounded bg-text duration-300"></div>
-      <div class="w-1/2 group-hover:w-full h-0.5 rounded bg-text duration-300"></div>
+  <div id="fixed-header" class="header-transition fixed z-50 w-full h-10 md:h-11 bg-main px-1 sm:px-5 md:px-10 flex items-center justify-between shadow-sm shadow-lighter2">
+    <button id="hambaga" class="header-link group flex flex-col justify-around p-2 md:p-[10px] h-full w-10 md:w-11 cursor-pointer">
+      <div class="w-full h-[3px] rounded bg-text"></div>
+      <div class="w-3/4 group-hover:w-full group-active:w-full h-[3px] rounded bg-text duration-300"></div>
+      <div class="w-1/2 group-hover:w-full group-active:w-full h-[3px] rounded bg-text duration-300"></div>
     </button>
     <a href="/">
       <Icon icon="astro" width="115" height="48" alt="Astro Homepage" />

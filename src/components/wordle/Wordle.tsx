@@ -46,7 +46,7 @@ const Wordle: React.FC = () => {
 
   return (
     <div
-      className="wordle w-full p-10 py-20 flex flex-col gap-2 sm:gap-4 items-center bg-neutral shadow-shadow rounded-t-md"
+      className="wordle w-full sm:p-10 py-20 flex flex-col gap-2 sm:gap-4 items-center bg-neutral shadow-shadow rounded-t-md"
       onClick={focusOnInput}
     >
       <h2 className="text-4xl font-bold">

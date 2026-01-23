@@ -53,6 +53,7 @@ export class GameConfig {
 export class Board {
   private counterPlacements: (Counter | null)[][];
   private config: GameConfig;
+  private totalCounters: number = 0;
 
   constructor(
     configOrBoard: GameConfig | Board,
@@ -67,7 +68,7 @@ export class Board {
     } else {
       const board = configOrBoard;
       this.config = board.config;
-
+      this.totalCounters = board.totalCounters;
       this.counterPlacements = board.counterPlacements.map((col) => [...col]);
 
       if (column !== undefined && counter !== undefined) {
@@ -80,6 +81,7 @@ export class Board {
     for (let y = 0; y < this.config.getHeight(); y++) {
       if (this.counterPlacements[column][y] === null) {
         this.counterPlacements[column][y] = counter;
+        this.totalCounters++;
         return;
       }
     }
@@ -115,6 +117,14 @@ export class Board {
       return null;
     }
     return this.counterPlacements[position.getX()][position.getY()];
+  }
+
+  getTotalCounters(): number {
+    return this.totalCounters;
+  }
+
+  isEmpty(): boolean {
+    return this.totalCounters === 0;
   }
 }
 

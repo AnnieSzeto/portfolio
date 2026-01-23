@@ -7,11 +7,11 @@
 }
 
 .connectfour-shadow {
-  bottom: 2px;
   position: absolute;
   width: 95%;
   z-index: -1;
   height: 1px;
+  background-color: var(--color-faded-transparent);
   box-shadow: 0 0 5px 1px var(--color-faded);
   transform: scale3d(1, -10, 80) rotateX(45deg);
 }

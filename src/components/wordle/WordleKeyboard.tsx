@@ -59,7 +59,7 @@ const WordleKeyboard: React.FC<WordleKeyboardProps> = ({
     <div
       ref={keyboardRef}
       id="wordle-keyboard"
-      className="fixed bottom-0 p-2 pb-8 md:p-4 md:pb-12 w-full sm:min-w-100 sm:w-min flex flex-col gap-1 sm:gap-2 items-center justify-center bg-neutral rounded-t-xl"
+      className="fixed z-10 bottom-0 sm:p-2 pb-8 md:p-4 md:pb-12 w-full sm:min-w-100 sm:w-min flex flex-col gap-1 sm:gap-2 items-center justify-center bg-neutral rounded-t-xl"
     >
       <button
         className="flex self-end items-center gap-2 cursor-pointer mx-2"
