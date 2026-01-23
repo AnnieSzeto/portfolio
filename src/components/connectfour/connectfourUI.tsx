@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
+import { useStore } from "@nanostores/react";
 
+import { score } from "@stores/connectfour.ts";
 import Icon from "@utils/Icon.tsx";
 import Checkbox from "@elements/Checkbox.tsx";
+
 import { Board, GameConfig, Counter, Player } from "./core.ts";
 import { GameOver, InvalidMoveException } from "./errors.ts";
 import { ConnectFourBot } from "./minimax.ts";
 import "./connectfour.css";
-import { useStore } from "@nanostores/react";
-import { score } from "@stores/connectfour.ts";
 
 export const ConnectFourUI: React.FC = () => {
   const connect4score = useStore(score);

@@ -1,5 +1,5 @@
-// ModalContent.tsx
 import { lazy, Suspense, useEffect, useState } from "react";
+
 import GameOverModal from "./modals/GameOverModal";
 import LanguageSettingsModal from "./modals/LanguageSettingsModal";
 import ConfirmModal from "./modals/ConfirmModal";

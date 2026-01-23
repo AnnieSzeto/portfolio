@@ -1,4 +1,3 @@
-import CustomSelect from "@components/CustomSelect";
 import { siteConfig } from "@config/site";
 import Icon from "@utils/Icon";
 

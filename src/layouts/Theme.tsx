@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Icon from "../utils/Icon";
+import Icon from "@utils/Icon";
 
 const Theme: React.FC = () => {
   const [dark, setDark] = useState<boolean>(false);
