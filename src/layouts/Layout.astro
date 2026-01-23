@@ -23,10 +23,10 @@ const { i18n, lang, currentLang } = Astro.locals;
       window.lang = lang;
       window.i18n = (callback, ...params) => {
         let value = callback();
-        if (typeof value === 'string' && params.length) {
-          return value.replace(/{(\d+)}/g, (_, i) => params[i] ?? '');
+        if (typeof value === "string" && params.length) {
+          return value.replace(/{(\d+)}/g, (_, i) => params[i] ?? "");
         }
-        return value || '';
+        return value || "";
       };
     </script>
     <script is:inline>
@@ -44,8 +44,16 @@ const { i18n, lang, currentLang } = Astro.locals;
     <Header title="Home" />
     <Modal />
     <main class="pt-10">
-      <div id="background" class="fixed top-0 left-0 w-full h-full z-[-1] bg-lighter2" >
-        <img class="blur-2xl h-full w-full" src={background.src} alt="" fetchpriority="high"/>
+      <div
+        id="background"
+        class="fixed top-0 left-0 w-full h-full z-[-1] bg-primary scale-125"
+      >
+        <img
+          class="blur-2xl h-full w-full"
+          src={background.src}
+          alt=""
+          fetchpriority="high"
+        />
       </div>
       <div class={`${wrapperClass} h-full w-full`}>
         <slot />
