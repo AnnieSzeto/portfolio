@@ -28,7 +28,7 @@ export const ConnectFourUI: React.FC = () => {
   }, [board]);
 
   useEffect(() => {
-    workerRef.current = new Worker(new URL("./aiworker.ts", import.meta.url), {
+    workerRef.current = new Worker(new URL("./worker.ts", import.meta.url), {
       type: "module",
     });
 

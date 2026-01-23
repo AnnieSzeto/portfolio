@@ -1,4 +1,4 @@
-import { useRef, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { useStore } from "@nanostores/react";
 
 import {
@@ -16,12 +16,17 @@ interface WordleLineProps {
 }
 
 const WordleLine: React.FC<WordleLineProps> = ({ modalRef, row }) => {
+  const [isClient, setIsClient] = useState(false);
   const {
     guessssWord,
     currentRow,
     disableInputs,
     [row]: storedWord,
   } = useStore(wordle);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const letters = storedWord ? validateWord(storedWord) : [0, 0, 0, 0, 0];
   const word = row === Number(currentRow) ? guessssWord : storedWord || "";
@@ -42,7 +47,7 @@ const WordleLine: React.FC<WordleLineProps> = ({ modalRef, row }) => {
       const { status, message, error } = submitGuess();
 
       if (error) {
-        lineRef.current?.classList.add('shake')
+        lineRef.current?.classList.add("shake");
       } else if (status) {
         modalRef.current = { type: status, message: message || "" };
       } else {
@@ -53,7 +58,7 @@ const WordleLine: React.FC<WordleLineProps> = ({ modalRef, row }) => {
 
   return (
     <div
-      onAnimationEnd={() => lineRef.current?.classList.remove('shake')}
+      onAnimationEnd={() => lineRef.current?.classList.remove("shake")}
       className={`flex gap-1 `}
       id={`wordle-line-${row}`}
       ref={lineRef}
@@ -70,12 +75,19 @@ const WordleLine: React.FC<WordleLineProps> = ({ modalRef, row }) => {
         onChange={updateWord}
         onKeyDown={handleKeyDown}
         value={word}
-        readOnly={!(Number(currentRow) === row)}
-        disabled={disableInputs === "true"}
+        readOnly={isClient ? !(Number(currentRow) === row) : true}
+        disabled={isClient ? disableInputs === "true" : true}
       />
-      {letters.map((letter, index) => (
-        <WordleBox key={index} index={index} row={row} grade={letter} />
-      ))}
+      {letters.map((letter, index) =>
+        isClient ? (
+          <WordleBox key={index} index={index} row={row} grade={letter} />
+        ) : (
+          <div
+            key={index}
+            className="w-12 h-12 sm:w-14 sm:h-14 border-2 border-lighter bg-lighter2 animate-pulse"
+          />
+        ),
+      )}
     </div>
   );
 };

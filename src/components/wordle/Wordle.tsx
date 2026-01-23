@@ -11,7 +11,7 @@ const WordleNotification: React.FC = () => {
   const { message, messageTimeStamp } = useStore(wordle);
 
   return (
-    <span key={messageTimeStamp} className="fade h-8 text-error">
+    <span key={messageTimeStamp} className="fade text-error">
       {message}
     </span>
   );
@@ -19,6 +19,7 @@ const WordleNotification: React.FC = () => {
 
 const Wordle: React.FC = () => {
   console.log("Word of the day", wordle.get().wordOfTheDay);
+  const [isClient, setIsClient] = useState(false);
   const { resetTimeStamp } = useStore(wordle);
   const [showKeyboard, setShowKeyboard] = useState(false);
   const keyboardRef = useRef<HTMLDivElement>(null);
@@ -27,6 +28,7 @@ const Wordle: React.FC = () => {
   );
 
   useEffect(() => {
+    setIsClient(true);
     focusOnInput();
   }, []);
 
@@ -68,14 +70,14 @@ const Wordle: React.FC = () => {
             row={index as wordleRows}
           />
         ))}
-        {typeof window === "undefined" && (
+        {!isClient && (
           <Icon
             icon="spinner"
             class="absolute h-15 w-15 animate-spin text-faded"
           />
         )}
       </div>
-      <WordleNotification />
+      <div className="h-8">{isClient && <WordleNotification />}</div>
       <button
         className="flex gap-3 rounded-full p-2 px-4 items-center hover:bg-neutral-opposite active:bg-neutral-opposite cursor-pointer"
         onClick={() => setShowKeyboard(!showKeyboard)}
@@ -83,11 +85,13 @@ const Wordle: React.FC = () => {
         <Icon icon="keyboard" className="h-8 w-8" />
         Toggle Keyboard
       </button>
-      <WordleKeyboard
-        modalRef={pendingModalRef}
-        keyboardRef={keyboardRef}
-        closeKeyboard={setShowKeyboard}
-      />
+      {isClient && (
+        <WordleKeyboard
+          modalRef={pendingModalRef}
+          keyboardRef={keyboardRef}
+          closeKeyboard={setShowKeyboard}
+        />
+      )}
     </div>
   );
 };

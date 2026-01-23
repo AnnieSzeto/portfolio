@@ -11,11 +11,6 @@ interface WordleBoxProps {
 }
 
 const WordleBox: React.FC<WordleBoxProps> = ({ row, index, grade }) => {
-  if (typeof window === "undefined")
-    return (
-      <div className="w-12 h-12 sm:w-14 sm:h-14 border-2 border-lighter bg-lighter2 animate-pulse" />
-    );
-
   const { guessssWord, currentRow, disableInputs } = useStore(wordle);
   const [chara, setChara] = useState<string>(wordle.get()[row][index] || "");
 
