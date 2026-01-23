@@ -19,6 +19,7 @@ const WordleKeyboard: React.FC<WordleKeyboardProps> = ({
   if (typeof window === "undefined") return null;
 
   const keyState = useStore(wordlekeys);
+  const { disableInputs } = useStore(wordle);
   const keys: string[][] = [
     ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
     ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
@@ -74,6 +75,7 @@ const WordleKeyboard: React.FC<WordleKeyboardProps> = ({
             <button
               key={key}
               onClick={() => handleType(key)}
+              disabled={disableInputs === "true"}
               className={`${wordleColours[keyState[key]] || "bg-lighter"} p-2 text-white duration-300 rounded-md text-sm min-w-6 sm:text-md sm:min-w-7 md:text-lg md:min-w-8 font-bold cursor-pointer`}
             >
               {key}
