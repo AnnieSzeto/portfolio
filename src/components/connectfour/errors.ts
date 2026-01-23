@@ -1,6 +1,6 @@
 export class InvalidMoveException extends Error {
-  constructor(message: string) {
-    super(message);
+  constructor(public readonly params?: string) {
+    super("The selected column is full");
     this.name = "InvalidMoveException";
   }
 }

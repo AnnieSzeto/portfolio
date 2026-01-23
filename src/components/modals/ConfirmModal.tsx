@@ -14,7 +14,7 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({ data }) => {
       role="dialog"
       aria-modal={true}
     >
-      <h2 className="text-md font-bold uppercase sticky top-0 pt-4 z-1">
+      <h2 className="text-lg font-bold uppercase sticky top-0 pt-4 z-1">
         Confirm
       </h2>
       {data.message}

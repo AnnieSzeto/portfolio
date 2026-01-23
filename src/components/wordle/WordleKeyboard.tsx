@@ -76,7 +76,7 @@ const WordleKeyboard: React.FC<WordleKeyboardProps> = ({
               key={key}
               onClick={() => handleType(key)}
               disabled={disableInputs === "true"}
-              className={`${wordleColours[keyState[key]] || "bg-lighter"} p-2 text-white duration-300 rounded-md text-sm min-w-6 sm:text-md sm:min-w-7 md:text-lg md:min-w-8 font-bold cursor-pointer`}
+              className={`${wordleColours[keyState[key]] || "bg-lighter"} p-2 text-white duration-300 rounded-md text-sm min-w-6 sm:text-base sm:min-w-7 md:text-lg md:min-w-8 font-bold cursor-pointer`}
             >
               {key}
             </button>

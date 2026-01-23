@@ -3,6 +3,8 @@ import ConnectFourUI from "@components/connectfour/connectfourUI";
 import Divider from "@components/Divider.astro";
 import Wordle from "@components/wordle/Wordle";
 import Layout from "@layout/Layout.astro";
+
+const { i18n, lang } = Astro.locals
 ---
 
 <Layout>
@@ -22,7 +24,7 @@ import Layout from "@layout/Layout.astro";
   </section>
 
   <section class="project-card">
-    <ConnectFourUI client:load />
+    <ConnectFourUI i18n={i18n} lang={lang} client:load />
     <div class="project-links">
       <a
         href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/connectfour"

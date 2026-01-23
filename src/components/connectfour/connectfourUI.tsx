@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useStore } from "@nanostores/react";
 
+import { useI18n } from "src/hooks/usei18n.ts";
 import { score } from "@stores/connectfour.ts";
 import Icon from "@utils/Icon.tsx";
 import Checkbox from "@elements/Checkbox.tsx";
@@ -10,7 +11,16 @@ import { GameOver, InvalidMoveException } from "./errors.ts";
 import { ConnectFourBot } from "./minimax.ts";
 import "./connectfour.css";
 
-export const ConnectFourUI: React.FC = () => {
+interface ConnectFourUIProps {
+  i18n: (callback: () => string, ...params: any[]) => string;
+  lang: any;
+}
+
+export const ConnectFourUI: React.FC<ConnectFourUIProps> = ({
+  i18n: serverI18n,
+  lang: serverLang,
+}) => {
+  const { i18n, lang } = useI18n(serverI18n, serverLang);
   const connect4score = useStore(score);
 
   //game config
@@ -64,7 +74,7 @@ export const ConnectFourUI: React.FC = () => {
   const restartGame = async (surrender?: boolean) => {
     if (surrender) {
       const confirmed = await showConfirm(
-        "Are you sure you want to surrender?",
+        i18n(()=> lang.components.connectfour.restart.confirmation)
       );
       if (!confirmed) return;
       else {
@@ -89,7 +99,6 @@ export const ConnectFourUI: React.FC = () => {
       const newBoard = new Board(board, column, player.getCounter());
       setBoard(newBoard);
 
-      console.log("player move:", column);
       if ((bot as any).isGameOver(newBoard)) {
         setIsGameOver(true); //player won
         modalRef.current = {
@@ -101,8 +110,17 @@ export const ConnectFourUI: React.FC = () => {
         setCurrentPlayer(bot);
       }
     } catch (e) {
-      if (e instanceof InvalidMoveException) {
+      if (e instanceof InvalidMoveException && e.params) {
+        setErrorMessage(
+          i18n(
+            () => lang.components.connectfour.errors.invalidmove,
+            e.params || "",
+          ),
+        );
+      } else if (e instanceof Error) {
         setErrorMessage(e.message);
+      } else {
+        setErrorMessage(String(e));
       }
     }
   };
@@ -169,12 +187,14 @@ export const ConnectFourUI: React.FC = () => {
   return (
     <div className="connect-four w-full sm:p-10 py-20 flex flex-col gap-2 sm:gap-4 items-center bg-neutral shadow-shadow rounded-t-md">
       <h2 className="text-4xl font-bold mb-4">
-        <span>Connect 4 :)</span>
+        <span>{i18n(() => lang.components.connectfour.title)}</span>
       </h2>
       <div className="w-full max-w-120 bg-neutral-opposite p-5 grid grid-cols-[auto_auto_auto] sm:grid-cols-3 rounded-xl ">
         <p className="grid grid-cols-[auto_1fr] gap-2 ml-auto">
           <Icon icon="counter" class="w-6 h-6 text-success self-center" />
-          <span className="text-md sm:text-lg text-center self-center">Player</span>
+          <span className="text-base sm:text-lg text-center self-center">
+            {i18n(() => lang.components.connectfour.p1)}
+          </span>
           <span className="col-span-2 text-center text-3xl">
             {connect4score.player}
           </span>
@@ -183,7 +203,9 @@ export const ConnectFourUI: React.FC = () => {
 
         <p className="grid grid-cols-[auto_1fr] gap-2 mr-auto">
           <Icon icon="counter" class="w-6 h-6 text-highlight self-center" />
-          <span className="text-md sm:text-lg text-center self-center">Connect4 Bot</span>
+          <span className="text-base sm:text-lg text-center self-center">
+            {i18n(() => lang.components.connectfour.p2)}
+          </span>
           <span className="col-span-2 text-center text-3xl">
             {connect4score.bot}
           </span>
@@ -194,12 +216,12 @@ export const ConnectFourUI: React.FC = () => {
         {isAIThinking && (
           <span className="absolute top-7 flex items-center gap-2 text-secondary">
             <Icon icon="spinner" class="h-12 w-12 animate-spin " />
-            Connect4 Bot thinking...
+            {i18n(() => lang.components.connectfour.messages.botisthinking)}
           </span>
         )}
         {board.isEmpty() && (
           <span className="absolute top-7 h-12 flex items-center gap-2 text-secondary">
-            Click on a column to place a counter.
+            {i18n(() => lang.components.connectfour.messages.instructions)}
           </span>
         )}
         {errorMessage && (
@@ -214,7 +236,7 @@ export const ConnectFourUI: React.FC = () => {
               modalRef.current = null;
             }
           }}
-          className="relative p-5 flex justify-center scale-75 sm:scale-85 md:scale-100"
+          className="relative p-5 flex justify-center scale-75 sm:scale-85 md:scale-100 will-change-transform transform-gpu"
         >
           {board.getCounterPlacements().map((column, col) => (
             <div
@@ -270,7 +292,7 @@ export const ConnectFourUI: React.FC = () => {
               className="mx-auto sm:mx-none flex gap-2 rounded-full p-2 items-center hover:bg-neutral-opposite active:bg-neutral-opposite cursor-pointer"
             >
               <Icon icon="reload" className="h-8 w-8" strokeWidth="40" />
-              Challenge Again
+              {i18n(() => lang.components.connectfour.restart.start)}
             </button>
           ) : (
             <button
@@ -278,7 +300,7 @@ export const ConnectFourUI: React.FC = () => {
               className="mx-auto sm:mx-0 flex gap-2 rounded-full p-2 items-center hover:bg-neutral-opposite active:bg-neutral-opposite cursor-pointer"
             >
               <Icon icon="reload" className="h-8 w-8" strokeWidth="40" />
-              Restart Game
+              {i18n(() => lang.components.connectfour.restart.surrender)}
             </button>
           )}
           <button
@@ -288,13 +310,15 @@ export const ConnectFourUI: React.FC = () => {
             }}
           >
             <Icon icon="gear" class="h-8 w-8" />
-            Game Settings
+            {i18n(() => lang.components.connectfour.settings.text)}
           </button>
         </div>
         {showSettings && (
           <div className="pb-4 sm:p-4 px-10 z-1 w-130 max-w-[70vw] flex flex-col gap-1 sm:rounded-tl-3xl bg-neutral-opposite">
             <Checkbox
-              displayName="Player goes first"
+              displayName={i18n(
+                () => lang.components.connectfour.settings.firstplayer,
+              )}
               id="connect4-turn"
               leftLabel={true}
               checked={playerFirst}
@@ -307,7 +331,7 @@ export const ConnectFourUI: React.FC = () => {
                 htmlFor="connectfour-columns"
                 className="whitespace-nowrap"
               >
-                No. of Columns
+                {i18n(() => lang.components.connectfour.settings.columns)}
               </label>
               <input
                 type="range"
@@ -327,7 +351,7 @@ export const ConnectFourUI: React.FC = () => {
             </div>
             <div className="p-2 w-full flex flex-col sm:flex-row justify-between sm:items-center gap-1 sm:gap-3">
               <label htmlFor="connectfour-rows" className="whitespace-nowrap">
-                No. of Rows
+                {i18n(() => lang.components.connectfour.settings.rows)}
               </label>
               <input
                 type="range"

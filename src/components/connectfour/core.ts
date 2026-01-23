@@ -85,7 +85,9 @@ export class Board {
         return;
       }
     }
-    throw new InvalidMoveException(`Column ${column} is full`);
+    throw new InvalidMoveException(
+      (column + 1).toString(),
+    );
   }
 
   getConfig(): GameConfig {

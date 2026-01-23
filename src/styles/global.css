@@ -2,6 +2,7 @@
 
 @theme {
   --color-main: white;
+  --color-background: oklch(96.715% 0.00011 271.152);
   --color-main-transparent: rgba(255, 255, 255, 0.6);
   --color-main-clear: rgba(255, 255, 255, 0.2);
   --color-shadow: rgba(0, 0, 0, 0.2);
@@ -27,7 +28,9 @@
 }
 
 .dark {
+  color:oklch(96.715% 0.00011 271.152);
   --color-main: black;
+  --color-background: oklch(25.125% 0.01505 285.248);;
   --color-main-transparent: rgba(0, 0, 0, 0.6);
   --color-main-clear: rgba(0, 0, 0, 0.2);
   --color-shadow: rgb(0, 0, 0);

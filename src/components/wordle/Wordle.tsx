@@ -19,7 +19,6 @@ const WordleNotification: React.FC = () => {
 };
 
 const Wordle: React.FC = () => {
-  console.log("Word of the day", wordle.get().wordOfTheDay);
   const [isClient, setIsClient] = useState(false);
   const { resetTimeStamp } = useStore(wordle);
   const [showKeyboard, setShowKeyboard] = useState(false);
@@ -29,6 +28,7 @@ const Wordle: React.FC = () => {
   );
 
   useEffect(() => {
+    console.log("Word of the day", wordle.get().wordOfTheDay);
     setIsClient(true);
     focusOnInput();
   }, []);

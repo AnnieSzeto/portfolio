@@ -19,14 +19,29 @@
       "language": "Language:"
     }
   },
-  "nav": {
-    "home": "Honanime",
-    "lang": "English"
-  },
-  "button": {
-    "text": "click!",
-    "test": {
-      "more": "more"
+  "components": {
+    "connectfour": {
+      "title": "Connect 4 :)",
+      "p1": "Player",
+      "p2": "Connect 4 Bot",
+      "messages": {
+        "botisthinking": "Connect 4 Bot is thinking...",
+        "instructions": "Click on a column to place a counter."
+      },
+      "errors": {
+        "invalidmove": "Column {0} is full"
+      },
+      "restart": {
+        "start": "Challenge Again",
+        "surrender": "Restart Game",
+        "confirmation": "Are you sure you want to surrender?"
+      },
+      "settings": {
+        "text": "Game Settings",
+        "firstplayer": "Player goes first",
+        "columns": "No. of Columns",
+        "rows": "No. of Rows"
+      }
     }
   }
 }

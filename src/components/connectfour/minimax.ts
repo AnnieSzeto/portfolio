@@ -34,11 +34,11 @@ export class ConnectFourBot extends Player {
 
       if (currentBestMove !== -1) {
         bestMove = currentBestMove;
-        console.log(`Depth: ${depth} Best move: ${bestMove}`);
+        // console.log(`Depth: ${depth} Best move: ${bestMove}`);
       }
     }
 
-    console.log(`Final best move: ${bestMove}`);
+    // console.log(`Final best move: ${bestMove}`);
     return bestMove;
   }
 
