@@ -6,8 +6,12 @@ import { Board, GameConfig, Counter, Player } from "./core.ts";
 import { GameOver, InvalidMoveException } from "./errors.ts";
 import { ConnectFourBot } from "./minimax.ts";
 import "./connectfour.css";
+import { useStore } from "@nanostores/react";
+import { score } from "@stores/connectfour.ts";
 
 export const ConnectFourUI: React.FC = () => {
+  const connect4score = useStore(score);
+
   //game config
   const [playerFirst, setPlayerFirst] = useState(true);
   const [boardDimensions, setBoardDimensions] = useState({
@@ -16,24 +20,31 @@ export const ConnectFourUI: React.FC = () => {
   });
 
   //set up game
-  const ai = useMemo(() => new ConnectFourBot(Counter.O), []);
+  const bot = useMemo(() => new ConnectFourBot(Counter.O), []);
   const player = useMemo(() => new Player(Counter.X, "Human"), []);
 
   const [board, setBoard] = useState<Board>(
     new Board(new GameConfig(boardDimensions.width, boardDimensions.height, 4)),
   );
   const [currentPlayer, setCurrentPlayer] = useState<Player>(
-    playerFirst ? player : ai,
+    playerFirst ? player : bot,
   );
+
+  //game states
   const [isGameOver, setIsGameOver] = useState(false);
   const [isAIThinking, setIsAIThinking] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
+  //bot worker for multithread
   const workerRef = useRef<Worker | null>(null);
   const boardRef = useRef<Board>(board);
   const modalRef = useRef<{ type: GameOver; message: string } | null>(null);
 
+
+  const scorePlayers = (winner: "player" | "bot") => {
+    score.setKey(winner, (Number(connect4score[winner]) + 1).toString());
+  };
   const showConfirm = (message: string): Promise<boolean> => {
     return new Promise((resolve) => {
       window.components.modal.open("confirm", {
@@ -57,7 +68,7 @@ export const ConnectFourUI: React.FC = () => {
       );
       if (!confirmed) return;
       else {
-        // logic to score point in bot's favour
+        scorePlayers('bot')
       }
     }
     setBoard(
@@ -65,7 +76,7 @@ export const ConnectFourUI: React.FC = () => {
         new GameConfig(boardDimensions.width, boardDimensions.height, 4),
       ),
     );
-    setCurrentPlayer(playerFirst ? player : ai);
+    setCurrentPlayer(playerFirst ? player : bot);
     setIsGameOver(false);
     setErrorMessage("");
   };
@@ -79,14 +90,15 @@ export const ConnectFourUI: React.FC = () => {
       setBoard(newBoard);
 
       console.log("player move:", column);
-      if ((ai as any).isGameOver(newBoard)) {
+      if ((bot as any).isGameOver(newBoard)) {
         setIsGameOver(true); //player won
         modalRef.current = {
           type: GameOver.WIN,
           message: "You've Won! :D",
         };
+        scorePlayers('player')
       } else {
-        setCurrentPlayer(ai);
+        setCurrentPlayer(bot);
       }
     } catch (e) {
       if (e instanceof InvalidMoveException) {
@@ -110,15 +122,16 @@ export const ConnectFourUI: React.FC = () => {
 
     workerRef.current.onmessage = (e: MessageEvent) => {
       const { column } = e.data;
-      const newBoard = new Board(boardRef.current, column, ai.getCounter());
+      const newBoard = new Board(boardRef.current, column, bot.getCounter());
       setBoard(newBoard);
 
-      if ((ai as any).isGameOver(newBoard)) {
-        setIsGameOver(true); //ai won
+      if ((bot as any).isGameOver(newBoard)) {
+        setIsGameOver(true); //bot won
         modalRef.current = {
           type: GameOver.LOSE,
           message: "You've Lost! :(",
         };
+        scorePlayers('bot')
       } else {
         setCurrentPlayer(player);
       }
@@ -159,18 +172,18 @@ export const ConnectFourUI: React.FC = () => {
         <span>Connect 4 :)</span>
       </h2>
       <div className="w-full max-w-120 bg-neutral-opposite p-5">
-        <h3 className="mb-2 text-center text-lg">Scoreboard</h3>
+        <h3 className="mb-2 text-center text-lg uppercase">Scoreboard</h3>
         <div className="grid grid-cols-3 ">
           <p className="grid grid-cols-[auto_1fr] gap-2 ml-auto">
             <Icon icon="counter" class="w-6 h-6 text-success self-center" />
             <span className="text-lg self-center">Player</span>
-            <span className="col-span-2 text-center">points</span>
+            <span className="col-span-2 text-center text-3xl">{connect4score.player}</span>
           </p>
-          <p className="text-center text-xl pt-2">Vs</p>
+          <p className="text-center self-center text-2xl">Vs</p>
           <p className="grid grid-cols-[auto_1fr] gap-2 mr-auto">
             <Icon icon="counter" class="w-6 h-6 text-highlight self-center" />
             <span className="text-lg self-center">Connect4 Bot</span>
-            <span className="col-span-2 text-center">points</span>
+            <span className="col-span-2 text-center text-3xl">{connect4score.bot}</span>
           </p>
         </div>
       </div>

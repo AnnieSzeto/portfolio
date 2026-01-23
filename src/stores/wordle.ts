@@ -9,7 +9,6 @@ import {
   GameOver,
   wordleGrade,
   type SubmitGuessResult,
-  type wordleLetters,
   type wordleRows,
 } from "@components/wordle/types";
 
