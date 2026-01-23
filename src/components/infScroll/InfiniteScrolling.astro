@@ -3,6 +3,7 @@ import Icon from "@utils/Icon.astro";
 import "./InfiniteScrolling.css";
 import InfiniteScrollingItem from "./InfiniteScrollingItem.astro";
 import henryGif from "../../assets/henry-stickmin-running.gif";
+import Checkbox from "@elements/Checkbox";
 
 const items = [
   { icon: "at", text: "one", imgUrl: "" },
@@ -45,21 +46,7 @@ const items = [
   <div
     class="controls bg-neutral rounded-md w-full min-w-100 max-w-250 p-5 px-10 mx-auto flex gap-8 justify-around shadow-lg shadow-shadow"
   >
-    <div
-      class="w-fit my-[-15px] relative p-2 box-border flex items-center gap-3"
-    >
-      <input
-        type="checkbox"
-        id="overflow"
-        class="appearance-none border-2 border-neutral-300 h-6 w-6 checked:bg-radial from-cyan-300 from-40% to-sky-400 checked:border-sky-400 cursor-pointer"
-        aria-hidden="true"
-      />
-      <Icon
-        icon="tick"
-        class="overflow-tick absolute hidden pointer-events-none"
-      />
-      <label for="overflow">Overflow</label>
-    </div>
+  <Checkbox displayName="Overflow" id="overflow"/>
     <div class="w-3/5 flex justify-center items-center gap-3">
       <label for="speed">Speed (s)</label>
       <input

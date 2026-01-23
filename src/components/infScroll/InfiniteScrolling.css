@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* dark theme */
-.dark #inf-scroll-base:has(#overflow:checked) #overflow {
+.dark #inf-scroll-base:has(#checkbox-overflow:checked) #checkbox-overflow {
   @apply from-sky-500 from-40% to-blue-500 border-blue-500;
 }
 
@@ -29,7 +29,7 @@
   mask-composite: intersect;
 }
 
-#inf-scroll-base:has(#overflow:checked) {
+#inf-scroll-base:has(#checkbox-overflow:checked) {
   .scene {
     mask: unset;
     outline: 4px dashed oklch(78.9% 0.154 211.53);

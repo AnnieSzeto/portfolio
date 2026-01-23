@@ -16,7 +16,7 @@
   width: 95%;
   z-index: -1;
   height: 1px;
-  box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 5px 1px var(--color-faded);
   transform: scale3d(1, -10, 80) rotateX(45deg);
 }
 
@@ -40,25 +40,28 @@
 
 .hole {
   position: absolute;
+  z-index: 2;
   border-radius: 100%;
   width: 40px;
   height: 40px;
-  box-shadow: 0 0 0 8px var(--color-neutral);
+  box-shadow: 0 0 0 8px var(--color-main);
 }
 
 .hole-edges {
   position: absolute;
+  z-index: 2;
   border-radius: 8px;
   width: 42px;
   height: 42px;
-  box-shadow: 0 0 0 7px var(--color-neutral);
+  box-shadow: 0 0 0 7px var(--color-main);
 }
 
 .hole-corners {
   position: absolute;
+  z-index: 2;
   width: 48px;
   height: 48px;
-  box-shadow: 0 0 0 6px var(--color-neutral);
+  box-shadow: 0 0 0 6px var(--color-main);
 }
 
 .connectfour-cells {
@@ -67,16 +70,16 @@
 }
 
 .connectfour-counter {
-  animation: drop-in 0.4s ease-in forwards;
+  animation: drop-in 0.5s ease-in forwards;
 }
 
 @keyframes drop-in {
   0% {
-    transform: translateY(-300px);
+    transform: translateY(-360px);
     opacity: 0;
   }
 
-  50% {
+  40% {
     opacity: 1;
   }
 

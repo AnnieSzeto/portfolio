@@ -8,6 +8,7 @@
       "@assets/*": ["src/assets/*"],
       "@components/*": ["src/components/*"],
       "@config/*": ["config/*"],
+      "@elements/*": ["src/elements/*"],
       "@layout/*": ["src/layouts/*"],
       "@pages/*": ["src/pages/*"],
       "@stores/*": ["src/stores/*"],
