@@ -109,6 +109,13 @@ export const ConnectFourUI: React.FC = () => {
       <h2 className="text-4xl font-bold">
         <span>Connect 4 :)</span>
       </h2>
+      <p>
+        todo: ai loading notif, scoreboard record? \n (player:, bot:) with the
+        counter colour key;
+      </p>
+      <p> restart game after gameover, surrender option to restart midgame</p>
+      <p>toggle settings to change board size and bot playing first?</p>
+      <p>do mobile styling; gen styling rly</p>
       <div className="relative connectfour-container flex gap-2 pt-20 justify-center ">
         <div
           onAnimationEnd={() => {
