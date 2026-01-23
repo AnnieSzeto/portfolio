@@ -64,7 +64,7 @@ const WordleLine: React.FC<WordleLineProps> = ({ modalRef, row }) => {
       ref={lineRef}
       onTransitionEnd={() => {
         if (modalRef.current) {
-          window.components.modal.open("wordle-gameover", modalRef.current);
+          window.components.modal.open("gameover", modalRef.current);
           modalRef.current = null;
         }
       }}

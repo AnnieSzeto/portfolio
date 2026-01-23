@@ -15,24 +15,89 @@ export const ConnectFourUI: React.FC = () => {
     width: 7,
   });
 
-  const [board, setBoard] = useState<Board>(
-    new Board(new GameConfig(boardDimensions.width, boardDimensions.height, 4)),
-  );
-
+  //set up game
   const ai = useMemo(() => new ConnectFourBot(Counter.O), []);
   const player = useMemo(() => new Player(Counter.X, "Human"), []);
 
+  const [board, setBoard] = useState<Board>(
+    new Board(new GameConfig(boardDimensions.width, boardDimensions.height, 4)),
+  );
   const [currentPlayer, setCurrentPlayer] = useState<Player>(
     playerFirst ? player : ai,
   );
-
   const [isGameOver, setIsGameOver] = useState(false);
   const [isAIThinking, setIsAIThinking] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const workerRef = useRef<Worker | null>(null);
   const boardRef = useRef<Board>(board);
   const modalRef = useRef<{ type: GameOver; message: string } | null>(null);
+
+  const showConfirm = (message: string): Promise<boolean> => {
+    return new Promise((resolve) => {
+      window.components.modal.open("confirm", {
+        message,
+        onConfirm: () => {
+          window.components.modal.close();
+          resolve(true);
+        },
+        onCancel: () => {
+          window.components.modal.close();
+          resolve(false);
+        },
+      });
+    });
+  };
+
+  const restartGame = async (surrender?: boolean) => {
+    if (surrender) {
+      const confirmed = await showConfirm(
+        "Are you sure you want to surrender?",
+      );
+      if (!confirmed) return;
+      else {
+        // logic to score point in bot's favour
+      }
+    }
+    setBoard(
+      new Board(
+        new GameConfig(boardDimensions.width, boardDimensions.height, 4),
+      ),
+    );
+    setCurrentPlayer(playerFirst ? player : ai);
+    setIsGameOver(false);
+    setErrorMessage("");
+  };
+
+  const handleColumnClick = (column: number) => {
+    if (isGameOver || currentPlayer instanceof ConnectFourBot || isAIThinking)
+      return;
+
+    try {
+      const newBoard = new Board(board, column, player.getCounter());
+      setBoard(newBoard);
+
+      console.log("player move:", column);
+      if ((ai as any).isGameOver(newBoard)) {
+        setIsGameOver(true); //player won
+        modalRef.current = {
+          type: GameOver.WIN,
+          message: "You've Won! :D",
+        };
+      } else {
+        setCurrentPlayer(ai);
+      }
+    } catch (e) {
+      if (e instanceof InvalidMoveException) {
+        setErrorMessage(e.message);
+      }
+    }
+  };
+
+  useEffect(() => {
+    restartGame();
+  }, [boardDimensions]);
 
   useEffect(() => {
     boardRef.current = board;
@@ -88,31 +153,6 @@ export const ConnectFourUI: React.FC = () => {
     }
   }, [currentPlayer, isGameOver, isAIThinking]);
 
-  const handleColumnClick = (column: number) => {
-    if (isGameOver || currentPlayer instanceof ConnectFourBot || isAIThinking)
-      return;
-
-    try {
-      const newBoard = new Board(board, column, player.getCounter());
-      setBoard(newBoard);
-
-      console.log("player move:", column);
-      if ((ai as any).isGameOver(newBoard)) {
-        setIsGameOver(true); //player won
-        modalRef.current = {
-          type: GameOver.WIN,
-          message: "You've Won! :D",
-        };
-      } else {
-        setCurrentPlayer(ai);
-      }
-    } catch (e) {
-      if (e instanceof InvalidMoveException) {
-        console.log("Invalid move:", e.message);
-      }
-    }
-  };
-
   return (
     <div className="connect-four w-full p-10 py-20 flex flex-col gap-2 sm:gap-4 items-center bg-neutral shadow-shadow rounded-t-md">
       <h2 className="text-4xl font-bold">
@@ -142,54 +182,87 @@ export const ConnectFourUI: React.FC = () => {
             Connect4 Bot thinking...
           </span>
         )}
-        <div className="absolute z-2 bg-main w-full h-4"/>
+        {errorMessage && (
+          <span key={Date.now()} className="top-5 fade absolute text-error">
+            {errorMessage}
+          </span>
+        )}
         <div
           onAnimationEnd={() => {
             if (modalRef.current) {
-              window.components.modal.open("wordle-gameover", modalRef.current);
+              window.components.modal.open("gameover", modalRef.current);
               modalRef.current = null;
             }
           }}
-          className="connectfour-board flex p-5 bg-main justify-center"
+          className="relative p-5 flex justify-center"
         >
           {board.getCounterPlacements().map((column, col) => (
-            <div key={col} className=" flex flex-col-reverse">
+            <div
+              key={col}
+              className="flex flex-col-reverse"
+              style={
+                {
+                  "--button-height": `-${boardDimensions.height * 52 + 40}px`,
+                } as React.CSSProperties
+              }
+            >
               <button
                 onClick={() => handleColumnClick(col)}
                 disabled={isAIThinking || isGameOver}
-                className="absolute connectfour-buttons h-full w-10 mx-1.5 z-10 cursor-pointer disabled:cursor-auto"
+                className="absolute connectfour-buttons h-[120%] w-10 mx-1.5 z-10 cursor-pointer disabled:cursor-auto"
               />
               {column.map((counter, row) => (
                 <div
                   key={row}
-                  className="relative connectfour-cells bg-neutral h-10 w-10 m-1.5 rounded-full flex items-center justify-center"
+                  className="connectfour-cells h-10 w-10 m-1.5 rounded-full flex items-center justify-center"
                 >
                   {counter && <CounterComponent counter={counter} />}
-                  <div className="hole"></div>
-                  <div className="hole-edges"></div>
-                  <div className="hole-corners"></div>
                 </div>
               ))}
             </div>
           ))}
+          <div
+            className="absolute top-0 z-5 h-full w-full bg-linear-to-b from-lighter to-glow"
+            style={{
+              maskImage: `
+                ${Array.from(
+                  { length: boardDimensions.width * boardDimensions.height },
+                  (_, i) => {
+                    const col = i % boardDimensions.width;
+                    const row = Math.floor(i / boardDimensions.width);
+                    const x = col * 52 + 46;
+                    const y = row * 52 + 46;
+                    return `radial-gradient(circle at ${x}px ${y}px, transparent 20px, black 20px)`;
+                  },
+                ).join(", ")}
+              `,
+              maskComposite: "intersect",
+            }}
+          ></div>
         </div>
-        <div className="connectfour-shadow"></div>
+        <div className="connectfour-shadow" />
       </div>
       <div className="flex flex-col items-center rounded-3xl overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:gap-10  w-full justify-center sm:items-start">
           {isGameOver ? (
-            <button className="mx-auto sm:mx-none flex gap-2 rounded-full p-2 items-center hover:bg-neutral-opposite active:bg-neutral-opposite cursor-pointer">
+            <button
+              onClick={() => restartGame()}
+              className="mx-auto sm:mx-none flex gap-2 rounded-full p-2 items-center hover:bg-neutral-opposite active:bg-neutral-opposite cursor-pointer"
+            >
               <Icon icon="reload" className="h-8 w-8" strokeWidth="40" />
               Challenge Again
             </button>
           ) : (
-            <button className="mx-auto sm:mx-0 flex gap-2 rounded-full p-2 items-center hover:bg-neutral-opposite active:bg-neutral-opposite cursor-pointer">
+            <button
+              onClick={() => restartGame(true)}
+              className="mx-auto sm:mx-0 flex gap-2 rounded-full p-2 items-center hover:bg-neutral-opposite active:bg-neutral-opposite cursor-pointer"
+            >
               <Icon icon="reload" className="h-8 w-8" strokeWidth="40" />
               Restart Game
             </button>
           )}
           <button
-            className={`flex relative gap-3 p-2 px-4 rounded-3xl items-center justify-center cursor-pointer hover:bg-neutral-opposite active:bg-neutral-opposite z-0 ${showSettings && "pb-3 bg-neutral-opposite rounded-b-none sm:before:content-[''] sm:before:absolute sm:before:bg-neutral-opposite sm:before:left-10 sm:before:top-0 sm:before:h-50 sm:before:w-50 sm:before:z-[-1]"}`}
+            className={`flex relative gap-2 p-2 rounded-3xl items-center justify-center cursor-pointer hover:bg-neutral-opposite active:bg-neutral-opposite z-0 ${showSettings && "sm:pb-3 bg-neutral-opposite rounded-b-none sm:before:content-[''] sm:before:absolute sm:before:bg-neutral-opposite sm:before:left-10 sm:before:top-0 sm:before:h-50 sm:before:w-100 sm:before:z-[-1]"}`}
             onClick={() => {
               setShowSettings(!showSettings);
             }}
@@ -199,7 +272,7 @@ export const ConnectFourUI: React.FC = () => {
           </button>
         </div>
         {showSettings && (
-          <div className="p-4 z-1 flex flex-col gap-1 sm:flex-row rounded-tl-3xl bg-neutral-opposite">
+          <div className="pb-4 sm:p-4 px-10 z-1 w-130 max-w-[70vw] flex flex-col gap-1 sm:rounded-tl-3xl bg-neutral-opposite">
             <Checkbox
               displayName="Player goes first"
               id="connect4-turn"
@@ -209,7 +282,49 @@ export const ConnectFourUI: React.FC = () => {
                 setPlayerFirst(e.target.checked);
               }}
             />
-            <p>Game height and width slider</p>
+            <div className="p-2 w-full flex flex-col sm:flex-row justify-between sm:items-center gap-1 sm:gap-3">
+              <label
+                htmlFor="connectfour-columns"
+                className="whitespace-nowrap"
+              >
+                No. of Columns
+              </label>
+              <input
+                type="range"
+                min="4"
+                step="1"
+                max="10"
+                value={boardDimensions.width}
+                onChange={(e) =>
+                  setBoardDimensions({
+                    ...boardDimensions,
+                    width: parseInt(e.target.value),
+                  })
+                }
+                id="connectfour-columns"
+                className="w-full sm:w-3/5"
+              />
+            </div>
+            <div className="p-2 w-full flex flex-col sm:flex-row justify-between sm:items-center gap-1 sm:gap-3">
+              <label htmlFor="connectfour-rows" className="whitespace-nowrap">
+                No. of Rows
+              </label>
+              <input
+                type="range"
+                min="4"
+                step="1"
+                max="10"
+                value={boardDimensions.height}
+                onChange={(e) =>
+                  setBoardDimensions({
+                    ...boardDimensions,
+                    height: parseInt(e.target.value),
+                  })
+                }
+                id="connectfour-rows"
+                className="w-full sm:w-3/5"
+              />
+            </div>
           </div>
         )}
       </div>
@@ -221,7 +336,7 @@ export default ConnectFourUI;
 
 const CounterComponent: React.FC<{ counter: Counter }> = ({ counter }) => {
   return (
-    <div className="connectfour-counter z-1 relative">
+    <div className="animate-[drop-in_0.5s_ease-in_forwards]">
       {counter === Counter.O ? (
         <Icon icon="counter" class="w-10 h-10 text-highlight" />
       ) : (

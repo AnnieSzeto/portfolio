@@ -17,7 +17,7 @@ export const Checkbox: React.FC<CheckBoxProps> = ({
   onChange,
 }) => {
   return (
-    <div className="w-fit group my-[-15px] relative p-2 box-border flex items-center gap-3">
+    <div className="w-fit group relative p-2 box-border flex items-center gap-3">
       <div className="relative flex items-center">
         <input
           type="checkbox"

@@ -2,21 +2,18 @@
 import { GameOver } from "@components/wordle/types";
 
 
-interface WordleGameOverModalProps {
+interface GameOverModalProps {
     data: {
         type: GameOver
         message: string
     }
 }
 
-const WordleGameOverModal: React.FC<WordleGameOverModalProps> = ({ data }) => {
-    // const { i18n, lang } = window.altitude;
-    console.log(data)
-
+const GameOverModal: React.FC<GameOverModalProps> = ({ data }) => {
     return (
         <div
             id="wordle-modal-content"
-            className="mx-4 md:mx-6 flex flex-col gap-6 md:w-80 min-h-50 flex flex-col items-center justify-center"
+            className="mx-4 md:mx-6 flex flex-col gap-6 md:w-80 min-h-50 flex flex-col items-center justify-center cursor-auto"
             role="dialog"
             aria-modal={true}
         >
@@ -31,4 +28,4 @@ const WordleGameOverModal: React.FC<WordleGameOverModalProps> = ({ data }) => {
 
 
 
-export default WordleGameOverModal
+export default GameOverModal
