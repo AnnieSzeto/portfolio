@@ -22,6 +22,8 @@ export const serverConfig = {
     ],
     "script-src": [
       "'self'",
+      "'unsafe-eval'",
+      "'unsafe-inline'",
       "https://www.googletagmanager.com",
       "https://www.google-analytics.com",
       "https://*.google.com",
