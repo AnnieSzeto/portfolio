@@ -19,6 +19,17 @@
 			"language": "語言："
 		}
 	},
+		"home": {
+		"title": "歡迎 :)",
+		"name": "Annie Szeto",
+		"status": "Graduate Software Engineer @ THG Ingenuity",
+		"content": "呢個係我嘅興趣網頁，用嚟收藏我過往做過嘅嘢。",
+		"info": [
+			{ "icon": "globe", "text":  "喺邊？英國曼徹斯特" },
+			{ "icon": "linkedin", "text": "linkedin?", "url": "" },
+			{ "text": "我冇乜社交媒體值得放連結 :C" }
+		]
+	},
 	"components": {
 		"connectfour": {
 			"title": "四子棋 :)",

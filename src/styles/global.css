@@ -211,8 +211,20 @@ h2 span:last-of-type {
 }
 
 .project-card {
-	@apply mx-auto my-20 flex w-full max-w-250 min-w-80 flex-col gap-2;
+	@apply mx-auto my-50 flex w-full max-w-250 min-w-80 flex-col gap-2;
 }
 .project-links {
 	@apply bg-neutral w-full rounded-b-md px-5 py-3;
+}
+
+.timeline {
+	li:nth-child(even) {
+
+		@apply ml-[48.7%] gap-2 text-left;
+	}
+
+	li:nth-child(odd) {
+
+		@apply mr-[48.7%] flex-row-reverse gap-2 text-right;
+	}
 }

@@ -14,11 +14,13 @@ import './connectfour.css';
 interface ConnectFourUIProps {
 	i18n: (callback: () => string, ...params: any[]) => string;
 	lang: any;
+  children?: React.ReactNode;
 }
 
 export const ConnectFourUI: React.FC<ConnectFourUIProps> = ({
 	i18n: serverI18n,
-	lang: serverLang
+	lang: serverLang,
+	children
 }) => {
 	const { i18n, lang } = useI18n(serverI18n, serverLang);
 	const connect4score = useStore(score);
@@ -170,9 +172,10 @@ export const ConnectFourUI: React.FC<ConnectFourUIProps> = ({
 
 	return (
 		<div className="connect-four bg-neutral shadow-shadow flex w-full flex-col items-center gap-2 rounded-t-md py-20 sm:gap-4 sm:p-10">
-			<h2 className="mb-4 text-4xl font-bold">
+			<h2 className="text-4xl font-bold">
 				<span>{i18n(() => lang.components.connectfour.title)}</span>
 			</h2>
+			{children}
 			<div className="bg-neutral-opposite grid w-full max-w-120 grid-cols-[auto_auto_auto] rounded-xl p-5 sm:grid-cols-3">
 				<p className="ml-auto grid grid-cols-[auto_1fr] gap-2">
 					<Icon icon="counter" class="text-success h-6 w-6 self-center" />
@@ -194,18 +197,18 @@ export const ConnectFourUI: React.FC<ConnectFourUIProps> = ({
 
 			<div className="connectfour-container relative m-5 mb-10 flex max-w-full justify-center gap-2 pt-20">
 				{isAIThinking && (
-					<span className="text-secondary absolute top-7 flex items-center gap-2">
+					<span className="text-secondary absolute top-0 flex items-center gap-2">
 						<Icon icon="spinner" class="h-12 w-12 animate-spin" />
 						{i18n(() => lang.components.connectfour.messages.botisthinking)}
 					</span>
 				)}
 				{board.isEmpty() && (
-					<span className="text-secondary absolute top-7 flex h-12 items-center gap-2">
+					<span className="text-secondary absolute top-0 flex h-12 items-center gap-2">
 						{i18n(() => lang.components.connectfour.messages.instructions)}
 					</span>
 				)}
 				{errorMessage && (
-					<span key={Date.now()} className="fade text-error absolute top-7">
+					<span key={Date.now()} className="fade text-error absolute top-0">
 						{errorMessage}!
 					</span>
 				)}

@@ -2,10 +2,9 @@
 	"header": {
 		"nav": {
 			"links": [
-				{ "src": "/", "text": "Back To Home :)" },
+				{ "src": "/", "text": "Back To Profile :)" },
 				{ "src": "/samplecomponents", "text": "Sample Components" },
-				{ "src": "/miniprojects", "text": "Mini Projects" },
-				{ "src": "/cv", "text": "Online CV" }
+				{ "src": "/miniprojects", "text": "Mini Projects" }
 			]
 		},
 		"settings": {
@@ -18,6 +17,21 @@
 			"title": "Your Settings",
 			"language": "Language:"
 		}
+	},
+	"home": {
+		"title": "Welcome :)",
+		"name": "Annie Szeto",
+		"status": "Graduate Software Engineer @ THG Ingenuity",
+		"content": [
+			"This is a hobby page of mine used as a small library as a collection of things I've worked on in the past.",
+			"Feel free to explore the site!"
+		],
+		"info": [
+			{ "icon": "globe", "text": "Currently in Manchester UK" },
+			{ "icon": "github", "text": "Github Account", "url": "https://github.com/AnnieSzeto" },
+			{ "icon": "linkedin", "text": "linkedin?", "url": "linkedin.com/in/annietyszeto" },
+			{ "icon": "codepen", "text": "codepen?", "url": "" }
+		]
 	},
 	"components": {
 		"connectfour": {
