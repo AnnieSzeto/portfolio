@@ -1,46 +1,50 @@
 ---
-import Icon from "@utils/Icon.astro";
-import ModalContent from "./ModalContent";
+import Icon from '@utils/Icon.astro';
+import ModalContent from './ModalContent';
 ---
 
-<dialog id="modal" class="cursor-pointer mt-auto rounded-t-2xl sm:rounded-lg min-w-full min-h-100 sm:min-w-60 sm:max-w-4/5 sm:m-auto sm:min-h-50 overflow-y-auto bg-neutral" aria-modal="false">
-  <form method="dialog" class="absolute top-3 right-3 z-20">
-    <button class="modal-close-button cursor-pointer flex items-end">
-      <Icon icon="cross" class="h-6 w-6" />
-    </button>
-  </form>
-  <div class="min-h-100 sm:min-h-50">
-    <ModalContent client:only="react" />
-  </div>
+<dialog
+	id="modal"
+	class="bg-neutral mt-auto min-h-100 min-w-full cursor-pointer overflow-y-auto rounded-t-2xl sm:m-auto sm:min-h-50 sm:max-w-4/5 sm:min-w-60 sm:rounded-lg"
+	aria-modal="false"
+>
+	<form method="dialog" class="absolute top-3 right-3 z-20">
+		<button class="modal-close-button flex cursor-pointer items-end">
+			<Icon icon="cross" class="h-6 w-6" />
+		</button>
+	</form>
+	<div class="min-h-100 sm:min-h-50">
+		<ModalContent client:only="react" />
+	</div>
 </dialog>
 
 <script>
-  const modal = document.getElementById("modal") as HTMLDialogElement;
+	const modal = document.getElementById('modal') as HTMLDialogElement;
 
-  window.components = window.components || {};
-  window.components.modal = {
-    key: '',
-    data: {},
-    open: (key: string, data = {}) => {
-      console.log("open seseme!");
-      if (!key) return;
-      window.components.modal.key = key;
-      window.components.modal.data = data;
-      
-      window.dispatchEvent(new Event("modal"));
-      modal?.showModal();
-      modal.style.translate = '0 0';
-    },
-    close: () => {
-      modal?.close();
-    },
-  };
+	window.components = window.components || {};
+	window.components.modal = {
+		key: '',
+		data: {},
+		open: (key: string, data = {}) => {
+			console.log('open seseme!');
+			if (!key) return;
+			window.components.modal.key = key;
+			window.components.modal.data = data;
 
-  modal?.addEventListener("close", () => {
-    modal.style.translate = '';
-  });
+			window.dispatchEvent(new Event('modal'));
+			modal?.showModal();
+			modal.style.translate = '0 0';
+		},
+		close: () => {
+			modal?.close();
+		}
+	};
 
-  modal.addEventListener("click", e => {
-    if (e.target === modal) modal.close();
-  });
+	modal?.addEventListener('close', () => {
+		modal.style.translate = '';
+	});
+
+	modal.addEventListener('click', (e) => {
+		if (e.target === modal) modal.close();
+	});
 </script>

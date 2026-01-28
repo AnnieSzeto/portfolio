@@ -1,47 +1,61 @@
 {
-  "header": {
-    "nav": {
-      "links": [
-        { "src": "/", "text": "Back To Home :)" },
-        { "src": "/samplecomponents", "text": "Sample Components" },
-        { "src": "/miniprojects", "text": "Mini Projects" },
-        { "src": "/cv", "text": "Online CV" }
-      ]
-    },
-    "settings": {
-      "text": "Site Settings",
-      "language": "EN"
-    }
-  },
-  "modal": {
-    "languagemodal": {
-      "title": "Your Settings",
-      "language": "Language:"
-    }
-  },
-  "components": {
-    "connectfour": {
-      "title": "Connect 4 :)",
-      "p1": "Player",
-      "p2": "Connect 4 Bot",
-      "messages": {
-        "botisthinking": "Connect 4 Bot is thinking...",
-        "instructions": "Click on a column to place a counter."
-      },
-      "errors": {
-        "invalidmove": "Column {0} is full"
-      },
-      "restart": {
-        "start": "Challenge Again",
-        "surrender": "Restart Game",
-        "confirmation": "Are you sure you want to surrender?"
-      },
-      "settings": {
-        "text": "Game Settings",
-        "firstplayer": "Player goes first",
-        "columns": "No. of Columns",
-        "rows": "No. of Rows"
-      }
-    }
-  }
+	"header": {
+		"nav": {
+			"links": [
+				{ "src": "/", "text": "Back To Profile :)" },
+				{ "src": "/samplecomponents", "text": "Sample Components" },
+				{ "src": "/miniprojects", "text": "Mini Projects" }
+			]
+		},
+		"settings": {
+			"text": "Site Settings",
+			"language": "EN"
+		}
+	},
+	"modal": {
+		"languagemodal": {
+			"title": "Your Settings",
+			"language": "Language:"
+		}
+	},
+	"home": {
+		"title": "Welcome :)",
+		"name": "Annie Szeto",
+		"status": "Graduate Software Engineer @ THG Ingenuity",
+		"content": [
+			"This is a hobby page of mine used as a small library as a collection of things I've worked on in the past.",
+			"Feel free to explore the site!"
+		],
+		"info": [
+			{ "icon": "globe", "text": "Currently in Manchester UK" },
+			{ "icon": "github", "text": "Github Account", "url": "https://github.com/AnnieSzeto" },
+			{ "icon": "linkedin", "text": "linkedin?", "url": "linkedin.com/in/annietyszeto" },
+			{ "icon": "codepen", "text": "codepen?", "url": "" }
+		]
+	},
+	"components": {
+		"connectfour": {
+			"title": "Connect 4 :)",
+			"p1": "Player",
+			"p2": "Connect 4 Bot",
+			"messages": {
+				"botisthinking": "Connect 4 Bot is thinking...",
+				"instructions": "Click on a column to place a counter."
+			},
+			"errors": {
+				"invalidmove": "Column {0} is full"
+			},
+			"restart": {
+				"start": "Challenge Again",
+				"surrender": "Restart Game",
+				"confirmation": "Are you sure you want to surrender?"
+			},
+			"settings": {
+				"text": "Game Settings",
+				"firstplayer": "Player goes first",
+				"columns": "No. of Columns",
+				"rows": "No. of Rows"
+			}
+		}
+	}
 }

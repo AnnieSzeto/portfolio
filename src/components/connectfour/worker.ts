@@ -1,28 +1,28 @@
-import { ConnectFourBot } from "./minimax";
-import { Board, GameConfig, Counter } from "./core";
+import { ConnectFourBot } from './minimax';
+import { Board, GameConfig, Counter } from './core';
 
 self.onmessage = (e: MessageEvent) => {
-  const { boardData, counter } = e.data;
+	const { boardData, counter } = e.data;
 
-  const config = new GameConfig(
-    boardData.config.width,
-    boardData.config.height,
-    boardData.config.numInARow,
-  );
+	const config = new GameConfig(
+		boardData.config.width,
+		boardData.config.height,
+		boardData.config.numInARow
+	);
 
-  const board = new Board(config);
+	const board = new Board(config);
 
-  board.getCounterPlacements().forEach((column, colIndex) => {
-    column.forEach((_, rowIndex) => {
-      const counterValue = boardData.counterPlacements[colIndex][rowIndex];
-      if (counterValue !== null) {
-        board.getCounterPlacements()[colIndex][rowIndex] = counterValue;
-      }
-    });
-  });
+	board.getCounterPlacements().forEach((column, colIndex) => {
+		column.forEach((_, rowIndex) => {
+			const counterValue = boardData.counterPlacements[colIndex][rowIndex];
+			if (counterValue !== null) {
+				board.getCounterPlacements()[colIndex][rowIndex] = counterValue;
+			}
+		});
+	});
 
-  const ai = new ConnectFourBot(counter);
-  const column = ai.makeMove(board);
+	const ai = new ConnectFourBot(counter);
+	const column = ai.makeMove(board);
 
-  self.postMessage({ column });
+	self.postMessage({ column });
 };

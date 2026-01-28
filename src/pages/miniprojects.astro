@@ -1,41 +1,47 @@
 ---
-import ConnectFourUI from "@components/connectfour/connectfourUI";
-import Divider from "@components/Divider.astro";
-import Wordle from "@components/wordle/Wordle";
-import Layout from "@layout/Layout.astro";
+import ConnectFourUI from '@components/connectfour/connectfourUI';
+import Wordle from '@components/wordle/Wordle';
+import Layout from '@layout/Layout.astro';
+import Icon from '@utils/Icon.astro';
 
-const { i18n, lang } = Astro.locals
+const { i18n, lang } = Astro.locals;
 ---
 
 <Layout>
-  <h1>Mini projects done in the past</h1>
-  <p>summary?</p>
+	<div class="my-30 flex flex-col gap-5 px-5 md:px-40">
+		<h1 class="text-xl font-bold">Mini projects done in the past</h1>
+		<p>
+			This page contains some of the larger projects that I've done in the past that i've found
+			interesting.
+		</p>
+	</div>
 
-  <Divider />
+	<section class="project-card">
+		<Wordle client:load />
+		<div class="project-links">
+			<a class="flex gap-1 items-center cursor-pointer hover:underline" href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/wordle"
+				>View code on <Icon icon="github" class="ml-3 h-6 w-6"/> GitHub </a
+			>
+		</div>
+	</section>
 
-  <section class="project-card">
-    <Wordle client:load />
-    <div class="project-links">
-      <a
-        href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/wordle"
-        >View Source Code</a
-      >
-    </div>
-  </section>
-
-  <section class="project-card">
-    <ConnectFourUI i18n={i18n} lang={lang} client:load />
-    <div class="project-links">
-      <a
-        href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/connectfour"
-        >View Source Code</a
-      >
-    </div>
-  </section>
-
-  <p>more text ?</p>
-  <p>CSS(?) game here</p>
-  <p>other simple games?</p>
-  <p>also iframe inject?</p>
-  https://dev.to/javar/wrap-them-all-odo
+	<section class="project-card">
+		<ConnectFourUI i18n={i18n} lang={lang} client:load>
+			<div class="my-8 flex flex-col gap-3 px-5">
+				<p>
+					This was an old Connect Four bot project I made using minimax with Alpha-Beta pruning and
+					iterative deepening search. The bot evaluates board positions by scoring potential winning
+					sequences, center control, and threat detection.
+				</p><p>
+					It also runs in a Web Worker to keep gameplay smooth while searching. I've set a limit of 6 seconds so the wait won't be too long.
+				</p>
+			</div>
+		</ConnectFourUI>
+		<div class="project-links">
+			<a class="flex gap-1 items-center cursor-pointer hover:underline" href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/connectfour"
+				>View code on <Icon icon="github" class="ml-3 h-6 w-6"/> GitHub </a
+			>
+		</div>
+	</section>
+	<div class="opacity-0">f</div>
 </Layout>

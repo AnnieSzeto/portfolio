@@ -1,55 +1,16 @@
 ---
-import Divider from "../components/Divider.astro";
-import InfiniteScrolling from "../components/infScroll/InfiniteScrolling.astro";
-import Layout from "../layouts/Layout.astro";
+import InfiniteScrolling from '../components/infScroll/InfiniteScrolling.astro';
+import Layout from '../layouts/Layout.astro';
 
-const { i18n, lang } = Astro.locals
+const { i18n, lang } = Astro.locals;
 ---
 
 <Layout>
-  <div class="flex flex-col px-5 md:px-40 py-20 gap-10">
-    <section class="flex flex-col gap-4">
-      <h1 class="text-lg font-bold">Sample Component Ideas</h1>
-      <ul>
-        <div class="font-bold">generated</div>
-        <li>Interactive Form Component</li>
-        <li>Dynamic List with Filtering</li>
-        <li>Modal Dialog Box</li>
-        <li>Image Carousel</li>
-        <li>Tabbed Navigation</li>
-        <li>Accordion Component</li>
-        <li>Notification Toasts</li>
-        <li>Progress Bar</li>
-        <li>User Profile Card</li>
-        <li>Search Bar with Suggestions</li>
-        <div class="font-bold pt-2">original</div>
-        <li>css game?</li>
-        <li>
-          want to try my own on a iframe injection that is injecting sth i did
-          before
-        </li>
-        <li>gmaps demonstration like with the flatsharing</li>
-        <li>carousel esque thing with the intersection observer</li>
-        <li>infinite scrolling css logo thing -see the link ilina sent b4</li>
-        <li>n8n? try get a chat bot or sth?</li>
-        <li>insert old projects like wordle</li>
-        <li>should showcase backend capabilities like bookstore proj</li>
-        <li>do sth with data strream</li>
-      </ul>
-    </section>
-    <section class="flex flex-col gap-4">
-      <h1 class="text-lg font-bold">General formatting</h1>
-      <ul>
-        <li>fade in and out when scrolling</li>
-        <li>the bg image where it scrolls slower</li>
-        <li>and need image/video with text clipping zoom, see https://www.youtube.com/watch?v=hhnzPijhHio</li>
-        <li>look into csrf and cors (alongside csp)</li>
-      </ul>
-    </section>
-  </div>
-
-  <Divider />
-  <div class="flex flex-col w-full">
-    <InfiniteScrolling />
-  </div>
+	<div class="my-30 flex flex-col gap-5 px-5 py-20 md:px-40">
+			<h1 class="text-xl font-bold">Sample Components</h1>
+			<p>This page contains interesting components that I've come across and tried to recreate, be it css only challenges or cool UI designs that i didn't get the chance to explore for work xD</p>
+	</div>
+	<section class="flex w-full flex-col">
+		<InfiniteScrolling />
+	</section>
 </Layout>

@@ -1,37 +1,37 @@
 {
-  "header": {
-    "nav": {
-      "links": [
-        { "src": "/", "text": "回家 :)" },
-        { "src": "/samplecomponents", "text": "組件樣本" },
-        { "src": "/miniprojects", "text": "迷你項目" },
-        { "src": "/cv", "text": "網上簡歷" }
-      ]
-    },
-    "settings": {
-      "text": "Site Settings",
-      "language": "简体"
-    }
-  },
-  "modal": {
-    "languagemodal": {
-      "title": "Your Settings",
-      "category": "Language:",
-      "languages": [
-        { "code": "en", "name": "English" },
-        { "code": "cn", "name": "简体中文" },
-        { "code": "hk", "name": "繁體中文" }
-      ]
-    }
-  },
-  "nav": {
-    "home": "cncncncnc",
-    "lang": "jt中文"
-  },
-  "button": {
-    "text": "cncncnc!",
-    "test": {
-      "more": "cncncn"
-    }
-  }
+	"header": {
+		"nav": {
+			"links": [
+				{ "src": "/", "text": "回家 :)" },
+				{ "src": "/samplecomponents", "text": "組件樣本" },
+				{ "src": "/miniprojects", "text": "迷你項目" },
+				{ "src": "/cv", "text": "網上簡歷" }
+			]
+		},
+		"settings": {
+			"text": "Site Settings",
+			"language": "简体"
+		}
+	},
+	"modal": {
+		"languagemodal": {
+			"title": "Your Settings",
+			"category": "Language:",
+			"languages": [
+				{ "code": "en", "name": "English" },
+				{ "code": "cn", "name": "简体中文" },
+				{ "code": "hk", "name": "繁體中文" }
+			]
+		}
+	},
+	"nav": {
+		"home": "cncncncnc",
+		"lang": "jt中文"
+	},
+	"button": {
+		"text": "cncncnc!",
+		"test": {
+			"more": "cncncn"
+		}
+	}
 }
