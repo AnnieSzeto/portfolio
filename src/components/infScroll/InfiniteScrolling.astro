@@ -5,33 +5,7 @@ import InfiniteScrollingItem from './InfiniteScrollingItem.astro';
 import henryGif from '../../assets/henry-stickmin-running.gif';
 import './InfiniteScrolling.css';
 
-const items = [
-	{ icon: 'at', text: 'one', imgUrl: '' },
-	{ icon: 'alchemy', text: 'two', imgUrl: '' },
-	{ icon: 'bolt', text: 'three', imgUrl: '' },
-	{ icon: 'bookmark', text: 'four', imgUrl: '' },
-	{ icon: 'bubble', text: 'five', imgUrl: '' },
-	{ icon: 'htmltag', text: 'six!', imgUrl: '' },
-	{
-		icon: 'egg',
-		text: 'Egg',
-		imgUrl:
-			'https://t4.ftcdn.net/jpg/15/80/14/51/360_F_1580145164_8ah9QTcr7ey5YrODzjb5cIv9tSCYUaBf.jpg'
-	},
-	{ icon: 'dollarsign', text: 'eight', imgUrl: '' },
-	{ icon: 'heart', text: 'nine', imgUrl: '' },
-	{ icon: 'mouse', text: 'ten', imgUrl: '' },
-	{ icon: 'gift', text: 'eleven', imgUrl: '' },
-	{ icon: 'gear', text: 'twelve', imgUrl: '' },
-	{ icon: 'mouse', text: 'thirteen', imgUrl: '' },
-	{
-		icon: 'dumpling',
-		text: 'Potstickers',
-		imgUrl:
-			'https://png.pngtree.com/thumb_back/fw800/background/20251117/pngtree-delicious-pan-fried-dumplings-served-on-a-white-plate-with-soy-image_20390057.webp'
-	},
-	{ icon: 'gear', text: 'fifteen', imgUrl: '' }
-];
+const { i18n, lang } = Astro.locals;
 ---
 
 <ul class="hidden">
@@ -43,9 +17,9 @@ const items = [
 	<div
 		class="controls bg-neutral shadow-shadow mx-auto flex w-full max-w-250 min-w-100 justify-around gap-8 rounded-md p-5 px-10 shadow-lg"
 	>
-		<Checkbox displayName="Overflow" id="overflow" />
+		<Checkbox displayName={i18n(() => lang.components.infscroll.settings.overflow)} id="overflow" />
 		<div class="flex w-3/5 items-center justify-center gap-3">
-			<label for="speed">Speed (s)</label>
+			<label for="speed">{i18n(() => lang.components.infscroll.settings.speed)}</label>
 			<input type="range" min="2" step="1" max="20" value="10" id="speed" class="w-4/5" />
 		</div>
 	</div>
@@ -54,9 +28,8 @@ const items = [
 			class="inf-scroll-article bg-neutral shadow-shadow mx-auto w-full max-w-250 min-w-100 overflow-hidden rounded-md p-10 shadow-lg md:p-20 lg:p-30 lg:pt-20"
 		>
 			<div class="inf-scroll-header mb-6">
-				<h2 class="text-4xl">
-					<span>Infinite</span>
-					<span>Scrolling</span>
+				<h2 class="text-4xl flex gap-1">
+					{lang.components.infscroll.title.map((t:string) => <span>{i18n(()=> t )}</span>)}
 				</h2>
 			</div>
 			<div class="scene flex h-75 w-full items-center justify-center">
@@ -64,28 +37,27 @@ const items = [
 					class="inf-scroll-grid relative mt-[-5rem] grid w-full grid-flow-col grid-rows-[1fr_1fr_1fr_1fr_1fr] gap-[2rem_3rem] px-8"
 				>
 					{
-						items.map((item, index) => (
-							<InfiniteScrollingItem
-								icon={item.icon}
-								text={item.text}
-								imgUrl={item.imgUrl}
-								index={index}
-							/>
-						))
+						lang.components.infscroll.items.map(
+							(item: { icon: string; text: string; imgUrl: string }, index: number) => (
+								<InfiniteScrollingItem
+									icon={item.icon}
+									text={item.text}
+									imgUrl={item.imgUrl}
+									index={index}
+								/>
+							)
+						)
 					}
 				</ul>
 			</div>
 		</article>
 	</div>
 	<div
-		class="bg-neutral shadow-shadow mx-auto w-full max-w-250 min-w-100 justify-around rounded-md p-5 px-10 shadow-lg"
+		class="bg-neutral shadow-shadow mx-auto w-full max-w-250 min-w-100 justify-around rounded-md p-5 px-10 shadow-lg flex flex-col"
 	>
-		<p>See my codepen demo <a class="underline text-secondary" href="">here</a></p>
-		<p>
-			Source of inspiration: <a class="underline text-secondary" href="https://codepen.io/jh3y/pen/RwdPvvz"
-				>jh3y's infinite scroll</a
-			>
-		</p>
+		{lang.components.infscroll.refs.map((ref: {text:string; url:string}) => 
+		<a class="hover:text-secondary underline" href={ref.url}> {i18n(() => ref.text)}</a>
+	)}
 	</div>
 </div>
 

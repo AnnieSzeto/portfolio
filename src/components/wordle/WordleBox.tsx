@@ -2,13 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useStore } from '@nanostores/react';
 
 import { wordle } from '@stores/wordle';
-import { wordleColours, wordleGrade, type wordleRows } from './types';
-
-interface WordleBoxProps {
-	row: wordleRows;
-	index: number;
-	grade: wordleGrade;
-}
+import { wordleColours, type WordleBoxProps } from './types';
 
 const WordleBox: React.FC<WordleBoxProps> = ({ row, index, grade }) => {
 	const { guessssWord, currentRow, disableInputs } = useStore(wordle);

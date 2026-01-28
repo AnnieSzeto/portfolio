@@ -4,8 +4,7 @@
 			"links": [
 				{ "src": "/", "text": "回家 :)" },
 				{ "src": "/samplecomponents", "text": "組件樣本" },
-				{ "src": "/miniprojects", "text": "迷你項目" },
-				{ "src": "/cv", "text": "網上簡歷" }
+				{ "src": "/miniprojects", "text": "迷你項目" }
 			]
 		},
 		"settings": {
@@ -17,18 +16,50 @@
 		"languagemodal": {
 			"title": "你嘅設定",
 			"language": "語言："
+		},
+		"confirm": {
+			"title": "確認",
+			"confirm": "確認",
+			"cancel": "取消"
 		}
 	},
-		"home": {
+	"home": {
 		"title": "歡迎 :)",
-		"name": "Annie Szeto",
+		"name": "司徒紫悦",
 		"status": "Graduate Software Engineer @ THG Ingenuity",
-		"content": "呢個係我嘅興趣網頁，用嚟收藏我過往做過嘅嘢。",
+		"content": ["呢個係我嘅興趣網頁，用嚟收藏我過往做過嘅嘢。", "隨便睇吓啦！"],
 		"info": [
-			{ "icon": "globe", "text":  "喺邊？英國曼徹斯特" },
-			{ "icon": "linkedin", "text": "linkedin?", "url": "" },
-			{ "text": "我冇乜社交媒體值得放連結 :C" }
+			{ "icon": "globe", "text": "喺邊？英國曼徹斯特" },
+			{ "icon": "github", "text": "Github 帳戶", "url": "https://github.com/AnnieSzeto" },
+			{
+				"icon": "linkedin",
+				"text": "Linkedin 個人檔案",
+				"url": "https://www.linkedin.com/in/annietyszeto"
+			},
+			{ "icon": "codepen", "text": "codepen", "url": "" }
 		]
+	},
+	"pages": {
+		"miniprojects": {
+			"title": "過往做過嘅迷你項目",
+			"summary": "呢度有啲我覺得幾有趣嘅大啲嘅項目。",
+			"view": "睇睇",
+			"wordle": {
+				"source": { "icon": "github", "text": "Github" }
+			},
+			"connectfour": {
+				"source": { "icon": "github", "text": "Github" },
+				"description": [
+					"呢個係我之前用 minimax 演算法加上 Alpha-Beta 剪枝同埋迭代深化搜索整嘅四子棋機械人項目。個機械人會評估棋盤位置，睇吓有冇潛在嘅連線、中間控制權同埋威脅。",
+					"佢仲喺 Web Worker 入面運行，確保搜索嗰陣遊戲都順暢。我設咗 6 秒嘅時間限制，唔會等太耐。"
+				]
+			}
+		},
+		"samplecomponents": {
+			"title": "組件樣本",
+			"summary": "呢度有啲我遇到過嘅有趣組件，試過重新整過，有純 CSS 挑戰，亦都有啲我工作上冇機會試嘅靚 UI 設計 xD",
+			"view": "睇睇"
+		}
 	},
 	"components": {
 		"connectfour": {
@@ -54,10 +85,50 @@
 				"rows": "行數"
 			}
 		},
+		"infscroll": {
+			"title": ["無限", "滾動"],
+			"settings": {
+				"speed": "速度",
+				"overflow": "溢出"
+			},
+			"items": [
+				{ "icon": "at", "text": "一", "imgUrl": "" },
+				{ "icon": "alchemy", "text": "二", "imgUrl": "" },
+				{ "icon": "bolt", "text": "三", "imgUrl": "" },
+				{ "icon": "bookmark", "text": "四", "imgUrl": "" },
+				{ "icon": "bubble", "text": "五", "imgUrl": "" },
+				{ "icon": "htmltag", "text": "六！", "imgUrl": "" },
+				{
+					"icon": "egg",
+					"text": "雞蛋",
+					"imgUrl": "https://t4.ftcdn.net/jpg/15/80/14/51/360_F_1580145164_8ah9QTcr7ey5YrODzjb5cIv9tSCYUaBf.jpg"
+				},
+				{ "icon": "dollarsign", "text": "八", "imgUrl": "" },
+				{ "icon": "heart", "text": "九", "imgUrl": "" },
+				{ "icon": "mouse", "text": "十", "imgUrl": "" },
+				{ "icon": "gift", "text": "十一", "imgUrl": "" },
+				{ "icon": "gear", "text": "十二", "imgUrl": "" },
+				{ "icon": "mouse", "text": "十三", "imgUrl": "" },
+				{
+					"icon": "dumpling",
+					"text": "鍋貼",
+					"imgUrl": "https://png.pngtree.com/thumb_back/fw800/background/20251117/pngtree-delicious-pan-fried-dumplings-served-on-a-white-plate-with-soy-image_20390057.webp"
+				},
+				{ "icon": "gear", "text": "十五", "imgUrl": "" }
+			],
+			"refs": [
+				{ "text": "睇 Codepen", "url": "" },
+				{
+					"text": "靈感嚟自：jh3y 嘅 infinite scroll",
+					"url": "https://codepen.io/jh3y/pen/RwdPvvz"
+				}
+			]
+		},
 		"wordle": {
 			"title": "Mini-Wordle :D",
-			"reset": "Reset Word",
-			"keyboard": "Toggle Keyboard"
-		}
+			"reset": "重設詞語",
+			"keyboard": "切換鍵盤",
+			"close": "關閉"
+	}
 	}
 }

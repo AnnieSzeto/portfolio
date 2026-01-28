@@ -16,6 +16,11 @@
 		"languagemodal": {
 			"title": "Your Settings",
 			"language": "Language:"
+		},
+		"confirm": {
+			"title": "Confirm",
+			"confirm": "Confirm",
+			"cancel": "Cancel"
 		}
 	},
 	"home": {
@@ -29,9 +34,35 @@
 		"info": [
 			{ "icon": "globe", "text": "Currently in Manchester UK" },
 			{ "icon": "github", "text": "Github Account", "url": "https://github.com/AnnieSzeto" },
-			{ "icon": "linkedin", "text": "linkedin?", "url": "linkedin.com/in/annietyszeto" },
-			{ "icon": "codepen", "text": "codepen?", "url": "" }
+			{
+				"icon": "linkedin",
+				"text": "Linkedin Profile",
+				"url": "https://www.linkedin.com/in/annietyszeto"
+			},
+			{ "icon": "codepen", "text": "codepen", "url": "" }
 		]
+	},
+	"pages": {
+		"miniprojects": {
+			"title": "Mini projects done in the past",
+			"summary": "This page contains some of the larger projects that I've done in the past that i've found interesting.",
+			"view": "View on",
+			"wordle": {
+				"source": { "icon": "github", "text": "Github" }
+			},
+			"connectfour": {
+				"source": { "icon": "github", "text": "Github" },
+				"description": [
+					"This was an old Connect Four bot project I made using minimax with Alpha-Beta pruning and iterative deepening search. The bot evaluates board positions by scoring potential winning sequences, center control, and threat detection.",
+					"It also runs in a Web Worker to keep gameplay smooth while searching. I've set a limit of 6 seconds so the wait won't be too long."
+				]
+			}
+		},
+		"samplecomponents": {
+			"title": "Sample Components",
+			"summary": "This page contains interesting components that I've come across and tried to recreate, be it css only challenges or cool UI designs that i didn't get the chance to explore for work xD",
+			"view": "View on"
+		}
 	},
 	"components": {
 		"connectfour": {
@@ -56,6 +87,51 @@
 				"columns": "No. of Columns",
 				"rows": "No. of Rows"
 			}
+		},
+		"infscroll": {
+			"title": ["Infinite", "Scrolling"],
+			"settings": {
+				"speed": "Speed",
+				"overflow": "Overflow"
+			},
+			"items": [
+				{ "icon": "at", "text": "one", "imgUrl": "" },
+				{ "icon": "alchemy", "text": "two", "imgUrl": "" },
+				{ "icon": "bolt", "text": "three", "imgUrl": "" },
+				{ "icon": "bookmark", "text": "four", "imgUrl": "" },
+				{ "icon": "bubble", "text": "five", "imgUrl": "" },
+				{ "icon": "htmltag", "text": "six!", "imgUrl": "" },
+				{
+					"icon": "egg",
+					"text": "Egg",
+					"imgUrl": "https://t4.ftcdn.net/jpg/15/80/14/51/360_F_1580145164_8ah9QTcr7ey5YrODzjb5cIv9tSCYUaBf.jpg"
+				},
+				{ "icon": "dollarsign", "text": "eight", "imgUrl": "" },
+				{ "icon": "heart", "text": "nine", "imgUrl": "" },
+				{ "icon": "mouse", "text": "ten", "imgUrl": "" },
+				{ "icon": "gift", "text": "eleven", "imgUrl": "" },
+				{ "icon": "gear", "text": "twelve", "imgUrl": "" },
+				{ "icon": "mouse", "text": "thirteen", "imgUrl": "" },
+				{
+					"icon": "dumpling",
+					"text": "Potstickers",
+					"imgUrl": "https://png.pngtree.com/thumb_back/fw800/background/20251117/pngtree-delicious-pan-fried-dumplings-served-on-a-white-plate-with-soy-image_20390057.webp"
+				},
+				{ "icon": "gear", "text": "fifteen", "imgUrl": "" }
+			],
+			"refs": [
+				{ "text": "View on Codepen", "url": "" },
+				{
+					"text": "Inspiration: jh3y's infinite scroll",
+					"url": "https://codepen.io/jh3y/pen/RwdPvvz"
+				}
+			]
+		},
+		"wordle": {
+			"title": "Mini-Wordle :D",
+			"reset": "Reset Word",
+			"keyboard": "Toggle Keyboard",
+			"close": "Close"
 		}
 	}
 }

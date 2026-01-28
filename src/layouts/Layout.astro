@@ -19,7 +19,6 @@ const { i18n, lang, currentLang } = Astro.locals;
 		<meta name="generator" content={Astro.generator} />
 		<title>Portfolio</title>
 		<script is:inline define:vars={{ currentLang, lang }}>
-			// Expose i18n to window
 			window.currentLang = currentLang;
 			window.lang = lang;
 			window.i18n = (callback, ...params) => {

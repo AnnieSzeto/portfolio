@@ -1,14 +1,9 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useStore } from '@nanostores/react';
 
 import { focusOnInput, submitGuess, validateWord, wordle } from '@stores/wordle';
 import WordleBox from './WordleBox';
-import { GameOver, type wordleRows } from './types';
-
-interface WordleLineProps {
-	modalRef: RefObject<{ type: GameOver; message: string } | null>;
-	row: wordleRows;
-}
+import type { WordleLineProps } from './types';
 
 const WordleLine: React.FC<WordleLineProps> = ({ modalRef, row }) => {
 	const [isClient, setIsClient] = useState(false);

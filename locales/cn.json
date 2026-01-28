@@ -2,36 +2,133 @@
 	"header": {
 		"nav": {
 			"links": [
-				{ "src": "/", "text": "回家 :)" },
-				{ "src": "/samplecomponents", "text": "組件樣本" },
-				{ "src": "/miniprojects", "text": "迷你項目" },
-				{ "src": "/cv", "text": "網上簡歷" }
+				{ "src": "/", "text": "回到主页 :)" },
+				{ "src": "/samplecomponents", "text": "组件样本" },
+				{ "src": "/miniprojects", "text": "迷你项目" }
 			]
 		},
 		"settings": {
-			"text": "Site Settings",
+			"text": "网站设置",
 			"language": "简体"
 		}
 	},
 	"modal": {
 		"languagemodal": {
-			"title": "Your Settings",
-			"category": "Language:",
-			"languages": [
-				{ "code": "en", "name": "English" },
-				{ "code": "cn", "name": "简体中文" },
-				{ "code": "hk", "name": "繁體中文" }
-			]
+			"title": "您的设置",
+			"language": "语言："
+		},
+		"confirm": {
+			"title": "确认",
+			"confirm": "确认",
+			"cancel": "取消"
 		}
 	},
-	"nav": {
-		"home": "cncncncnc",
-		"lang": "jt中文"
+	"home": {
+		"title": "欢迎 :)",
+		"name": "Annie Szeto",
+		"status": "Graduate Software Engineer @ THG Ingenuity",
+		"content": ["这是我的兴趣网页，用来收藏我过去做过的东西。", "随便看看吧！"],
+		"info": [
+			{ "icon": "globe", "text": "目前在英国曼彻斯特" },
+			{ "icon": "github", "text": "Github 账户", "url": "https://github.com/AnnieSzeto" },
+			{
+				"icon": "linkedin",
+				"text": "Linkedin 个人资料",
+				"url": "https://www.linkedin.com/in/annietyszeto"
+			},
+			{ "icon": "codepen", "text": "codepen", "url": "" }
+		]
 	},
-	"button": {
-		"text": "cncncnc!",
-		"test": {
-			"more": "cncncn"
+	"pages": {
+		"miniprojects": {
+			"title": "过去做过的迷你项目",
+			"summary": "这里有一些我觉得比较有趣的大项目。",
+			"view": "查看",
+			"wordle": {
+				"source": { "icon": "github", "text": "Github" }
+			},
+			"connectfour": {
+				"source": { "icon": "github", "text": "Github" },
+				"description": [
+					"这是我之前用 minimax 算法加上 Alpha-Beta 剪枝和迭代加深搜索做的四子棋机器人项目。机器人会评估棋盘位置，看看有没有潜在的连线、中心控制权和威胁。",
+					"它还在 Web Worker 里运行，确保搜索时游戏依然流畅。我设了 6 秒的时间限制，不会等太久。"
+				]
+			}
+		},
+		"samplecomponents": {
+			"title": "组件样本",
+			"summary": "这里有一些我遇到过的有趣组件，试过重新做过，有纯 CSS 挑战，也有一些我工作上没机会试的漂亮 UI 设计 xD",
+			"view": "查看"
+		}
+	},
+	"components": {
+		"connectfour": {
+			"title": "四子棋 :)",
+			"p1": "玩家",
+			"p2": "四子棋机器人",
+			"messages": {
+				"botisthinking": "四子棋机器人正在思考...",
+				"instructions": "点击一列来放置棋子。"
+			},
+			"errors": {
+				"invalidmove": "第 {0} 列已经满了"
+			},
+			"restart": {
+				"start": "再来一局",
+				"surrender": "重新开始",
+				"confirmation": "你确定要投降吗？"
+			},
+			"settings": {
+				"text": "游戏设置",
+				"firstplayer": "玩家先行",
+				"columns": "列数",
+				"rows": "行数"
+			}
+		},
+		"infscroll": {
+			"title": ["无限", "滚动"],
+			"settings": {
+				"speed": "速度",
+				"overflow": "溢出"
+			},
+			"items": [
+				{ "icon": "at", "text": "一", "imgUrl": "" },
+				{ "icon": "alchemy", "text": "二", "imgUrl": "" },
+				{ "icon": "bolt", "text": "三", "imgUrl": "" },
+				{ "icon": "bookmark", "text": "四", "imgUrl": "" },
+				{ "icon": "bubble", "text": "五", "imgUrl": "" },
+				{ "icon": "htmltag", "text": "六！", "imgUrl": "" },
+				{
+					"icon": "egg",
+					"text": "鸡蛋",
+					"imgUrl": "https://t4.ftcdn.net/jpg/15/80/14/51/360_F_1580145164_8ah9QTcr7ey5YrODzjb5cIv9tSCYUaBf.jpg"
+				},
+				{ "icon": "dollarsign", "text": "八", "imgUrl": "" },
+				{ "icon": "heart", "text": "九", "imgUrl": "" },
+				{ "icon": "mouse", "text": "十", "imgUrl": "" },
+				{ "icon": "gift", "text": "十一", "imgUrl": "" },
+				{ "icon": "gear", "text": "十二", "imgUrl": "" },
+				{ "icon": "mouse", "text": "十三", "imgUrl": "" },
+				{
+					"icon": "dumpling",
+					"text": "锅贴",
+					"imgUrl": "https://png.pngtree.com/thumb_back/fw800/background/20251117/pngtree-delicious-pan-fried-dumplings-served-on-a-white-plate-with-soy-image_20390057.webp"
+				},
+				{ "icon": "gear", "text": "十五", "imgUrl": "" }
+			],
+			"refs": [
+				{ "text": "查看 Codepen", "url": "" },
+				{
+					"text": "灵感来自：jh3y 的 infinite scroll",
+					"url": "https://codepen.io/jh3y/pen/RwdPvvz"
+				}
+			]
+		},
+		"wordle": {
+			"title": "Mini-Wordle :D",
+			"reset": "重置词语",
+			"keyboard": "切换键盘",
+			"close": "关闭"
 		}
 	}
 }

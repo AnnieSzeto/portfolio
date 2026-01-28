@@ -1,17 +1,12 @@
-import type { RefObject } from 'react';
 import { useStore } from '@nanostores/react';
 
 import Icon from '@utils/Icon';
 import { focusOnInput, submitGuess, wordle, wordlekeys } from '@stores/wordle';
-import { GameOver, wordleColours } from './types';
-
-interface WordleKeyboardProps {
-	modalRef: RefObject<{ type: GameOver; message: string } | null>;
-	keyboardRef: RefObject<HTMLDivElement | null>;
-	closeKeyboard: (val: boolean) => void;
-}
+import { wordleColours, type WordleKeyboardProps } from './types';
 
 const WordleKeyboard: React.FC<WordleKeyboardProps> = ({
+	i18n,
+	lang,
 	modalRef,
 	keyboardRef,
 	closeKeyboard
@@ -66,7 +61,7 @@ const WordleKeyboard: React.FC<WordleKeyboardProps> = ({
 				className="mx-2 flex cursor-pointer items-center gap-2 self-end"
 				onClick={() => closeKeyboard(false)}
 			>
-				Close
+				{i18n(() => lang.components.wordle.close)}
 				<Icon icon="caret-down" class="h-6 w-6" />
 			</button>
 			{keys.map((row, i) => (

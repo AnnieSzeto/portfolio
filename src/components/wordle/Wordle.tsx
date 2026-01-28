@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useStore } from '@nanostores/react';
 
+import { useI18n } from 'src/hooks/usei18n';
 import Icon from '@utils/Icon';
 import { wordle, resetWordOfTheDay, focusOnInput } from '@stores/wordle';
 import WordleLine from './WordleLine';
 import WordleKeyboard from './WordleKeyboard';
-import type { GameOver, wordleRows } from './types';
+import type { GameOver, WordleProps, wordleRows } from './types';
 import './wordle.css';
 
 const WordleNotification: React.FC = () => {
@@ -18,7 +19,9 @@ const WordleNotification: React.FC = () => {
 	);
 };
 
-const Wordle: React.FC = () => {
+const Wordle: React.FC<WordleProps> = ({ i18n: serverI18n, lang: serverLang }) => {
+	const { i18n, lang } = useI18n(serverI18n, serverLang);
+
 	const [isClient, setIsClient] = useState(false);
 	const { resetTimeStamp } = useStore(wordle);
 	const [showKeyboard, setShowKeyboard] = useState(false);
@@ -48,14 +51,14 @@ const Wordle: React.FC = () => {
 			onClick={focusOnInput}
 		>
 			<h2 className="text-4xl font-bold">
-				<span>Mini-Wordle :D</span>
+				<span>{i18n(() => lang.components.wordle.title)}</span>
 			</h2>
 			<button
 				className="hover:bg-neutral-opposite active:bg-neutral-opposite flex cursor-pointer items-center gap-2 rounded-full p-2"
 				onClick={resetWordOfTheDay}
 			>
 				<Icon icon="reload" className="h-8 w-8" strokeWidth="40" />
-				<span className="pr-2">Reset Word</span>
+				<span className="pr-2">{i18n(() => lang.components.wordle.reset)}</span>
 			</button>
 
 			<div
@@ -73,10 +76,12 @@ const Wordle: React.FC = () => {
 				onClick={() => setShowKeyboard(!showKeyboard)}
 			>
 				<Icon icon="keyboard" className="h-8 w-8" />
-				Toggle Keyboard
+				{i18n(() => lang.components.wordle.keyboard)}
 			</button>
 			{isClient && (
 				<WordleKeyboard
+					i18n={i18n}
+					lang={lang}
 					modalRef={pendingModalRef}
 					keyboardRef={keyboardRef}
 					closeKeyboard={setShowKeyboard}

@@ -9,38 +9,39 @@ const { i18n, lang } = Astro.locals;
 
 <Layout>
 	<div class="my-30 flex flex-col gap-5 px-5 md:px-40">
-		<h1 class="text-xl font-bold">Mini projects done in the past</h1>
+		<h1 class="text-xl font-bold">{i18n(() => lang.pages.miniprojects.title)}</h1>
 		<p>
-			This page contains some of the larger projects that I've done in the past that i've found
-			interesting.
+			{i18n(() => lang.pages.miniprojects.summary)}
 		</p>
 	</div>
 
 	<section class="project-card">
-		<Wordle client:load />
+		<Wordle i18n={i18n} lang={lang} client:load />
 		<div class="project-links">
-			<a class="flex gap-1 items-center cursor-pointer hover:underline" href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/wordle"
-				>View code on <Icon icon="github" class="ml-3 h-6 w-6"/> GitHub </a
-			>
+			<a
+				class="flex cursor-pointer items-center gap-1 hover:underline"
+				href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/wordle"
+				>{i18n(() => lang.pages.miniprojects.view)}
+				<Icon icon={i18n(() => lang.pages.miniprojects.wordle.source.icon)} class="ml-3 h-6 w-6" />
+				{i18n(() => lang.pages.miniprojects.wordle.source.text)}
+			</a>
 		</div>
 	</section>
 
 	<section class="project-card">
 		<ConnectFourUI i18n={i18n} lang={lang} client:load>
 			<div class="my-8 flex flex-col gap-3 px-5">
-				<p>
-					This was an old Connect Four bot project I made using minimax with Alpha-Beta pruning and
-					iterative deepening search. The bot evaluates board positions by scoring potential winning
-					sequences, center control, and threat detection.
-				</p><p>
-					It also runs in a Web Worker to keep gameplay smooth while searching. I've set a limit of 6 seconds so the wait won't be too long.
-				</p>
+				{lang.pages.miniprojects.connectfour.description.map((p: string) => <p>{i18n(() => p)}</p>)}
 			</div>
 		</ConnectFourUI>
 		<div class="project-links">
-			<a class="flex gap-1 items-center cursor-pointer hover:underline" href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/connectfour"
-				>View code on <Icon icon="github" class="ml-3 h-6 w-6"/> GitHub </a
-			>
+			<a
+				class="flex cursor-pointer items-center gap-1 hover:underline"
+				href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/connectfour"
+				>{i18n(() => lang.pages.miniprojects.view)}
+				<Icon icon={i18n(() => lang.pages.miniprojects.connectfour.source.icon)} class="ml-3 h-6 w-6" />
+				{i18n(() => lang.pages.miniprojects.connectfour.source.text)}
+			</a>
 		</div>
 	</section>
 	<div class="opacity-0">f</div>
