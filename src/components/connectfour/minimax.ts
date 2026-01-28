@@ -1,412 +1,377 @@
-import { Player, Board, Position, Counter } from "./core";
-import { InvalidMoveException, TimeoutError } from "./errors";
+import { Player, Board, Position, Counter } from './core';
+import { InvalidMoveException, TimeoutError } from './errors';
 
 export class ConnectFourBot extends Player {
-  private static readonly MAX_DEPTH = 100;
-  private readonly columnWeights = [0, 1, 4, 8, 14, 14, 8, 4, 1, 0];
+	private static readonly MAX_DEPTH = 100;
+	private readonly columnWeights = [0, 1, 4, 8, 14, 14, 8, 4, 1, 0];
 
-  constructor(counter: Counter) {
-    super(counter, "ConnectFourBot");
-  }
+	constructor(counter: Counter) {
+		super(counter, 'ConnectFourBot');
+	}
 
-  makeMove(board: Board): number {
-    let bestMove = -1;
-    const startTime = Date.now();
-    const timeLimit = 6000; // 10 seconds in milliseconds
+	makeMove(board: Board): number {
+		let bestMove = -1;
+		const startTime = Date.now();
+		const timeLimit = 6000; // 10 seconds in milliseconds
 
-    for (let depth = 1; depth <= ConnectFourBot.MAX_DEPTH; depth++) {
-      let currentBestMove = -1;
+		for (let depth = 1; depth <= ConnectFourBot.MAX_DEPTH; depth++) {
+			let currentBestMove = -1;
 
-      try {
-        currentBestMove = this.iterativeDeepeningMinimax(
-          board,
-          depth,
-          startTime,
-          timeLimit,
-        );
-      } catch (e) {
-        if (e instanceof TimeoutError) {
-          // console.log(`TimeoutException: ${e.message}`);
-          break;
-        }
-        throw e;
-      }
+			try {
+				currentBestMove = this.iterativeDeepeningMinimax(board, depth, startTime, timeLimit);
+			} catch (e) {
+				if (e instanceof TimeoutError) {
+					// console.log(`TimeoutException: ${e.message}`);
+					break;
+				}
+				throw e;
+			}
 
-      if (currentBestMove !== -1) {
-        bestMove = currentBestMove;
-        // console.log(`Depth: ${depth} Best move: ${bestMove}`);
-      }
-    }
+			if (currentBestMove !== -1) {
+				bestMove = currentBestMove;
+				// console.log(`Depth: ${depth} Best move: ${bestMove}`);
+			}
+		}
 
-    // console.log(`Final best move: ${bestMove}`);
-    return bestMove;
-  }
+		// console.log(`Final best move: ${bestMove}`);
+		return bestMove;
+	}
 
-  private iterativeDeepeningMinimax(
-    board: Board,
-    depth: number,
-    startTime: number,
-    timeLimit: number,
-  ): number {
-    let bestMove = -1;
-    let bestScore = Number.MIN_SAFE_INTEGER;
+	private iterativeDeepeningMinimax(
+		board: Board,
+		depth: number,
+		startTime: number,
+		timeLimit: number
+	): number {
+		let bestMove = -1;
+		let bestScore = Number.MIN_SAFE_INTEGER;
 
-    for (let col = 0; col < board.getConfig().getWidth(); col++) {
-      if (this.isColumnPlayable(board, col)) {
-        // Check if we're running out of time
-        if (Date.now() - startTime >= timeLimit - 500) {
-          throw new TimeoutError("Time limit reached");
-        }
+		for (let col = 0; col < board.getConfig().getWidth(); col++) {
+			if (this.isColumnPlayable(board, col)) {
+				// Check if we're running out of time
+				if (Date.now() - startTime >= timeLimit - 500) {
+					throw new TimeoutError('Time limit reached');
+				}
 
-        try {
-          const newBoard = new Board(board, col, this.getCounter());
-          const score = this.minimax(
-            newBoard,
-            depth - 1,
-            false,
-            Number.MIN_SAFE_INTEGER,
-            Number.MAX_SAFE_INTEGER,
-            startTime,
-            timeLimit,
-            depth,
-          );
-          // console.log(`Column ${col}: score = ${score}`); // ADD THIS
+				try {
+					const newBoard = new Board(board, col, this.getCounter());
+					const score = this.minimax(
+						newBoard,
+						depth - 1,
+						false,
+						Number.MIN_SAFE_INTEGER,
+						Number.MAX_SAFE_INTEGER,
+						startTime,
+						timeLimit,
+						depth
+					);
+					// console.log(`Column ${col}: score = ${score}`); // ADD THIS
 
-          if (score > bestScore) {
-            bestScore = score;
-            bestMove = col;
-          }
-        } catch (e) {
-          if (e instanceof InvalidMoveException) {
-            // Skip invalid moves
-            continue;
-          }
-          throw e;
-        }
-      }
-    }
+					if (score > bestScore) {
+						bestScore = score;
+						bestMove = col;
+					}
+				} catch (e) {
+					if (e instanceof InvalidMoveException) {
+						// Skip invalid moves
+						continue;
+					}
+					throw e;
+				}
+			}
+		}
 
-    // console.log(`best score: ${bestScore}`);
-    return bestMove;
-  }
+		// console.log(`best score: ${bestScore}`);
+		return bestMove;
+	}
 
-  private minimax(
-    board: Board,
-    depth: number,
-    isMaximising: boolean,
-    alpha: number,
-    beta: number,
-    startTime: number,
-    timeLimit: number,
-    searchDepth: number,
-  ): number {
-    if (Date.now() - startTime >= timeLimit - 500) {
-      throw new TimeoutError("Time limit reached");
-    }
+	private minimax(
+		board: Board,
+		depth: number,
+		isMaximising: boolean,
+		alpha: number,
+		beta: number,
+		startTime: number,
+		timeLimit: number,
+		searchDepth: number
+	): number {
+		if (Date.now() - startTime >= timeLimit - 500) {
+			throw new TimeoutError('Time limit reached');
+		}
 
-    if (depth === 0 || this.isGameOver(board)) {
-      return this.evaluateBoard(board);
-    }
+		if (depth === 0 || this.isGameOver(board)) {
+			return this.evaluateBoard(board);
+		}
 
-    if (isMaximising) {
-      let maxEval = Number.MIN_SAFE_INTEGER;
-      for (let col = 0; col < board.getConfig().getWidth(); col++) {
-        if (this.isColumnPlayable(board, col)) {
-          try {
-            const newBoard = new Board(board, col, this.getCounter());
-            const eval_ = this.minimax(
-              newBoard,
-              depth - 1,
-              false,
-              alpha,
-              beta,
-              startTime,
-              timeLimit,
-              searchDepth,
-            );
-            maxEval = Math.max(maxEval, eval_);
-            alpha = Math.max(alpha, eval_);
-            if (beta <= alpha) break; // Alpha-beta pruning
-          } catch (e) {
-            if (e instanceof InvalidMoveException) {
-              continue;
-            }
-            throw e;
-          }
-        }
-      }
-      return maxEval;
-    } else {
-      let minEval = Number.MAX_SAFE_INTEGER;
-      const opponentCounter = Counter.getOther(this.getCounter());
-      for (let col = 0; col < board.getConfig().getWidth(); col++) {
-        if (this.isColumnPlayable(board, col)) {
-          try {
-            const newBoard = new Board(board, col, opponentCounter);
-            const eval_ = this.minimax(
-              newBoard,
-              depth - 1,
-              true,
-              alpha,
-              beta,
-              startTime,
-              timeLimit,
-              searchDepth,
-            );
-            minEval = Math.min(minEval, eval_);
-            beta = Math.min(beta, eval_);
-            if (beta <= alpha) break; // Alpha-beta pruning
-          } catch (e) {
-            if (e instanceof InvalidMoveException) {
-              continue;
-            }
-            throw e;
-          }
-        }
-      }
-      return minEval;
-    }
-  }
+		if (isMaximising) {
+			let maxEval = Number.MIN_SAFE_INTEGER;
+			for (let col = 0; col < board.getConfig().getWidth(); col++) {
+				if (this.isColumnPlayable(board, col)) {
+					try {
+						const newBoard = new Board(board, col, this.getCounter());
+						const eval_ = this.minimax(
+							newBoard,
+							depth - 1,
+							false,
+							alpha,
+							beta,
+							startTime,
+							timeLimit,
+							searchDepth
+						);
+						maxEval = Math.max(maxEval, eval_);
+						alpha = Math.max(alpha, eval_);
+						if (beta <= alpha) break; // Alpha-beta pruning
+					} catch (e) {
+						if (e instanceof InvalidMoveException) {
+							continue;
+						}
+						throw e;
+					}
+				}
+			}
+			return maxEval;
+		} else {
+			let minEval = Number.MAX_SAFE_INTEGER;
+			const opponentCounter = Counter.getOther(this.getCounter());
+			for (let col = 0; col < board.getConfig().getWidth(); col++) {
+				if (this.isColumnPlayable(board, col)) {
+					try {
+						const newBoard = new Board(board, col, opponentCounter);
+						const eval_ = this.minimax(
+							newBoard,
+							depth - 1,
+							true,
+							alpha,
+							beta,
+							startTime,
+							timeLimit,
+							searchDepth
+						);
+						minEval = Math.min(minEval, eval_);
+						beta = Math.min(beta, eval_);
+						if (beta <= alpha) break; // Alpha-beta pruning
+					} catch (e) {
+						if (e instanceof InvalidMoveException) {
+							continue;
+						}
+						throw e;
+					}
+				}
+			}
+			return minEval;
+		}
+	}
 
-  private isGameOver(board: Board): boolean {
-    // Check for a win or draw
-    for (let x = 0; x < board.getConfig().getWidth(); x++) {
-      for (let y = 0; y < board.getConfig().getHeight(); y++) {
-        const position = new Position(x, y);
-        if (board.hasCounterAtPosition(position)) {
-          const counter = board.getCounterAtPosition(position);
-          if (counter === null) continue;
+	private isGameOver(board: Board): boolean {
+		// Check for a win or draw
+		for (let x = 0; x < board.getConfig().getWidth(); x++) {
+			for (let y = 0; y < board.getConfig().getHeight(); y++) {
+				const position = new Position(x, y);
+				if (board.hasCounterAtPosition(position)) {
+					const counter = board.getCounterAtPosition(position);
+					if (counter === null) continue;
 
-          // Check horizontal, vertical, and diagonal directions
-          if (
-            this.checkDirection(board, position, counter, 1, 0) || // Horizontal
-            this.checkDirection(board, position, counter, 0, 1) || // Vertical
-            this.checkDirection(board, position, counter, 1, 1) || // Diagonal \
-            this.checkDirection(board, position, counter, 1, -1) // Diagonal /
-          ) {
-            return true; // Winning condition
-          }
-        }
-      }
-    }
+					// Check horizontal, vertical, and diagonal directions
+					if (
+						this.checkDirection(board, position, counter, 1, 0) || // Horizontal
+						this.checkDirection(board, position, counter, 0, 1) || // Vertical
+						this.checkDirection(board, position, counter, 1, 1) || // Diagonal \
+						this.checkDirection(board, position, counter, 1, -1) // Diagonal /
+					) {
+						return true; // Winning condition
+					}
+				}
+			}
+		}
 
-    // Check if the board is full (draw)
-    for (let col = 0; col < board.getConfig().getWidth(); col++) {
-      if (this.isColumnPlayable(board, col)) {
-        return false; // Not a draw yet
-      }
-    }
+		// Check if the board is full (draw)
+		for (let col = 0; col < board.getConfig().getWidth(); col++) {
+			if (this.isColumnPlayable(board, col)) {
+				return false; // Not a draw yet
+			}
+		}
 
-    return true; // Game over (draw or win)
-  }
+		return true; // Game over (draw or win)
+	}
 
-  private checkDirection(
-    board: Board,
-    position: Position,
-    counter: Counter,
-    dx: number,
-    dy: number,
-  ): boolean {
-    let count = 0;
-    const x = position.getX();
-    const y = position.getY();
+	private checkDirection(
+		board: Board,
+		position: Position,
+		counter: Counter,
+		dx: number,
+		dy: number
+	): boolean {
+		let count = 0;
+		const x = position.getX();
+		const y = position.getY();
 
-    // Count consecutive counters in the specified direction
-    for (let i = 0; i < 4; i++) {
-      const newPosition = new Position(x + i * dx, y + i * dy);
-      if (
-        board.isWithinBoard(newPosition) &&
-        counter === board.getCounterAtPosition(newPosition)
-      ) {
-        count++;
-      } else {
-        break;
-      }
-    }
+		// Count consecutive counters in the specified direction
+		for (let i = 0; i < 4; i++) {
+			const newPosition = new Position(x + i * dx, y + i * dy);
+			if (board.isWithinBoard(newPosition) && counter === board.getCounterAtPosition(newPosition)) {
+				count++;
+			} else {
+				break;
+			}
+		}
 
-    return count === 4; // Return true if 4 counters are connected
-  }
+		return count === 4; // Return true if 4 counters are connected
+	}
 
-  private evaluateBoard(board: Board): number {
-    let score = 0;
+	private evaluateBoard(board: Board): number {
+		let score = 0;
 
-    // Evaluate each position on the board
-    for (let x = 0; x < board.getConfig().getWidth(); x++) {
-      for (let y = 0; y < board.getConfig().getHeight(); y++) {
-        const position = new Position(x, y);
-        if (board.hasCounterAtPosition(position)) {
-          const counter = board.getCounterAtPosition(position);
-          if (counter === null) continue;
+		// Evaluate each position on the board
+		for (let x = 0; x < board.getConfig().getWidth(); x++) {
+			for (let y = 0; y < board.getConfig().getHeight(); y++) {
+				const position = new Position(x, y);
+				if (board.hasCounterAtPosition(position)) {
+					const counter = board.getCounterAtPosition(position);
+					if (counter === null) continue;
 
-          const positionScore = this.evaluatePosition(board, position, counter);
-          const positionWeight = this.getPositionWeight(
-            x,
-            board.getConfig().getWidth(),
-          );
+					const positionScore = this.evaluatePosition(board, position, counter);
+					const positionWeight = this.getPositionWeight(x, board.getConfig().getWidth());
 
-          if (counter === this.getCounter()) {
-            score += positionScore;
-            score += positionWeight;
+					if (counter === this.getCounter()) {
+						score += positionScore;
+						score += positionWeight;
 
-            if (positionScore >= 400) {
-              score += 5000; // reward for strong positions
-            }
-          } else {
-            score -= positionScore;
-            score -= positionWeight;
+						if (positionScore >= 400) {
+							score += 5000; // reward for strong positions
+						}
+					} else {
+						score -= positionScore;
+						score -= positionWeight;
 
-            // Extra penalty for opponent threats
-            if (positionScore > 400) {
-              score -= 15000;
-            }
-          }
-        }
-      }
-    }
+						// Extra penalty for opponent threats
+						if (positionScore > 400) {
+							score -= 15000;
+						}
+					}
+				}
+			}
+		}
 
-    return score;
-  }
+		return score;
+	}
 
-  // Centre Control
-  private getPositionWeight(column: number, boardWidth: number): number {
-    if (boardWidth === this.columnWeights.length) {
-      return this.columnWeights[column];
-    }
-    return 0;
-  }
+	// Centre Control
+	private getPositionWeight(column: number, boardWidth: number): number {
+		if (boardWidth === this.columnWeights.length) {
+			return this.columnWeights[column];
+		}
+		return 0;
+	}
 
-  private evaluatePosition(
-    board: Board,
-    position: Position,
-    counter: Counter,
-  ): number {
-    let score = 0;
+	private evaluatePosition(board: Board, position: Position, counter: Counter): number {
+		let score = 0;
 
-    // Check all directions from this position
-    score += this.scoreDirection(board, position, counter, 1, 0); // Horizontal
-    score += this.scoreDirection(board, position, counter, 0, 1); // Vertical
-    score += this.scoreDirection(board, position, counter, 1, 1); // Diagonal \
-    score += this.scoreDirection(board, position, counter, 1, -1); // Diagonal /
+		// Check all directions from this position
+		score += this.scoreDirection(board, position, counter, 1, 0); // Horizontal
+		score += this.scoreDirection(board, position, counter, 0, 1); // Vertical
+		score += this.scoreDirection(board, position, counter, 1, 1); // Diagonal \
+		score += this.scoreDirection(board, position, counter, 1, -1); // Diagonal /
 
-    return score;
-  }
+		return score;
+	}
 
-  private scoreDirection(
-    board: Board,
-    position: Position,
-    counter: Counter,
-    dx: number,
-    dy: number,
-  ): number {
-    const x = position.getX();
-    const y = position.getY();
+	private scoreDirection(
+		board: Board,
+		position: Position,
+		counter: Counter,
+		dx: number,
+		dy: number
+	): number {
+		const x = position.getX();
+		const y = position.getY();
 
-    let count = 0;
-    let openStart = 0;
-    let openEnd = 0;
-    let gaps = 0;
-    let inARow = 0;
-    let maxCount = 0;
-    let maxInARow = 0;
-    let maxScore = 0;
-    let previousPiece: Counter | null = null;
+		let count = 0;
+		let openStart = 0;
+		let openEnd = 0;
+		let gaps = 0;
+		let inARow = 0;
+		let maxCount = 0;
+		let maxInARow = 0;
+		let maxScore = 0;
+		let previousPiece: Counter | null = null;
 
-    const previousPosition = new Position(x - 4 * dx, y - 4 * dy);
-    if (
-      board.isWithinBoard(previousPosition) &&
-      !board.hasCounterAtPosition(previousPosition)
-    ) {
-      openStart = 1;
-    }
+		const previousPosition = new Position(x - 4 * dx, y - 4 * dy);
+		if (board.isWithinBoard(previousPosition) && !board.hasCounterAtPosition(previousPosition)) {
+			openStart = 1;
+		}
 
-    for (let i = -3; i <= 3; i++) {
-      const newPosition = new Position(x + i * dx, y + i * dy);
-      const piece = board.getCounterAtPosition(newPosition);
+		for (let i = -3; i <= 3; i++) {
+			const newPosition = new Position(x + i * dx, y + i * dy);
+			const piece = board.getCounterAtPosition(newPosition);
 
-      if (board.isWithinBoard(newPosition)) {
-        if (piece === counter) {
-          count++;
-          inARow++;
-        } else if (piece === null) {
-          maxInARow = Math.max(maxInARow, inARow);
-          inARow = 0;
-          if (previousPiece === counter) {
-            gaps++;
-          } else {
-            count > 0
-              ? gaps > 0
-                ? ((gaps -= 1), (openEnd = 1))
-                : (openEnd = 1)
-              : (openStart = 1);
-          }
-        } else {
-          if (previousPiece === null) {
-            gaps > 0 ? (gaps -= 1) : (openStart = 0);
-            openEnd = 1;
-          }
-          maxCount = Math.max(maxCount, count);
-          maxScore = Math.max(
-            maxScore,
-            this.calculateScore(maxCount, gaps, openStart + openEnd, maxInARow),
-          );
-          count = 0;
-          openStart = 0;
-          openEnd = 0;
-          gaps = 0;
-          inARow = 0;
-        }
-        previousPiece = piece;
-      }
-    }
+			if (board.isWithinBoard(newPosition)) {
+				if (piece === counter) {
+					count++;
+					inARow++;
+				} else if (piece === null) {
+					maxInARow = Math.max(maxInARow, inARow);
+					inARow = 0;
+					if (previousPiece === counter) {
+						gaps++;
+					} else {
+						count > 0 ? (gaps > 0 ? ((gaps -= 1), (openEnd = 1)) : (openEnd = 1)) : (openStart = 1);
+					}
+				} else {
+					if (previousPiece === null) {
+						gaps > 0 ? (gaps -= 1) : (openStart = 0);
+						openEnd = 1;
+					}
+					maxCount = Math.max(maxCount, count);
+					maxScore = Math.max(
+						maxScore,
+						this.calculateScore(maxCount, gaps, openStart + openEnd, maxInARow)
+					);
+					count = 0;
+					openStart = 0;
+					openEnd = 0;
+					gaps = 0;
+					inARow = 0;
+				}
+				previousPiece = piece;
+			}
+		}
 
-    maxCount = Math.max(maxCount, count);
-    maxInARow = Math.max(maxInARow, inARow);
+		maxCount = Math.max(maxCount, count);
+		maxInARow = Math.max(maxInARow, inARow);
 
-    const nextPosition = new Position(x + 4 * dx, y + 4 * dy);
-    if (
-      board.isWithinBoard(nextPosition) &&
-      !board.hasCounterAtPosition(nextPosition)
-    ) {
-      openEnd = 1;
-    }
+		const nextPosition = new Position(x + 4 * dx, y + 4 * dy);
+		if (board.isWithinBoard(nextPosition) && !board.hasCounterAtPosition(nextPosition)) {
+			openEnd = 1;
+		}
 
-    return Math.max(
-      maxScore,
-      this.calculateScore(maxCount, gaps, openStart + openEnd, maxInARow),
-    );
-  }
+		return Math.max(maxScore, this.calculateScore(maxCount, gaps, openStart + openEnd, maxInARow));
+	}
 
-  private calculateScore(
-    count: number,
-    gaps: number,
-    openEnds: number,
-    maxInARow: number,
-  ): number {
-    if (maxInARow === 4) {
-      return 10000;
-    } else if (count >= 3 && gaps === 1) {
-      if (openEnds >= 1) {
-        return 400; // _XX_X
-      }
-      return 350; // XX_X
-    } else if (maxInARow === 3 && openEnds === 2) {
-      return 400; // _XXX_
-    } else if (maxInARow === 3 && openEnds === 1) {
-      return 300; // XXX_
-    } else if (maxInARow === 2 && gaps === 1 && openEnds >= 1) {
-      return 30; // X_X_, _X_X_
-    } else if (maxInARow === 2 && openEnds === 2) {
-      return 20; // _XX_
-    } else if (maxInARow === 2 && openEnds === 1) {
-      return 10; // XX_
-    }
-    return 0;
-  }
+	private calculateScore(count: number, gaps: number, openEnds: number, maxInARow: number): number {
+		if (maxInARow === 4) {
+			return 10000;
+		} else if (count >= 3 && gaps === 1) {
+			if (openEnds >= 1) {
+				return 400; // _XX_X
+			}
+			return 350; // XX_X
+		} else if (maxInARow === 3 && openEnds === 2) {
+			return 400; // _XXX_
+		} else if (maxInARow === 3 && openEnds === 1) {
+			return 300; // XXX_
+		} else if (maxInARow === 2 && gaps === 1 && openEnds >= 1) {
+			return 30; // X_X_, _X_X_
+		} else if (maxInARow === 2 && openEnds === 2) {
+			return 20; // _XX_
+		} else if (maxInARow === 2 && openEnds === 1) {
+			return 10; // XX_
+		}
+		return 0;
+	}
 
-  private isColumnPlayable(board: Board, col: number): boolean {
-    const position = new Position(col, board.getConfig().getHeight() - 1);
-    return (
-      board.isWithinBoard(position) && !board.hasCounterAtPosition(position)
-    );
-  }
+	private isColumnPlayable(board: Board, col: number): boolean {
+		const position = new Position(col, board.getConfig().getHeight() - 1);
+		return board.isWithinBoard(position) && !board.hasCounterAtPosition(position);
+	}
 }

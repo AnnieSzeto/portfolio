@@ -1,102 +1,114 @@
 ---
-import Icon from "@utils/Icon.astro";
-import { LangSwitcher } from "./LangSwitcher";
+import Icon from '@utils/Icon.astro';
+import { LangSwitcher } from './LangSwitcher';
 
 const { i18n, lang, currentLang } = Astro.locals;
 const links: { src: string; text: string }[] = lang.header.nav.links || [];
 ---
 
 <header id="header" class="z-99">
-  <div id="fixed-header" class="header-transition fixed z-50 w-full h-10 md:h-11 bg-main px-1 sm:px-5 md:px-10 flex items-center justify-between shadow-sm shadow-lighter2">
-    <button id="hambaga" class="header-link group flex flex-col justify-around p-2 md:p-[10px] h-full w-10 md:w-11 cursor-pointer">
-      <div class="w-full h-[3px] rounded bg-text"></div>
-      <div class="w-3/4 group-hover:w-full group-active:w-full h-[3px] rounded bg-text duration-300"></div>
-      <div class="w-1/2 group-hover:w-full group-active:w-full h-[3px] rounded bg-text duration-300"></div>
-    </button>
-    <a href="/">
-      <Icon icon="astro" width="115" height="48" alt="Astro Homepage" />
-    </a>
-    <LangSwitcher client:load i18n={i18n} , lang={lang} currentLangugage={currentLang} />
-  </div>
+	<div
+		id="fixed-header"
+		class="header-transition bg-main shadow-lighter2 fixed z-50 flex h-10 w-full items-center justify-between px-1 shadow-sm sm:px-5 md:h-11 md:px-10"
+	>
+		<button
+			id="hambaga"
+			class="header-link group flex h-full w-10 cursor-pointer flex-col justify-around p-2 md:w-11 md:p-[10px]"
+		>
+			<div class="bg-text h-[3px] w-full rounded"></div>
+			<div
+				class="bg-text h-[3px] w-3/4 rounded duration-300 group-hover:w-full group-active:w-full"
+			>
+			</div>
+			<div
+				class="bg-text h-[3px] w-1/2 rounded duration-300 group-hover:w-full group-active:w-full"
+			>
+			</div>
+		</button>
+		<a href="/">
+			<Icon icon="astro" width="115" height="48" alt="Astro Homepage" />
+		</a>
+		<LangSwitcher client:load i18n={i18n} , lang={lang} currentLangugage={currentLang} />
+	</div>
 
-  <ul
-    id="menuu"
-    class="fixed z-49 top-0 translate-y-[-150%] left-0 w-full sm:w-100 pt-15 pb-20 bg-linear-to-b from-main to-transparent flex flex-col duration-500"
-  >
-    {
-      links.map((link, index) => (
-        <li 
-        style={{ transitionDelay: `${100 + (index + 1) * 150}ms` }}
-        class="menu-items left-0 translate-x-[-100%] duration-400 list-none cursor-pointer">
-          <div class="px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] group">
-            <a class="group-hover:text-shadow-md text-shadow-shade" href={link.src}>
-              {i18n(() => link.text)}
-            </a>
-          </div>
-        </li>
-      ))
-    }
-  </ul>
+	<ul
+		id="menuu"
+		class="from-main fixed top-0 left-0 z-49 flex w-full translate-y-[-150%] flex-col bg-linear-to-b to-transparent pt-15 pb-20 duration-500 sm:w-100"
+	>
+		{
+			links.map((link, index) => (
+				<li
+					style={{ transitionDelay: `${100 + (index + 1) * 150}ms` }}
+					class="menu-items left-0 translate-x-[-100%] cursor-pointer list-none duration-400"
+				>
+					<div class="group px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px]">
+						<a class="text-shadow-shade group-hover:text-shadow-md" href={link.src}>
+							{i18n(() => link.text)}
+						</a>
+					</div>
+				</li>
+			))
+		}
+	</ul>
 </header>
 
 <script>
-  const header = document.getElementById("header");
-  const fixedheader = document.getElementById("fixed-header");
-  const hambaga = document.getElementById("hambaga");
-  const menu = document.getElementById("menuu");
+	const header = document.getElementById('header');
+	const fixedheader = document.getElementById('fixed-header');
+	const hambaga = document.getElementById('hambaga');
+	const menu = document.getElementById('menuu');
 
-  if (hambaga && menu && header) {
-    const items = menu.getElementsByClassName("menu-items");
-    let isOpen = false;
+	if (hambaga && menu && header) {
+		const items = menu.getElementsByClassName('menu-items');
+		let isOpen = false;
 
-    const toggleMenu = () => {
-      isOpen = !isOpen;
-      menu.style.translate = isOpen? "0" : "0 -150%";
-      Array.from(items).forEach(item => {
-        (item as HTMLElement).style.translate = isOpen? "0" : "-100%";
-      });
-    };
+		const toggleMenu = () => {
+			isOpen = !isOpen;
+			menu.style.translate = isOpen ? '0' : '0 -150%';
+			Array.from(items).forEach((item) => {
+				(item as HTMLElement).style.translate = isOpen ? '0' : '-100%';
+			});
+		};
 
-    hambaga.addEventListener("click", toggleMenu);
+		hambaga.addEventListener('click', toggleMenu);
 
-    window.addEventListener("click", (e: MouseEvent) => {
-      if (isOpen && !header.contains(e.target as Node)) toggleMenu()
-    });
-  }
+		window.addEventListener('click', (e: MouseEvent) => {
+			if (isOpen && !header.contains(e.target as Node)) toggleMenu();
+		});
+	}
 
-  function initializeScrollBehavior() {
-    if (!fixedheader) return;
+	function initializeScrollBehavior() {
+		if (!fixedheader) return;
 
-    let lastScrollY = window.scrollY;
-    let ticking = false;
-    const headerHeight = fixedheader.offsetHeight;
+		let lastScrollY = window.scrollY;
+		let ticking = false;
+		const headerHeight = fixedheader.offsetHeight;
 
-    function updateHeader() {
-      const currentScrollY = window.scrollY;
-      const scrollingDown = currentScrollY > lastScrollY;
+		function updateHeader() {
+			const currentScrollY = window.scrollY;
+			const scrollingDown = currentScrollY > lastScrollY;
 
-      if (currentScrollY <= headerHeight) {
-        fixedheader?.classList.remove("header-hidden");
-      } else if (scrollingDown) {
-        fixedheader?.classList.add("header-hidden");
-      } else {
-        fixedheader?.classList.remove("header-hidden");
-      }
+			if (currentScrollY <= headerHeight) {
+				fixedheader?.classList.remove('header-hidden');
+			} else if (scrollingDown) {
+				fixedheader?.classList.add('header-hidden');
+			} else {
+				fixedheader?.classList.remove('header-hidden');
+			}
 
-      lastScrollY = currentScrollY;
-      ticking = false;
-    }
+			lastScrollY = currentScrollY;
+			ticking = false;
+		}
 
-    function handleScroll() {
-      if (!ticking) {
-        requestAnimationFrame(updateHeader);
-        ticking = true;
-      }
-    }
+		function handleScroll() {
+			if (!ticking) {
+				requestAnimationFrame(updateHeader);
+				ticking = true;
+			}
+		}
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-  }
+		window.addEventListener('scroll', handleScroll, { passive: true });
+	}
 
-  initializeScrollBehavior();
+	initializeScrollBehavior();
 </script>
-

@@ -1,19 +1,19 @@
 // @ts-check
-import { defineConfig } from "astro/config";
-import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
 // import node from '@astrojs/node';
-import react from "@astrojs/react";
+import react from '@astrojs/react';
 
-import vercel from "@astrojs/vercel";
+import vercel from '@astrojs/vercel';
 
 // https://astro.build/config
 export default defineConfig({
-  output: 'server',
-  vite: {
-    plugins: [tailwindcss()],
-  },
+	output: 'server',
+	vite: {
+		plugins: [tailwindcss()]
+	},
 
-  adapter: vercel(),
+	adapter: vercel(),
 
-  integrations: [react()],
+	integrations: [react()]
 });

@@ -1,47 +1,47 @@
 {
-  "header": {
-    "nav": {
-      "links": [
-        { "src": "/", "text": "Back To Home :)" },
-        { "src": "/samplecomponents", "text": "Sample Components" },
-        { "src": "/miniprojects", "text": "Mini Projects" },
-        { "src": "/cv", "text": "Online CV" }
-      ]
-    },
-    "settings": {
-      "text": "Site Settings",
-      "language": "EN"
-    }
-  },
-  "modal": {
-    "languagemodal": {
-      "title": "Your Settings",
-      "language": "Language:"
-    }
-  },
-  "components": {
-    "connectfour": {
-      "title": "Connect 4 :)",
-      "p1": "Player",
-      "p2": "Connect 4 Bot",
-      "messages": {
-        "botisthinking": "Connect 4 Bot is thinking...",
-        "instructions": "Click on a column to place a counter."
-      },
-      "errors": {
-        "invalidmove": "Column {0} is full"
-      },
-      "restart": {
-        "start": "Challenge Again",
-        "surrender": "Restart Game",
-        "confirmation": "Are you sure you want to surrender?"
-      },
-      "settings": {
-        "text": "Game Settings",
-        "firstplayer": "Player goes first",
-        "columns": "No. of Columns",
-        "rows": "No. of Rows"
-      }
-    }
-  }
+	"header": {
+		"nav": {
+			"links": [
+				{ "src": "/", "text": "Back To Home :)" },
+				{ "src": "/samplecomponents", "text": "Sample Components" },
+				{ "src": "/miniprojects", "text": "Mini Projects" },
+				{ "src": "/cv", "text": "Online CV" }
+			]
+		},
+		"settings": {
+			"text": "Site Settings",
+			"language": "EN"
+		}
+	},
+	"modal": {
+		"languagemodal": {
+			"title": "Your Settings",
+			"language": "Language:"
+		}
+	},
+	"components": {
+		"connectfour": {
+			"title": "Connect 4 :)",
+			"p1": "Player",
+			"p2": "Connect 4 Bot",
+			"messages": {
+				"botisthinking": "Connect 4 Bot is thinking...",
+				"instructions": "Click on a column to place a counter."
+			},
+			"errors": {
+				"invalidmove": "Column {0} is full"
+			},
+			"restart": {
+				"start": "Challenge Again",
+				"surrender": "Restart Game",
+				"confirmation": "Are you sure you want to surrender?"
+			},
+			"settings": {
+				"text": "Game Settings",
+				"firstplayer": "Player goes first",
+				"columns": "No. of Columns",
+				"rows": "No. of Rows"
+			}
+		}
+	}
 }

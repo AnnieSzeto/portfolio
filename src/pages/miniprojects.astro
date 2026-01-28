@@ -1,41 +1,39 @@
 ---
-import ConnectFourUI from "@components/connectfour/connectfourUI";
-import Divider from "@components/Divider.astro";
-import Wordle from "@components/wordle/Wordle";
-import Layout from "@layout/Layout.astro";
+import ConnectFourUI from '@components/connectfour/connectfourUI';
+import Divider from '@components/Divider.astro';
+import Wordle from '@components/wordle/Wordle';
+import Layout from '@layout/Layout.astro';
 
-const { i18n, lang } = Astro.locals
+const { i18n, lang } = Astro.locals;
 ---
 
 <Layout>
-  <h1>Mini projects done in the past</h1>
-  <p>summary?</p>
+	<h1>Mini projects done in the past</h1>
+	<p>summary?</p>
 
-  <Divider />
+	<Divider />
 
-  <section class="project-card">
-    <Wordle client:load />
-    <div class="project-links">
-      <a
-        href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/wordle"
-        >View Source Code</a
-      >
-    </div>
-  </section>
+	<section class="project-card">
+		<Wordle client:load />
+		<div class="project-links">
+			<a href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/wordle"
+				>View Source Code</a
+			>
+		</div>
+	</section>
 
-  <section class="project-card">
-    <ConnectFourUI i18n={i18n} lang={lang} client:load />
-    <div class="project-links">
-      <a
-        href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/connectfour"
-        >View Source Code</a
-      >
-    </div>
-  </section>
+	<section class="project-card">
+		<ConnectFourUI i18n={i18n} lang={lang} client:load />
+		<div class="project-links">
+			<a href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/connectfour"
+				>View Source Code</a
+			>
+		</div>
+	</section>
 
-  <p>more text ?</p>
-  <p>CSS(?) game here</p>
-  <p>other simple games?</p>
-  <p>also iframe inject?</p>
-  https://dev.to/javar/wrap-them-all-odo
+	<p>more text ?</p>
+	<p>CSS(?) game here</p>
+	<p>other simple games?</p>
+	<p>also iframe inject?</p>
+	https://dev.to/javar/wrap-them-all-odo
 </Layout>

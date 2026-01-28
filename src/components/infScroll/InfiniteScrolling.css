@@ -1,135 +1,141 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* dark theme */
 .dark #inf-scroll-base:has(#checkbox-overflow:checked) #checkbox-overflow {
-  @apply from-sky-500 from-40% to-blue-500 border-blue-500;
+	@apply border-blue-500 from-sky-500 from-40% to-blue-500;
 }
 
 .dark .inf-scroll-item-a {
-  --glow-color: rgba(27, 98, 111, var(--glow));
+	--glow-color: rgba(27, 98, 111, var(--glow));
 }
 
 .dark h2 span:last-of-type {
-  text-shadow: 0px 2px 1px rgba(217, 252, 255, 0.2);
+	text-shadow: 0px 2px 1px rgba(217, 252, 255, 0.2);
 }
 
 /* variables */
 #inf-scroll-base {
-  --speed: 10s;
-  --transition: 0.15s;
+	--speed: 10s;
+	--transition: 0.15s;
 }
 
 .scene {
-  container-type: inline-size;
-  transform-style: preserve-3d;
-  outline: 4px dashed transparent;
-  mask:
-    linear-gradient(transparent, var(--color-main) 1rem calc(100% - 1rem), transparent),
-    linear-gradient(90deg, transparent, var(--color-main) 1rem calc(100% - 1rem), transparent);
-  mask-composite: intersect;
+	container-type: inline-size;
+	transform-style: preserve-3d;
+	outline: 4px dashed transparent;
+	mask:
+		linear-gradient(transparent, var(--color-main) 1rem calc(100% - 1rem), transparent),
+		linear-gradient(90deg, transparent, var(--color-main) 1rem calc(100% - 1rem), transparent);
+	mask-composite: intersect;
 }
 
 #inf-scroll-base:has(#checkbox-overflow:checked) {
-  .scene {
-    mask: unset;
-    outline: 4px dashed oklch(78.9% 0.154 211.53);
-  }
+	.scene {
+		mask: unset;
+		outline: 4px dashed oklch(78.9% 0.154 211.53);
+	}
 
-  .inf-scroll-header {
-    opacity: 0.2;
-  }
+	.inf-scroll-header {
+		opacity: 0.2;
+	}
 
-  .overflow-tick {
-    display: block;
-  }
+	.overflow-tick {
+		display: block;
+	}
 }
 
 .inf-scroll-grid {
-  --count: 15;
-  --rotate: 1;
-  transform-style: preserve-3d;
-  transform: rotateX(calc(var(--rotate, 0) * 10deg)) rotateZ(calc(var(--rotate, 0) * -20deg)) skewX(calc(var(--rotate, 0) * 30deg)) translateX(-70px);
+	--count: 15;
+	--rotate: 1;
+	transform-style: preserve-3d;
+	transform: rotateX(calc(var(--rotate, 0) * 10deg)) rotateZ(calc(var(--rotate, 0) * -20deg))
+		skewX(calc(var(--rotate, 0) * 30deg)) translateX(-70px);
 
-  &:hover .inf-scroll-item {
-    animation-play-state: paused;
-  }
+	&:hover .inf-scroll-item {
+		animation-play-state: paused;
+	}
 }
 
 .inf-scroll-item {
-  transform-style: preserve-3d;
-  z-index: calc(1 + var(--active));
+	transform-style: preserve-3d;
+	z-index: calc(1 + var(--active));
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 4px 4px -2px -2px;
-    border-radius: 6px;
-    background: var(--color-shadow);
-    z-index: -1;
-    box-shadow:
-      -4px 4px 6px -1px var(--color-shadow),
-      -2px 2px 4px -2px var(--color-shadow);
-    /* hover behaviour */
-    transition: all var(--transition);
-    transform-origin: 50% 0;
-    scale: 1 calc(1 + (var(--active, 0) * 0.05));
-    filter: blur(calc(var(--active, 0) * 8px));
-  }
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 4px 4px -2px -2px;
+		border-radius: 6px;
+		background: var(--color-shadow);
+		z-index: -1;
+		box-shadow:
+			-4px 4px 6px -1px var(--color-shadow),
+			-2px 2px 4px -2px var(--color-shadow);
+		/* hover behaviour */
+		transition: all var(--transition);
+		transform-origin: 50% 0;
+		scale: 1 calc(1 + (var(--active, 0) * 0.05));
+		filter: blur(calc(var(--active, 0) * 8px));
+	}
 }
 
 .inf-scroll-item-a {
-  background: linear-gradient(to right, var(--color-main), var(--color-glow)) 0 0 / 120% 100% no-repeat;
-  transition: all var(--transition);
-  scale: calc(1 + (var(--active, 0) * 0.05));
-  transform: translate3d(0, 0, calc(var(--active, 0) * 50px));
-  --glow-color: rgba(220, 250, 255, var(--glow));
+	background: linear-gradient(to right, var(--color-main), var(--color-glow)) 0 0 / 120% 100%
+		no-repeat;
+	transition: all var(--transition);
+	scale: calc(1 + (var(--active, 0) * 0.05));
+	transform: translate3d(0, 0, calc(var(--active, 0) * 50px));
+	--glow-color: rgba(220, 250, 255, var(--glow));
 
-  &::before {
-    content: "";
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    display: block;
-    position: absolute;
-    background: var(--color-main-transparent);
-  }
+	&::before {
+		content: '';
+		z-index: 1;
+		width: 100%;
+		height: 100%;
+		display: block;
+		position: absolute;
+		background: var(--color-main-transparent);
+	}
 }
 
 .inf-scroll-item-text {
-  text-shadow: 0px 0px 5px var(--glow-color);
+	text-shadow: 0px 0px 5px var(--glow-color);
 }
 
 .svgglow {
-  filter: drop-shadow(0px 0px 5px var(--glow-color));
+	filter: drop-shadow(0px 0px 5px var(--glow-color));
 }
 
 .inf-scroll-item-a:is(:hover, :focus-visible) {
-  background-position: 100% 0;
-  transition-duration: 0s;
+	background-position: 100% 0;
+	transition-duration: 0s;
 
-  &::before {
-    background: linear-gradient(90deg, var(--color-main-transparent) 0%, var(--color-main-clear) 80%);
-  }
+	&::before {
+		background: linear-gradient(
+			90deg,
+			var(--color-main-transparent) 0%,
+			var(--color-main-clear) 80%
+		);
+	}
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .inf-scroll-item {
-    --duration: calc(var(--speed) * 1);
-    --delay: calc((var(--duration) / var(--count)) * (var(--index) - var(--count)));
-    animation: slide var(--duration) var(--delay) infinite linear;
-  }
+	.inf-scroll-item {
+		--duration: calc(var(--speed) * 1);
+		--delay: calc((var(--duration) / var(--count)) * (var(--index) - var(--count)));
+		animation: slide var(--duration) var(--delay) infinite linear;
+	}
 
-  .inf-scroll-item:hover {
-    --active: 1;
-  }
+	.inf-scroll-item:hover {
+		--active: 1;
+	}
 
-  @keyframes slide {
-    0% {
-      translate: calc(((round(down, var(--index), 5) * -22.7%)) + 215%);
-    }
+	@keyframes slide {
+		0% {
+			translate: calc(((round(down, var(--index), 5) * -22.7%)) + 215%);
+		}
 
-    100% {
-      translate: calc(((round(down, var(--index), 5) * -22.7%)) - 115%);
-    }
-  }
+		100% {
+			translate: calc(((round(down, var(--index), 5) * -22.7%)) - 115%);
+		}
+	}
 }

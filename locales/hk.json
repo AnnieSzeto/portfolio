@@ -1,52 +1,52 @@
 {
-  "header": {
-    "nav": {
-      "links": [
-        { "src": "/", "text": "回家 :)" },
-        { "src": "/samplecomponents", "text": "組件樣本" },
-        { "src": "/miniprojects", "text": "迷你項目" },
-        { "src": "/cv", "text": "網上簡歷" }
-      ]
-    },
-    "settings": {
-      "text": "網站設定",
-      "language": "繁體"
-    }
-  },
-  "modal": {
-    "languagemodal": {
-      "title": "你嘅設定",
-      "language": "語言："
-    }
-  },
-  "components": {
-    "connectfour": {
-      "title": "四子棋 :)",
-      "p1": "玩家",
-      "p2": "四子棋機械人",
-      "messages": {
-        "botisthinking": "四子棋機械人諗緊...",
-        "instructions": "撳一欄嚟放棋子。"
-      },
-      "errors": {
-        "invalidmove": "第 {0} 欄已經滿咗"
-      },
-      "restart": {
-        "start": "再嚟一局",
-        "surrender": "重新開始",
-        "confirmation": "你確定要投降咩？"
-      },
-      "settings": {
-        "text": "遊戲設定",
-        "firstplayer": "玩家先行",
-        "columns": "欄數",
-        "rows": "行數"
-      }
-    },
-    "wordle": {
-      "title": "Mini-Wordle :D",
-      "reset": "Reset Word",
-      "keyboard": "Toggle Keyboard"
-    }
-  }
+	"header": {
+		"nav": {
+			"links": [
+				{ "src": "/", "text": "回家 :)" },
+				{ "src": "/samplecomponents", "text": "組件樣本" },
+				{ "src": "/miniprojects", "text": "迷你項目" },
+				{ "src": "/cv", "text": "網上簡歷" }
+			]
+		},
+		"settings": {
+			"text": "網站設定",
+			"language": "繁體"
+		}
+	},
+	"modal": {
+		"languagemodal": {
+			"title": "你嘅設定",
+			"language": "語言："
+		}
+	},
+	"components": {
+		"connectfour": {
+			"title": "四子棋 :)",
+			"p1": "玩家",
+			"p2": "四子棋機械人",
+			"messages": {
+				"botisthinking": "四子棋機械人諗緊...",
+				"instructions": "撳一欄嚟放棋子。"
+			},
+			"errors": {
+				"invalidmove": "第 {0} 欄已經滿咗"
+			},
+			"restart": {
+				"start": "再嚟一局",
+				"surrender": "重新開始",
+				"confirmation": "你確定要投降咩？"
+			},
+			"settings": {
+				"text": "遊戲設定",
+				"firstplayer": "玩家先行",
+				"columns": "欄數",
+				"rows": "行數"
+			}
+		},
+		"wordle": {
+			"title": "Mini-Wordle :D",
+			"reset": "Reset Word",
+			"keyboard": "Toggle Keyboard"
+		}
+	}
 }

@@ -1,10 +1,10 @@
 ---
-import background from "@assets/background.svg";
-import Modal from "@components/Modal.astro";
+import background from '@assets/background.svg';
+import Modal from '@components/Modal.astro';
 
-import Header from "./Header.astro";
-import Theme from "./Theme";
-import "../styles/global.css";
+import Header from './Header.astro';
+import Theme from './Theme';
+import '../styles/global.css';
 
 const { wrapperClass } = Astro.props;
 const { i18n, lang, currentLang } = Astro.locals;
@@ -12,56 +12,48 @@ const { i18n, lang, currentLang } = Astro.locals;
 
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Portfolio</title>
-    <script is:inline define:vars={{ currentLang, lang }}>
-      // Expose i18n to window
-      window.currentLang = currentLang;
-      window.lang = lang;
-      window.i18n = (callback, ...params) => {
-        let value = callback();
-        if (typeof value === "string" && params.length) {
-          return value.replace(/{(\d+)}/g, (_, i) => params[i] ?? "");
-        }
-        return value || "";
-      };
-    </script>
-    <script is:inline>
-      const isDark =
-        localStorage.getItem("theme") === "dark" ||
-        (!localStorage.getItem("theme") &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches);
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Portfolio</title>
+		<script is:inline define:vars={{ currentLang, lang }}>
+			// Expose i18n to window
+			window.currentLang = currentLang;
+			window.lang = lang;
+			window.i18n = (callback, ...params) => {
+				let value = callback();
+				if (typeof value === 'string' && params.length) {
+					return value.replace(/{(\d+)}/g, (_, i) => params[i] ?? '');
+				}
+				return value || '';
+			};
+		</script>
+		<script is:inline>
+			const isDark =
+				localStorage.getItem('theme') === 'dark' ||
+				(!localStorage.getItem('theme') &&
+					window.matchMedia('(prefers-color-scheme: dark)').matches);
 
-      if (isDark) {
-        document.documentElement.classList.add("dark");
-      }
-    </script>
-  </head>
-  <body>
-    <Header title="Home" />
-    <Modal />
-    <main class="pt-10">
-      <div
-        id="background"
-        class="fixed top-0 left-0 w-full h-full z-[-1] bg-background scale-125"
-      >
-        <img
-          class="blur-2xl h-full w-full"
-          src={background.src}
-          alt=""
-          fetchpriority="high"
-        />
-      </div>
-      <div class={`${wrapperClass} h-full w-full`}>
-        <slot />
-      </div>
-    </main>
-    <footer>
-      <Theme client:load />
-    </footer>
-  </body>
+			if (isDark) {
+				document.documentElement.classList.add('dark');
+			}
+		</script>
+	</head>
+	<body>
+		<Header title="Home" />
+		<Modal />
+		<main class="pt-10">
+			<div id="background" class="bg-background fixed top-0 left-0 z-[-1] h-full w-full scale-125">
+				<img class="h-full w-full blur-2xl" src={background.src} alt="" fetchpriority="high" />
+			</div>
+			<div class={`${wrapperClass} h-full w-full`}>
+				<slot />
+			</div>
+		</main>
+		<footer>
+			<Theme client:load />
+		</footer>
+	</body>
 </html>
