@@ -23,7 +23,7 @@ const { i18n, lang } = Astro.locals;
 			{
 				lang.home?.info?.map((link: { icon?: string; text: string; url?: string }) =>
 					link.url ? (
-						<a class="hover:text-secondary flex cursor-pointer items-center gap-2 text-sm underline">
+						<a href={link.url} class="hover:text-secondary flex cursor-pointer items-center gap-2 text-sm underline">
 							{link.icon && <Icon icon={link.icon} class="h-6 w-6" />} {i18n(() => link.text)}
 						</a>
 					) : (
