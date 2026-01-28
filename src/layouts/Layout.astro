@@ -48,7 +48,7 @@ const { i18n, lang, currentLang } = Astro.locals;
 			<div id="background" class="bg-background fixed top-0 left-0 z-[-1] h-full w-full scale-125">
 				<img class="h-full w-full blur-2xl" src={background.src} alt="" fetchpriority="high" />
 			</div>
-			<div class={`${wrapperClass} h-full w-full`}>
+			<div class={`${wrapperClass ? wrapperClass : ''} h-full w-full`}>
 				<slot />
 			</div>
 		</main>

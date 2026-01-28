@@ -6,39 +6,40 @@ const { i18n, lang } = Astro.locals;
 ---
 
 <Layout>
-	<section class="h-full w-full">
-		<article class="px-3 sm:px-5 mx-auto my-[22vh] flex w-full max-w-150 flex-col justify-center gap-10">
+	<article
+		class="mx-auto flex w-full max-w-150 flex-col justify-center gap-10 px-3 py-[22vh] sm:px-5"
+	>
+		<div class="flex flex-col gap-2">
+			<h1 class="mt-3 w-fit text-3xl">{i18n(() => lang.home.title)}</h1>
+			<span class="text-sm">{i18n(() => lang.home.name)} — {i18n(() => lang.home.status)}</span>
+		</div>
+		<div class="text-lg">
 			<div class="flex flex-col gap-2">
-				<h1 class="mt-3 w-fit text-3xl">{i18n(() => lang.home.title)}</h1>
-				<span class="text-sm">{i18n(() => lang.home.name)} — {i18n(() => lang.home.status)}</span>
+				{lang.home?.content?.map((c: string) => <p>{i18n(() => c)}</p>)}
 			</div>
-			<div class="text-lg">
-				<div class="flex flex-col gap-2">
-					{lang.home?.content?.map((c: string) => <p>{i18n(() => c)}</p>)}
-				</div>
-			</div>
+		</div>
 
-			<div class="flex flex-col gap-2">
-				{
-					lang.home?.info?.map((link: { icon?: string; text: string; url?: string }) => (
-						link.url ?
-						<a class="flex items-center gap-2 text-sm underline hover:text-secondary cursor-pointer">
+		<div class="flex flex-col gap-2">
+			{
+				lang.home?.info?.map((link: { icon?: string; text: string; url?: string }) =>
+					link.url ? (
+						<a class="hover:text-secondary flex cursor-pointer items-center gap-2 text-sm underline">
 							{link.icon && <Icon icon={link.icon} class="h-6 w-6" />} {i18n(() => link.text)}
 						</a>
-						:
+					) : (
 						<p class="flex items-center gap-2 text-sm">
 							{link.icon && <Icon icon={link.icon} class="h-6 w-6" />} {i18n(() => link.text)}
 						</p>
-						
-					))
-				}
-			</div>
-			<!-- <div class="mx-auto mt-[20vh] flex w-full justify-center gap-4 items-center">
+					)
+				)
+			}
+		</div>
+		<!-- <div class="mx-auto mt-[20vh] flex w-full justify-center gap-4 items-center">
 				<span> scroll down to learn more about me!</span>
 				<Icon icon="caret-down" />
 			</div> -->
-		</article>
-		<!-- <article class="mx-auto flex w-full px-3 sm:px-5 flex-col justify-center gap-10">
+	</article>
+	<!-- <article class="mx-auto flex w-full px-3 sm:px-5 flex-col justify-center gap-10">
 			<h2 class="text-2xl text-center">Where was I?</h2>
 			<ul class="timeline flex flex-col gap-10 border py-10">
 				<li class="flex items-center">
@@ -83,5 +84,4 @@ const { i18n, lang } = Astro.locals;
 				</li>
 			</ul>
 		</article> -->
-	</section>
 </Layout>
