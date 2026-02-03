@@ -23,7 +23,10 @@ const { i18n, lang } = Astro.locals;
 			{
 				lang.home?.info?.map((link: { icon?: string; text: string; url?: string }) =>
 					link.url ? (
-						<a href={link.url} class="hover:text-secondary flex cursor-pointer items-center gap-2 text-sm underline">
+						<a
+							href={link.url}
+							class="hover:text-secondary flex cursor-pointer items-center gap-2 text-sm underline"
+						>
 							{link.icon && <Icon icon={link.icon} class="h-6 w-6" />} {i18n(() => link.text)}
 						</a>
 					) : (
@@ -34,54 +37,93 @@ const { i18n, lang } = Astro.locals;
 				)
 			}
 		</div>
-		<!-- <div class="mx-auto mt-[20vh] flex w-full justify-center gap-4 items-center">
-				<span> scroll down to learn more about me!</span>
-				<Icon icon="caret-down" />
-			</div> -->
+		<div class="mx-auto mt-[20vh] flex w-full items-center justify-center gap-4">
+			<span> scroll down to learn more about me!</span>
+			<Icon icon="caret-down" />
+		</div>
 	</article>
-	<!-- <article class="mx-auto flex w-full px-3 sm:px-5 flex-col justify-center gap-10">
-			<h2 class="text-2xl text-center">Where was I?</h2>
-			<ul class="timeline flex flex-col gap-10 border py-10">
-				<li class="flex items-center">
-					<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> starting point-- HK
-				</li>
-				<li class="flex items-center">
-					<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> secondary schooling in HISHK
-				</li>
-				<li class="flex items-center">
-					<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> started ICL 2020 biomedical Engineering
-					student
-				</li>
-				<li class="flex items-center">
-					<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> urop experience, other interesting projects
-				</li>
-				<li class="flex items-center">
-					<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> conway's?
-				</li>
-				<li class="flex items-center">
-					<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> graduated ICL in 2024 with MEng in Bioengineering
-					with a focus on programming
-				</li>
-				<li class="flex items-center">
-					<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> entered THG as an Accelerator - Graduate
-					Software Engineer
-				</li>
-				<li class="flex items-center">
-					<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> - black friday project, mini wordle, connect
-					4
-				</li>
-				<li class="flex items-center">
-					<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> joined FE team as Graduate Software Engineer
-					in apr2025
-				</li>
-				<li class="flex items-center">
-					<Icon icon="circle" class="h-4 w-4 flex-shrink-0" />
-					Now present {
-						new Date()
-							.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-							.replace(',', '')
-					}
-				</li>
-			</ul>
-		</article> -->
+	<article
+		class="scroll-reveal mx-auto flex w-full flex-col justify-center gap-10 border px-3 sm:px-5"
+	>
+		<h2 class="text-center text-2xl">Where was I?</h2>
+		<ul class="timeline flex flex-col gap-20 py-10">
+			<li class="test flex items-center">
+				<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> starting point-- HK
+			</li>
+			<li class="flex items-center">
+				<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> secondary schooling in HISHK
+			</li>
+			<li class="flex items-center">
+				<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> started ICL 2020 biomedical Engineering student
+			</li>
+			<li class="flex items-center">
+				<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> urop experience, other interesting projects
+			</li>
+			<li class="flex items-center">
+				<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> conway's?
+			</li>
+			<li class="flex items-center">
+				<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> graduated ICL in 2024 with MEng in Bioengineering
+				with a focus on programming
+			</li>
+			<li class="flex items-center">
+				<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> entered THG as an Accelerator - Graduate
+				Software Engineer
+			</li>
+			<li class="flex items-center">
+				<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> - black friday project, mini wordle, connect
+				4
+			</li>
+			<li class="flex items-center">
+				<Icon icon="circle" class="h-4 w-4 flex-shrink-0" /> joined FE team as Graduate Software Engineer
+				in apr2025
+			</li>
+			<li class="flex items-center">
+				<Icon icon="circle" class="h-4 w-4 flex-shrink-0" />
+				Now present {
+					new Date()
+						.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+						.replace(',', '')
+				}
+			</li>
+		</ul>
+	</article>
+	<article class="mt-30 border border-red-500">
+		lorem ipsum?
+		<div class="my-5 h-40 w-full border">?</div>
+		<div class="my-5 h-40 w-full border">?</div>
+		<div class="my-5 h-40 w-full border">?</div>
+		<div class="my-5 h-40 w-full border">?</div>
+		<div class="my-5 h-40 w-full border">?</div>
+	</article>
 </Layout>
+
+<style>
+
+</style>
+
+<script>
+	function updateScrollReveal(threshold: number, query: string) {
+		document.querySelectorAll(query).forEach((element) => {
+			const rect = element.getBoundingClientRect();
+			const windowHeight = window.innerHeight;
+
+			if (rect.top > windowHeight * (1 - threshold)) {
+				element.classList.remove('seen');
+				element.classList.add('unseen');
+			} else if (rect.bottom < windowHeight * threshold) {
+				element.classList.remove('unseen');
+				element.classList.add('seen');
+			} else {
+				element.classList.remove('seen', 'unseen');
+			}
+		});
+	}
+
+	window.addEventListener('scroll', () => {
+		updateScrollReveal(0.15, '.timeline li');
+		updateScrollReveal(0.2, '.scroll-reveal');
+	});
+	updateScrollReveal(0.2, '.scroll-reveal');
+	updateScrollReveal(0.15, '.timeline li');
+</script>
