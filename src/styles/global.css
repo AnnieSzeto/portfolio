@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP&display=swap');
 @import 'tailwindcss';
 
 @theme {
@@ -55,15 +56,11 @@
 	--color-warning: oklch(67.793% 0.10724 93.393);
 }
 
-/* @font-face {
-    font-family: "Geist Sans";
-    src: url("https://assets.codepen.io/605876/GeistVF.ttf") format("truetype");
-} */
 
 * {
 	box-sizing: border-box;
 	font-family:
-		'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+		"IBM Plex Sans JP", 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 	transition:
 		all 0.3s,
 		color 0s;
