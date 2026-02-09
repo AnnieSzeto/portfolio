@@ -98,11 +98,9 @@ const { i18n, lang } = Astro.locals;
 	</article>
 </Layout>
 
-<style>
-
-</style>
-
 <script>
+	let ticking = false;
+
 	function updateScrollReveal(threshold: number, query: string) {
 		document.querySelectorAll(query).forEach((element) => {
 			const rect = element.getBoundingClientRect();
@@ -121,9 +119,15 @@ const { i18n, lang } = Astro.locals;
 	}
 
 	window.addEventListener('scroll', () => {
-		updateScrollReveal(0.15, '.timeline li');
-		updateScrollReveal(0.2, '.scroll-reveal');
+		if (!ticking) {
+			requestAnimationFrame(() => {
+				updateScrollReveal(0.2, '.scroll-reveal');
+				updateScrollReveal(0.05, '.timeline li');
+				ticking = false;
+			});
+			ticking = true;
+    }
 	});
 	updateScrollReveal(0.2, '.scroll-reveal');
-	updateScrollReveal(0.15, '.timeline li');
+	updateScrollReveal(0.05, '.timeline li');
 </script>
