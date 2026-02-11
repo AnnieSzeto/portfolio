@@ -17,7 +17,6 @@
 
 .bloxorz-scene {
   perspective: 1000px;
-  margin: 100px;
 }
 
 .bloxorz-grid {
@@ -51,10 +50,10 @@ input[type="radio"][name="position"] {
   background: lightblue;
   width: 5px;
   height: 5px;
-  opacity: 10%;
+  opacity: 20%;
 
   &:disabled {
-    opacity: 2%;
+    opacity: 5%;
   }
 }
 input[type="radio"][name="position"]:checked {
@@ -131,16 +130,6 @@ input[type="radio"][name="position"][id*="-hy"] {
     opacity: 1;
   }
   100% { opacity: 0;  }
-}
-
-/* Trigger slide-through animation when cube reaches the goal (vertical orientation at endRow, endCol) */
-.bloxorz:has(#pos-4-7-v:checked) {
-  #cuboid {
-    animation: slide-through 800ms cubic-bezier(0.60,0.00,0.60,0.25) forwards;
-  }
-  .face {
-    animation: fade 800ms ease-in forwards;
-  }
 }
 
 /* Position rules for all 100 tiles (0-9 rows, 0-9 cols) */
