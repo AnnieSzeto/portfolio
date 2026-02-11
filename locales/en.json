@@ -39,7 +39,7 @@
 				"text": "Linkedin Profile",
 				"url": "https://www.linkedin.com/in/annietyszeto"
 			},
-			{ "icon": "codepen", "text": "codepen", "url": "" }
+			{ "icon": "codepen", "text": "codepen", "url": "https://codepen.io/AnnieSzeto/" }
 		]
 	},
 	"pages": {
@@ -49,6 +49,13 @@
 			"view": "View on",
 			"wordle": {
 				"source": { "icon": "github", "text": "Github" }
+			},
+			"bloxorz": {
+				"description": ["Only JS used is to allow for keyboard event listeners if you have one (e.g. for desktop), otherwise pure CSS only."],
+				"source": {
+					"icon": "codepen",
+					"text": "CodePen"
+				}
 			},
 			"connectfour": {
 				"source": { "icon": "github", "text": "Github" },
@@ -65,6 +72,11 @@
 		}
 	},
 	"components": {
+		"bloxorz": {
+			"title": [
+				"CSS Only", "BLOXORZ"
+			]
+		},
 		"connectfour": {
 			"title": "Connect 4 :)",
 			"p1": "Player",

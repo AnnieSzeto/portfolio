@@ -36,7 +36,7 @@
 				"text": "Linkedin 個人檔案",
 				"url": "https://www.linkedin.com/in/annietyszeto"
 			},
-			{ "icon": "codepen", "text": "codepen", "url": "" }
+			{ "icon": "codepen", "text": "codepen", "url": "https://codepen.io/AnnieSzeto/" }
 		]
 	},
 	"pages": {
@@ -46,6 +46,13 @@
 			"view": "睇睇",
 			"wordle": {
 				"source": { "icon": "github", "text": "Github" }
+			},
+			"bloxorz": {
+				"description": ["只用咗 JS 嚟做鍵盤事件監聽（例如電腦用戶），其他全部都係純 CSS。"],
+				"source": {
+					"icon": "codepen",
+					"text": "CodePen"
+				}
 			},
 			"connectfour": {
 				"source": { "icon": "github", "text": "Github" },
@@ -62,6 +69,11 @@
 		}
 	},
 	"components": {
+		"bloxorz": {
+			"title": [
+				"純 CSS", "方塊滾滾"
+			]
+		},
 		"connectfour": {
 			"title": "四子棋 :)",
 			"p1": "玩家",

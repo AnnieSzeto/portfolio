@@ -1,5 +1,8 @@
 ---
 import './bloxorz.css';
+
+const { i18n, lang } = Astro.locals;
+
 // starting pos: 2, end pos: 3
 
 const grid = [
@@ -28,16 +31,27 @@ const { row: startRow, col: startCol } = getCoord(grid, 2);
 const { row: endRow, col: endCol } = getCoord(grid, 3);
 ---
 
-<div class="bloxorz overflow-hidden flex flex-col items-center justify-center outline-none " tabindex="0">
+<div class="bloxorz bg-main-clear rounded-t-lg relative overflow-hidden flex flex-col items-center justify-center outline-none " tabindex="0">
   <div class="flex flex-col relative z-99 justify-self-start top-0 text-center">
-    <h2 class="text-2xl"><span>CSS Only</span> Bloxorz</h2>
+    <div class="flex flex-col sm:flex-row justify-center gap-10 items-center h-30 mt-10">
+      <h2 class="text-4xl flex gap-2 justify-center items-center font-bold">
+        {lang.components.bloxorz.title.map((t:string) => <span>{i18n(()=> t )}</span>)}
+      </h2>
+      <div id="bloxorz-title-cube" class="scale-80 sm:scale-100">
+        <div class="face top"/>
+        <div class="face bottom"/>
+        <div class="face left"/>
+        <div class="face right"/>
+        <div class="face front"/>
+        <div class="face back"/>
+      </div>
+    </div>
     <slot/>
   </div>
-  <div class="bloxorz-scene scale-77 translate-x-2 md:translate-x-6 mt-10 md:mt-20 origin-top sm:scale-120 md:scale-150 lg:scale-170 xl:scale-200 h-80 sm:h-135 md:h-150 lg:h-170 xl:h-190">
-		<div
-      class="mt-[-100px] pb-20 w-100 bloxorz-grid grid grid-cols-10 gap-0">
-			<div class="cuboid-pos h-fit w-fit" >
-				<div id="cuboid">
+  <div class="bloxorz-scene scale-77 translate-x-2 md:translate-x-6 mt-10 md:mt-20 origin-top sm:scale-120 md:scale-150 lg:scale-170 xl:scale-190 h-80 sm:h-135 md:h-150 lg:h-170 xl:h-190">
+		<div class="bloxorz-grid mt-[-100px] pb-20 w-100 grid grid-cols-10 gap-0">
+			<div class="bloxorz-cuboid-pos h-fit w-fit" >
+				<div id="bloxorz-cuboid">
 					<div class="face top"/>
 					<div class="face bottom"/>
 					<div class="face left"/>
@@ -153,7 +167,7 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
 
 
 <style is:inline set:html={`
-  .bloxorz:has(#pos-${endRow}-${endCol}-v:checked) #cuboid {
+  .bloxorz:has(#pos-${endRow}-${endCol}-v:checked) #bloxorz-cuboid {
     animation: slide-through 800ms cubic-bezier(0.60,0.00,0.60,0.25) forwards;
   }
   .bloxorz:has(#pos-${endRow}-${endCol}-v:checked) .face {

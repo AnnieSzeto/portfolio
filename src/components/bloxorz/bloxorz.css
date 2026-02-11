@@ -35,6 +35,7 @@
 .bloxorz-tile {
   transform-style: preserve-3d;
   background-color: var(--color-neutral);
+  transform: translateZ(-1px);
   height: 100%;
   width: 100%;
 }
@@ -95,13 +96,13 @@
 }
 
 /* cuboid styling */
-.bloxorz .cuboid-pos {
+.bloxorz .bloxorz-cuboid-pos {
   position: absolute;
   transform-style: preserve-3d;
   transform: translateY(calc(var(--startRow) * 40px - 20px)) translateX(calc(var(--startCol) * 40px)) translateZ(40px);
 }
 
-.bloxorz #cuboid {
+.bloxorz #bloxorz-cuboid {
   position: relative;
   display: flex;
   justify-content: center;
@@ -113,10 +114,27 @@
   transform: rotate3d(var(--rot-x), var(--rot-y), 0, var(--angle)) translate3d(var(--tx), var(--ty), var(--tz));
 }
 
+.bloxorz #bloxorz-title-cube {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 80px;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  animation: tsss 5s linear infinite;
+}
+
+@keyframes tsss {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(2160deg) rotateY(1080deg) rotateZ(90deg); }
+}
+
 .bloxorz .face {
   width: 40px;
   height: 80px;
-  background: var(--color-faded-transparent);
+  background: var(--color-faded-translucent);
   border: 1px solid var(--color-secondary);
   position: absolute;
   display: flex;
@@ -200,10 +218,6 @@
   display: block;
 }
 
-@keyframes turn {
-  from { transform: rotate3d(0, 0, 0, 0); }
-  to { transform: rotate3d(1, 1, 0, 360deg); }
-}
 
 @keyframes slide-through {
   0% {
