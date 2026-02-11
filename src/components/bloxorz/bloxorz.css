@@ -16,7 +16,7 @@
 }
 
 .bloxorz-scene {
-  perspective: 1000px;
+  perspective: 1100px;
 }
 
 .bloxorz-grid {
@@ -36,8 +36,8 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-color: red;
-  box-shadow: 0 0 10px red;
+  background-color: var(--color-shade);
+  box-shadow: 0 0 10px var(--color-shade);
   transform: translateZ(-10px);
   pointer-events: none;
   display: block;
@@ -47,7 +47,7 @@
 input[type="radio"][name="position"] {
   appearance: none;
   cursor: pointer;
-  background: lightblue;
+  background: var(--color-lighter);
   width: 5px;
   height: 5px;
   opacity: 20%;
@@ -57,7 +57,7 @@ input[type="radio"][name="position"] {
   }
 }
 input[type="radio"][name="position"]:checked {
-  background: darkblue;
+  background: transparent;
 }
 input[type="radio"][name="position"][id*="-hx"] {
   height: 2px;
