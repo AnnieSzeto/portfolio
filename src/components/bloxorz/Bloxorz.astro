@@ -29,7 +29,7 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
 ---
 
 <div class="bloxorz flex items-center justify-center outline-none" tabindex="0">
-	<div class="bloxorz-scene border">
+	<div class="bloxorz-scene">
 		<div class="m-5 pb-20 w-100 bloxorz-grid grid grid-cols-10 gap-0">
 			<div
 				class="cuboid-pos h-fit w-fit"
@@ -39,12 +39,12 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
 				}}
 			>
 				<div id="cuboid">
-					<div class="face top">T</div>
-					<div class="face bottom">bot</div>
-					<div class="face left">L</div>
-					<div class="face right">R</div>
-					<div class="face front">F</div>
-					<div class="face back">bac</div>
+					<div class="face top"/>
+					<div class="face bottom"/>
+					<div class="face left"/>
+					<div class="face right"/>
+					<div class="face front"/>
+					<div class="face back"/>
 				</div>
 			</div>
 			{grid.map((row, i) => row.map((block, j) => (
@@ -81,7 +81,7 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
 			{grid.map((row, i) => row.map((_, j) => (
         <div>
           <div class="arrows absolute translate-z-100 bottom-[-10px] right-[-30px] w-fit h-fit grid-cols-3 gap-1" data-from={`pos-${i}-${j}-v`}>
-            <div class="">{i}-{j}</div>
+            <div class="opacity-10">{i}-{j}</div>
             <label for={`pos-${i-2}-${j}-hy`} data-dir="up" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">↑</label>
             <div class=""/>
             <label for={`pos-${i}-${j-2}-hx`} data-dir="left" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">←</label>
@@ -89,7 +89,7 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
             <label for={`pos-${i}-${j+1}-hx`} data-dir="right" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">→</label>
           </div>
           <div class="arrows absolute translate-z-100 bottom-[-10px] right-[-30px] w-fit h-fit grid-cols-3 gap-1" data-from={`pos-${i}-${j}-hx`}>
-            <div class="">{i}-{j}</div>
+            <div class="opacity-10">{i}-{j}</div>
             <label for={`pos-${i-1}-${j}-hx`} data-dir="up" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">↑</label>
             <div class=""/>
             <label for={`pos-${i}-${j-1}-v`} data-dir="left" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">←</label>
@@ -97,7 +97,7 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
             <label for={`pos-${i}-${j+2}-v`} data-dir="right" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">→</label>
           </div>
           <div class="arrows absolute translate-z-100 bottom-[-10px] right-[-30px] w-fit h-fit grid-cols-3 gap-1" data-from={`pos-${i}-${j}-hy`}>
-            <div class="">{i}-{j}</div>
+            <div class="opacity-10">{i}-{j}</div>
             <label for={`pos-${i-1}-${j}-v`} data-dir="up" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">↑</label>
             <div class=""/>
             <label for={`pos-${i}-${j-1}-hy`} data-dir="left" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">←</label>

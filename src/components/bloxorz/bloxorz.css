@@ -32,8 +32,6 @@
 
 .tile {
   transform-style: preserve-3d;
-  transform: translateZ(0); /* Creates 3D context */
-  outline: 1px solid whitesmoke;
 }
 .tile::before {
   content: '';
@@ -53,7 +51,7 @@ input[type="radio"][name="position"] {
   background: lightblue;
   width: 5px;
   height: 5px;
-  opacity: 50%;
+  opacity: 10%;
 
   &:disabled {
     opacity: 2%;
