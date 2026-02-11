@@ -1,5 +1,6 @@
 ---
 import Bloxorz from '@components/bloxorz/Bloxorz.astro';
+import Blx from '@components/bloxorz/Blx.astro';
 import ConnectFourUI from '@components/connectfour/connectfourUI';
 import Wordle from '@components/wordle/Wordle';
 import Layout from '@layout/Layout.astro';
@@ -25,6 +26,7 @@ const { i18n, lang } = Astro.locals;
 				>{i18n(() => lang.pages.miniprojects.view)}
 				<Icon icon={i18n(() => lang.pages.miniprojects.wordle.source.icon)} class="ml-3 h-6 w-6" />
 				{i18n(() => lang.pages.miniprojects.wordle.source.text)}
+				<Icon icon="open" class="h-5 w-5 self-start"/>
 			</a>
 		</div>
 	</section>
@@ -42,22 +44,28 @@ const { i18n, lang } = Astro.locals;
 				>{i18n(() => lang.pages.miniprojects.view)}
 				<Icon icon={i18n(() => lang.pages.miniprojects.connectfour.source.icon)} class="ml-3 h-6 w-6" />
 				{i18n(() => lang.pages.miniprojects.connectfour.source.text)}
+				<Icon icon="open" class="h-5 w-5 self-start"/>
 			</a>
 		</div>
 	</section>
 
 	<section class="project-card">
-		<Bloxorz i18n={i18n} lang={lang}/>
+		<Bloxorz i18n={i18n} lang={lang}>
+			<div class="my-8 flex flex-col gap-3 px-5">
+				{lang.pages.miniprojects.bloxorz.description.map((p: string) => <p>{i18n(() => p)}</p>)}
+			</div>
+		</Bloxorz>
 		<div class="project-links">
 			<a
 				class="flex cursor-pointer items-center gap-1 hover:underline"
-				href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/bloxorz"
-				>
-				???
+				href="https://codepen.io/AnnieSzeto/pen/xbOmJmN"
+				>{i18n(() => lang.pages.miniprojects.view)}
+				<Icon icon={i18n(() => lang.pages.miniprojects.bloxorz.source.icon)} class="ml-3 h-6 w-6" />
+				{i18n(() => lang.pages.miniprojects.bloxorz.source.text)}
+				<Icon icon="open" class="h-5 w-5 self-start"/>
 			</a>
 		</div>
 	</section>
-
 
 	<div class="opacity-0">f</div>
 </Layout>
