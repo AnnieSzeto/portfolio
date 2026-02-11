@@ -51,57 +51,54 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
           <input
             type="radio"
             name="position"
-            class="peer absolute translate-x-[18px] translate-y-[18px] translate-z-[1px] checked:z-1 z-0"
             id={`pos-${i}-${j}-v`}
+            class={`${i === endRow && j === endCol && 'goal'}`}
             checked={i === startRow && j === startCol}
             disabled={block === 0}
           />
           <input
             type="radio"
             name="position"
-            class="peer absolute translate-x-[36px] translate-y-[18px] translate-z-[1px] checked:z-1 z-0"
             id={`pos-${i}-${j}-hx`}
             disabled={block === 0 || !grid[i]?.[j+1] || grid[i][j+1] === 0}
           />
           <input
             type="radio"
             name="position"
-            class="peer absolute translate-x-[18px] translate-y-[36px] translate-z-[1px] checked:z-1 z-0"
             id={`pos-${i}-${j}-hy`}
             disabled={block === 0 || !grid[i+1]?.[j] || grid[i+1][j] === 0}
           />
           {block === 1 || block === 2 ? (
-            <div class="tile bg-neutral h-full w-full text-xs">
-            </div>
+            <div class="bloxorz-tile"/>
           ) : null}
           
         </div>
 			)))}
 			{grid.map((row, i) => row.map((_, j) => (
-        <div>
-          <div class="arrows absolute translate-z-100 bottom-[-10px] right-[-30px] w-fit h-fit grid-cols-3 gap-1" data-from={`pos-${i}-${j}-v`}>
-            <div class="opacity-0">{i}-{j}</div>
-            <label for={`pos-${i-2}-${j}-hy`} data-dir="up" class="bloxorz-arrows hover:bg-red-100 active:bg-red-500 border px-5 py-2">↑</label>
+        <div class="arrow-wrapper">
+          <div class="arrows" data-from={`pos-${i}-${j}-v`}>
+            <div class="opacity-10">{i}-{j}</div>
+            <label for={`pos-${i-2}-${j}-hy`} data-dir="up" class="bloxorz-arrow">↑</label>
             <div class=""/>
-            <label for={`pos-${i}-${j-2}-hx`} data-dir="left" class="bloxorz-arrows hover:bg-red-100 active:bg-red-500 border px-5 py-2">←</label>
-            <label for={`pos-${i+1}-${j}-hy`} data-dir="down" class="bloxorz-arrows hover:bg-red-100 active:bg-red-500 border px-5 py-2">↓</label>
-            <label for={`pos-${i}-${j+1}-hx`} data-dir="right" class="bloxorz-arrows hover:bg-red-100 active:bg-red-500 border px-5 py-2">→</label>
+            <label for={`pos-${i}-${j-2}-hx`} data-dir="left" class="bloxorz-arrow">←</label>
+            <label for={`pos-${i+1}-${j}-hy`} data-dir="down" class="bloxorz-arrow">↓</label>
+            <label for={`pos-${i}-${j+1}-hx`} data-dir="right" class="bloxorz-arrow">→</label>
           </div>
-          <div class="arrows absolute translate-z-100 bottom-[-10px] right-[-30px] w-fit h-fit grid-cols-3 gap-1" data-from={`pos-${i}-${j}-hx`}>
-            <div class="opacity-0">{i}-{j}</div>
-            <label for={`pos-${i-1}-${j}-hx`} data-dir="up" class="bloxorz-arrows hover:bg-red-100 active:bg-red-500 border px-5 py-2">↑</label>
+          <div class="arrows" data-from={`pos-${i}-${j}-hx`}>
+            <div class="opacity-10">{i}-{j}</div>
+            <label for={`pos-${i-1}-${j}-hx`} data-dir="up" class="bloxorz-arrow">↑</label>
             <div class=""/>
-            <label for={`pos-${i}-${j-1}-v`} data-dir="left" class="bloxorz-arrows hover:bg-red-100 active:bg-red-500 border px-5 py-2">←</label>
-            <label for={`pos-${i+1}-${j}-hx`} data-dir="down" class="bloxorz-arrows hover:bg-red-100 active:bg-red-500 border px-5 py-2">↓</label>
-            <label for={`pos-${i}-${j+2}-v`} data-dir="right" class="bloxorz-arrows hover:bg-red-100 active:bg-red-500 border px-5 py-2">→</label>
+            <label for={`pos-${i}-${j-1}-v`} data-dir="left" class="bloxorz-arrow">←</label>
+            <label for={`pos-${i+1}-${j}-hx`} data-dir="down" class="bloxorz-arrow">↓</label>
+            <label for={`pos-${i}-${j+2}-v`} data-dir="right" class="bloxorz-arrow">→</label>
           </div>
-          <div class="arrows absolute translate-z-100 bottom-[-10px] right-[-30px] w-fit h-fit grid-cols-3 gap-1" data-from={`pos-${i}-${j}-hy`}>
-            <div class="opacity-0">{i}-{j}</div>
-            <label for={`pos-${i-1}-${j}-v`} data-dir="up" class="bloxorz-arrows hover:bg-red-100 active:bg-red-500 border px-5 py-2">↑</label>
+          <div class="arrows" data-from={`pos-${i}-${j}-hy`}>
+            <div class="opacity-10">{i}-{j}</div>
+            <label for={`pos-${i-1}-${j}-v`} data-dir="up" class="bloxorz-arrow">↑</label>
             <div class=""/>
-            <label for={`pos-${i}-${j-1}-hy`} data-dir="left" class="bloxorz-arrows hover:bg-red-100 active:bg-red-500 border px-5 py-2">←</label>
-            <label for={`pos-${i+2}-${j}-v`} data-dir="down" class="bloxorz-arrows hover:bg-red-100 active:bg-red-500 border px-5 py-2">↓</label>
-            <label for={`pos-${i}-${j+1}-hy`} data-dir="right" class="bloxorz-arrows hover:bg-red-100 active:bg-red-500 border px-5 py-2">→</label>
+            <label for={`pos-${i}-${j-1}-hy`} data-dir="left" class="bloxorz-arrow">←</label>
+            <label for={`pos-${i+2}-${j}-v`} data-dir="down" class="bloxorz-arrow">↓</label>
+            <label for={`pos-${i}-${j+1}-hy`} data-dir="right" class="bloxorz-arrow">→</label>
           </div>
         </div>
       )))}
@@ -111,7 +108,7 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
 
 
 <script>
-  //JS only for keyboard use
+  //JS only for keyboard
   const keyMap: Record<string, string> = {
     'ArrowUp': 'up',
     'ArrowDown': 'down',
@@ -125,20 +122,14 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
       const keyboardEvent = e as KeyboardEvent;
 
       const direction = keyMap[keyboardEvent.key];
-      if (!direction) return;
-
       const checkedInput = document.querySelector<HTMLInputElement>('input[name="position"]:checked');
-      if (!checkedInput) return;
+      if (!direction || !checkedInput) return;
 
-      const currentPos = checkedInput.id;
-      const arrowsContainer = document.querySelector<HTMLElement>(`.arrows[data-from="${currentPos}"]`);
-      if (!arrowsContainer) return;
-
-      const targetLabel = arrowsContainer.querySelector<HTMLLabelElement>(`label[data-dir="${direction}"]`);
+      const targetLabel = document.querySelector<HTMLLabelElement>(`.arrows[data-from="${checkedInput.id}"] label[data-dir="${direction}"]`);
       const dirLabels = bloxorzContainer.querySelectorAll<HTMLLabelElement>(`label[data-dir="${direction}"]`);
       if (!targetLabel || !dirLabels) return;
       
-      dirLabels?.forEach((label)=>label.classList.add('bg-red-500'));
+      dirLabels?.forEach((label)=>label.classList.add('activated'));
       const targetInputId = targetLabel.getAttribute('for');
       if (targetInputId) {
         const targetInput = document.getElementById(targetInputId) as HTMLInputElement;
@@ -155,7 +146,7 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
       if (!direction) return;
       const dirLabels = bloxorzContainer.querySelectorAll<HTMLLabelElement>(`label[data-dir="${direction}"]`);
       if (!dirLabels) return;
-      dirLabels?.forEach((label)=>label.classList.remove('bg-red-500'));
+      dirLabels?.forEach((label)=>label.classList.remove('activated'));
     })
   }
 </script>
