@@ -1,4 +1,5 @@
 ---
+import Bloxorz from '@components/bloxorz/Bloxorz.astro';
 import ConnectFourUI from '@components/connectfour/connectfourUI';
 import Wordle from '@components/wordle/Wordle';
 import Layout from '@layout/Layout.astro';
@@ -44,5 +45,19 @@ const { i18n, lang } = Astro.locals;
 			</a>
 		</div>
 	</section>
+
+	<section class="project-card">
+		<Bloxorz i18n={i18n} lang={lang}/>
+		<div class="project-links">
+			<a
+				class="flex cursor-pointer items-center gap-1 hover:underline"
+				href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/bloxorz"
+				>
+				???
+			</a>
+		</div>
+	</section>
+
+
 	<div class="opacity-0">f</div>
 </Layout>

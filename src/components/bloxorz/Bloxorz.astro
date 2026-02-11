@@ -1,0 +1,112 @@
+---
+import './bloxorz.css';
+// start: 2, end: 3
+
+const grid = [
+	[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+	[0, 0, 1, 1, 1, 1, 1, 0, 0, 0],
+	[0, 0, 1, 1, 0, 0, 1, 0, 0, 0],
+	[0, 0, 1, 1, 0, 0, 1, 1, 1, 0],
+	[0, 1, 1, 1, 0, 0, 1, 3, 1, 0],
+	[0, 1, 1, 1, 0, 0, 1, 1, 1, 0],
+	[0, 1, 2, 1, 1, 1, 1, 1, 1, 0],
+	[0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+	[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+	[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+];
+
+const getCoord = (grid: number[][], num: number) => {
+	for (let rowIndex = 0; rowIndex < grid.length; rowIndex++) {
+		for (let colIndex = 0; colIndex < grid[rowIndex].length; colIndex++) {
+			if (grid[rowIndex][colIndex] === num) return { row: rowIndex, col: colIndex };
+		}
+	}
+	return { row: 0, col: 0 };
+};
+
+const { row: startRow, col: startCol } = getCoord(grid, 2);
+const { row: endRow, col: endCol } = getCoord(grid, 3);
+---
+
+<div class="bloxorz flex items-center justify-center">
+	<div class="bloxorz-scene border">
+		<div class="m-5 pb-20 w-100 bloxorz-grid grid grid-cols-10 gap-0">
+			<div
+				class="cuboid-pos h-fit w-fit"
+				style={{
+					'--endRow': endRow,
+					'--endCol': endCol
+				}}
+			>
+				<div id="cuboid">
+					<div class="face top">T</div>
+					<div class="face bottom">bot</div>
+					<div class="face left">L</div>
+					<div class="face right">R</div>
+					<div class="face front">F</div>
+					<div class="face back">bac</div>
+				</div>
+			</div>
+			{grid.map((row, i) => row.map((block, j) => (
+        <div class="box h-10">
+          <input
+            type="radio"
+            name="position"
+            class="peer absolute translate-x-[18px] translate-y-[18px] translate-z-[1px] disabled:opacity-20 checked:z-1 z-0"
+            id={`pos-${i}-${j}-v`}
+            checked={i === startRow && j === startCol}
+            disabled={block === 0}
+          />
+          <input
+            type="radio"
+            name="position"
+            class="peer absolute translate-x-[36px] translate-y-[18px] translate-z-[1px] disabled:opacity-0 checked:z-1 z-0"
+            id={`pos-${i}-${j}-hx`}
+            disabled={block === 0|| grid[i][j+1]===0}
+          />
+          <input
+            type="radio"
+            name="position"
+            class="peer absolute translate-x-[18px] translate-y-[36px] translate-z-[1px] disabled:opacity-0 checked:z-1 z-0"
+            id={`pos-${i}-${j}-hy`}
+            disabled={block === 0|| grid[i+1][j]===0}
+          />
+          {block === 1 || block === 2 ? (
+            <div class="tile bg-neutral h-full w-full text-xs">
+            </div>
+          ) : null}
+          
+        </div>
+			)))}
+			{grid.map((row, i) => row.map((_, j) => (
+        <div>
+          <div class="arrows absolute translate-z-100 bottom-[-10px] right-[-30px] w-fit h-fit grid-cols-3 gap-1" data-from={`pos-${i}-${j}-v`}>
+            <div class="">{i}-{j}</div>
+            <label for={`pos-${i-2}-${j}-hy`} id="bloxorz-up" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">↑</label>
+            <div class=""/>
+            <label for={`pos-${i}-${j-2}-hx`} id="bloxorz-left" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">←</label>
+            <label for={`pos-${i+1}-${j}-hy`} id="bloxorz-down" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">↓</label>
+            <label for={`pos-${i}-${j+1}-hx`} id="bloxorz-right" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">→</label>
+          </div>
+          <div class="arrows absolute translate-z-100 bottom-[-10px] right-[-30px] w-fit h-fit grid-cols-3 gap-1" data-from={`pos-${i}-${j}-hx`}>
+            <div class="">{i}-{j}</div>
+            <label for={`pos-${i-1}-${j}-hx`} id="bloxorz-up" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">↑</label>
+            <div class=""/>
+            <label for={`pos-${i}-${j-1}-v`} id="bloxorz-left" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">←</label>
+            <label for={`pos-${i+1}-${j}-hx`} id="bloxorz-down" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">↓</label>
+            <label for={`pos-${i}-${j+2}-v`} id="bloxorz-right" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">→</label>
+          </div>
+          <div class="arrows absolute translate-z-100 bottom-[-10px] right-[-30px] w-fit h-fit grid-cols-3 gap-1" data-from={`pos-${i}-${j}-hy`}>
+            <div class="">{i}-{j}</div>
+            <label for={`pos-${i-1}-${j}-v`} id="bloxorz-up" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">↑</label>
+            <div class=""/>
+            <label for={`pos-${i}-${j-1}-hy`} id="bloxorz-left" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">←</label>
+            <label for={`pos-${i+2}-${j}-v`} id="bloxorz-down" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">↓</label>
+            <label for={`pos-${i}-${j+1}-hy`} id="bloxorz-right" class="bloxorz-arrows hover:bg-red-100 border px-5 py-2">→</label>
+          </div>
+        </div>
+      )))}
+		</div>
+	</div>
+
+</div>
