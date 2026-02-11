@@ -19,7 +19,7 @@
 	--transition: 0.15s;
 }
 
-.scene {
+.inf-scroll-scene {
 	container-type: inline-size;
 	transform-style: preserve-3d;
 	outline: 4px dashed transparent;
