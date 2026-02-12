@@ -31,15 +31,11 @@ const WordleBox: React.FC<WordleBoxProps> = ({ row, index, grade }) => {
 			onTransitionEnd={(e) => (e.target !== cardRef.current || index !== 4) && e.stopPropagation()}
 		>
 			<div
-				className={`h-full w-full ${wordleColours[grade]} absolute z-[-1] flex rotate-x-180 items-center justify-center text-white backface-hidden`}
-			>
-				{chara}
-			</div>
+				className={`h-full w-full ${wordleColours[grade]} absolute inset-0 flex rotate-x-180 items-center justify-center text-white backface-hidden`}
+			>{chara}</div>
 			<div
-				className={`h-full w-full ${disableInputs === 'true' ? 'bg-lighter2 border-lighter2' : chara ? 'border-text' : 'border-lighter'} z-1 flex items-center justify-center border-2 text-center backface-hidden`}
-			>
-				{chara}
-			</div>
+				className={`h-full w-full ${disableInputs === 'true' ? 'bg-lighter2 border-lighter2' : chara ? 'border-text' : 'border-lighter'} absolute inset-0 flex items-center justify-center border-2 text-center backface-hidden`}
+			>{chara}</div>
 		</div>
 	);
 };
