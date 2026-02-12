@@ -170,7 +170,7 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
   .bloxorz:has(#pos-${endRow}-${endCol}-v:checked) #bloxorz-cuboid {
     animation: slide-through 800ms cubic-bezier(0.60,0.00,0.60,0.25) forwards;
   }
-  .bloxorz:has(#pos-${endRow}-${endCol}-v:checked) .face {
+  .bloxorz:has(#pos-${endRow}-${endCol}-v:checked) #bloxorz-cuboid .face {
     animation: fade 800ms ease-in forwards;
   }
 `} />
