@@ -35,6 +35,12 @@
 		width: 15px;
 		height: 8px;
 
+		&:hover {
+			height: 15px;
+			border: 1px solid darkgray;
+			border-radius: 5px;
+		}
+
 		&:checked {
 			border-color: rgb(59, 144, 255);
 			background: rgb(59, 144, 255);
