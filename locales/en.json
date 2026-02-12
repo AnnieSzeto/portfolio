@@ -107,29 +107,29 @@
 				"overflow": "Overflow"
 			},
 			"items": [
-				{ "icon": "at", "text": "one", "imgUrl": "" },
-				{ "icon": "alchemy", "text": "two", "imgUrl": "" },
-				{ "icon": "bolt", "text": "three", "imgUrl": "" },
-				{ "icon": "bookmark", "text": "four", "imgUrl": "" },
-				{ "icon": "bubble", "text": "five", "imgUrl": "" },
-				{ "icon": "htmltag", "text": "six!", "imgUrl": "" },
+				{ "icon": "sailboat", "text": "one", "imgUrl": "" },
+				{ "icon": "gecko", "text": "two", "imgUrl": "" },
+				{ "icon": "burger", "text": "three", "imgUrl": "" },
+				{ "icon": "cat", "text": "four", "imgUrl": "" },
+				{ "icon": "hotpot", "text": "five", "imgUrl": "" },
+				{ "icon": "coconut-drink", "text": "six!", "imgUrl": "" },
 				{
 					"icon": "egg",
 					"text": "Egg",
 					"imgUrl": "https://t4.ftcdn.net/jpg/15/80/14/51/360_F_1580145164_8ah9QTcr7ey5YrODzjb5cIv9tSCYUaBf.jpg"
 				},
-				{ "icon": "dollarsign", "text": "eight", "imgUrl": "" },
-				{ "icon": "heart", "text": "nine", "imgUrl": "" },
-				{ "icon": "mouse", "text": "ten", "imgUrl": "" },
-				{ "icon": "gift", "text": "eleven", "imgUrl": "" },
-				{ "icon": "gear", "text": "twelve", "imgUrl": "" },
-				{ "icon": "mouse", "text": "thirteen", "imgUrl": "" },
+				{ "icon": "sushi", "text": "eight", "imgUrl": "" },
+				{ "icon": "pizza", "text": "nine", "imgUrl": "" },
+				{ "icon": "food-truck", "text": "ten", "imgUrl": "" },
+				{ "icon": "food-chain", "text": "eleven", "imgUrl": "" },
+				{ "icon": "grain", "text": "twelve", "imgUrl": "" },
+				{ "icon": "food-cart", "text": "thirteen", "imgUrl": "" },
 				{
 					"icon": "dumpling",
 					"text": "Potstickers",
 					"imgUrl": "https://png.pngtree.com/thumb_back/fw800/background/20251117/pngtree-delicious-pan-fried-dumplings-served-on-a-white-plate-with-soy-image_20390057.webp"
 				},
-				{ "icon": "gear", "text": "fifteen", "imgUrl": "" }
+				{ "icon": "meteor", "text": "fifteen", "imgUrl": "" }
 			],
 			"refs": [
 				{ "text": "View on Codepen", "url": "" },

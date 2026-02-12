@@ -104,29 +104,29 @@
 				"overflow": "溢出"
 			},
 			"items": [
-				{ "icon": "at", "text": "一", "imgUrl": "" },
-				{ "icon": "alchemy", "text": "二", "imgUrl": "" },
-				{ "icon": "bolt", "text": "三", "imgUrl": "" },
-				{ "icon": "bookmark", "text": "四", "imgUrl": "" },
-				{ "icon": "bubble", "text": "五", "imgUrl": "" },
-				{ "icon": "htmltag", "text": "六！", "imgUrl": "" },
+				{ "icon": "sailboat", "text": "一", "imgUrl": "" },
+				{ "icon": "gecko", "text": "二", "imgUrl": "" },
+				{ "icon": "burger", "text": "三", "imgUrl": "" },
+				{ "icon": "cat", "text": "四", "imgUrl": "" },
+				{ "icon": "hotpot", "text": "五", "imgUrl": "" },
+				{ "icon": "coconut-drink", "text": "六！", "imgUrl": "" },
 				{
 					"icon": "egg",
 					"text": "鸡蛋",
 					"imgUrl": "https://t4.ftcdn.net/jpg/15/80/14/51/360_F_1580145164_8ah9QTcr7ey5YrODzjb5cIv9tSCYUaBf.jpg"
 				},
-				{ "icon": "dollarsign", "text": "八", "imgUrl": "" },
-				{ "icon": "heart", "text": "九", "imgUrl": "" },
-				{ "icon": "mouse", "text": "十", "imgUrl": "" },
-				{ "icon": "gift", "text": "十一", "imgUrl": "" },
-				{ "icon": "gear", "text": "十二", "imgUrl": "" },
-				{ "icon": "mouse", "text": "十三", "imgUrl": "" },
+				{ "icon": "sushi", "text": "八", "imgUrl": "" },
+				{ "icon": "pizza", "text": "九", "imgUrl": "" },
+				{ "icon": "food-truck", "text": "十", "imgUrl": "" },
+				{ "icon": "food-chain", "text": "十一", "imgUrl": "" },
+				{ "icon": "grain", "text": "十二", "imgUrl": "" },
+				{ "icon": "food-cart", "text": "十三", "imgUrl": "" },
 				{
 					"icon": "dumpling",
 					"text": "锅贴",
 					"imgUrl": "https://png.pngtree.com/thumb_back/fw800/background/20251117/pngtree-delicious-pan-fried-dumplings-served-on-a-white-plate-with-soy-image_20390057.webp"
 				},
-				{ "icon": "gear", "text": "十五", "imgUrl": "" }
+				{ "icon": "meteor", "text": "十五", "imgUrl": "" }
 			],
 			"refs": [
 				{ "text": "查看 Codepen", "url": "" },
