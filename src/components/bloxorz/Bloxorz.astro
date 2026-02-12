@@ -33,11 +33,11 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
 
 <div class="bloxorz bg-main-clear rounded-t-lg relative overflow-hidden flex flex-col items-center justify-center outline-none " tabindex="0">
   <div class="flex flex-col relative justify-self-start top-0 text-center">
-    <div class="flex flex-col sm:flex-row justify-center gap-10 items-center h-30 mt-10">
+    <div class="flex flex-col sm:flex-row justify-center sm:gap-10 md:gap-20 items-center h-30 mt-10">
       <h2 class="text-4xl flex gap-2 justify-center items-center font-bold">
         {lang.components.bloxorz.title.map((t:string) => <span>{i18n(()=> t )}</span>)}
       </h2>
-      <div id="bloxorz-title-cube" class="scale-80 sm:scale-100">
+      <div id="bloxorz-title-cube" class="scale-60 sm:scale-80 md:scale-100">
         <div class="face top"/>
         <div class="face bottom"/>
         <div class="face left"/>
