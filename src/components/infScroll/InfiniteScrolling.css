@@ -30,7 +30,7 @@
 }
 
 #inf-scroll-base:has(#checkbox-overflow:checked) {
-	.scene {
+	.inf-scroll-scene {
 		mask: unset;
 		outline: 4px dashed oklch(78.9% 0.154 211.53);
 	}
