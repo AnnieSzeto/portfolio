@@ -132,7 +132,7 @@
 				{ "icon": "meteor", "text": "fifteen", "imgUrl": "" }
 			],
 			"refs": [
-				{ "text": "View on Codepen", "url": "" },
+				{ "text": "View on Codepen", "url": "https://codepen.io/AnnieSzeto/pen/yyJZzQO" },
 				{
 					"text": "Inspiration: jh3y's infinite scroll",
 					"url": "https://codepen.io/jh3y/pen/RwdPvvz"

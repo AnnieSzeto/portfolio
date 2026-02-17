@@ -1,8 +1,8 @@
 ---
 import Checkbox from '@elements/Checkbox';
+import Icon from '@utils/Icon.astro';
 
 import InfiniteScrollingItem from './InfiniteScrollingItem.astro';
-import henryGif from '../../assets/henry-stickmin-running.gif';
 import './InfiniteScrolling.css';
 
 const { i18n, lang } = Astro.locals;
@@ -50,7 +50,7 @@ const { i18n, lang } = Astro.locals;
 	>
 		{lang.components.infscroll.refs.map((ref: { text: string; url: string }) => (
 			<a class="hover:text-secondary underline" href={ref.url}>
-				{i18n(() => ref.text)}
+				{i18n(() => ref.text)}<Icon icon="open"/>
 			</a>
 		))}
 	</div>

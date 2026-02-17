@@ -129,7 +129,7 @@
 				{ "icon": "meteor", "text": "十五", "imgUrl": "" }
 			],
 			"refs": [
-				{ "text": "睇 Codepen", "url": "" },
+				{ "text": "睇 Codepen", "url": "https://codepen.io/AnnieSzeto/pen/yyJZzQO" },
 				{
 					"text": "靈感嚟自：jh3y 嘅 infinite scroll",
 					"url": "https://codepen.io/jh3y/pen/RwdPvvz"
