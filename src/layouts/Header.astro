@@ -13,9 +13,9 @@ const links: { src: string; text: string }[] = lang.header.nav.links || [];
 	>
 		<button
 			id="hambaga"
-			class="header-link group flex h-full cursor-pointer items-center pl-2 md:pl-[10px]"
+			class="header-link group flex h-full cursor-pointer items-center md:pl-[10px]"
 		>
-		<span class="uppercase">Menu</span>
+		<span class="hidden sm:block uppercase">Menu</span>
 		<div class="flex h-full w-10 flex-col justify-around p-2 md:w-11 md:p-[10px]">
 			<div class="bg-text h-[3px] w-full rounded"></div>
 			<div
@@ -38,7 +38,7 @@ const links: { src: string; text: string }[] = lang.header.nav.links || [];
 		{
 			links.map((link, index) => (
 				<li
-					style={{ transitionDelay: `${100 + (index + 1) * 150}ms` }}
+					style={{ transitionDelay: `${100 + (index + 1) * 100}ms` }}
 					class="menu-items left-0 translate-x-[-100%] cursor-pointer list-none duration-400"
 				>
 					<div class="group px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px]">

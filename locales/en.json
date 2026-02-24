@@ -5,7 +5,9 @@
 				{ "src": "/", "text": "Back To Profile :)" },
 				{ "src": "/samplecomponents", "text": "Sample Components" },
 				{ "src": "/miniprojects", "text": "Mini Projects" }
-			]
+			],
+			"explore": "Explore other pages:",
+			"findme": "Find me on"
 		},
 		"settings": {
 			"text": "Site Settings",
@@ -62,6 +64,89 @@
 			"title": "Sample Components",
 			"summary": "This page contains interesting components that I've come across and tried to recreate, be it css only challenges or cool UI designs that i didn't get the chance to explore for work xD",
 			"view": "View on"
+		},
+		"timeline": {
+			"title": "Where was I?",
+			"start": {
+				"title": "starting point -- Hong Kong",
+				"imgs": [
+					"https://placehold.co/600x400/a8a8a8/white",
+					"https://placehold.co/600x400/dadada/white",
+					"https://placehold.co/600x400/8a8a8a/white",
+					"https://placehold.co/600x400/dedede/white",
+					"https://placehold.co/600x400/9a9a9a/white",
+					"https://placehold.co/600x400/bebebe/white"
+				]
+			},
+			"pts": [
+				{
+					"title": "Secondary Education: Harrow International School Hong Kong",
+					"date": "~Jul 2020",
+					"text": [
+						"tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
+						"tesdflaksjdflkjasdkfalskdjflsakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
+						"tesdflaksjdfl lksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
+						"tesdflaksjdflkjasdlskdjflasjdflkasdj lkdafj lsa"
+					],
+					"img": "https://placehold.co/600x400/gray/white"
+				},
+				{
+					"title": "University: Imperial College London",
+					"date": "Oct 2020",
+					"subtitle": "Biomedical Engineering student",
+					"text": [
+						"tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
+						"tesdflaksjdflkjasdkfalskdjflsakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
+						"tesdflaksjdfl lksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
+						"tesdflaksjdflkjasdlskdjflasjdflkasdj lkdafj lsa"
+					],
+					"img": "https://placehold.co/600x400/gray/white"
+				},
+				{
+					"title": "First interaction with programming",
+					"text": ["Conways game of life", "DNA encoding"],
+					"demo": "conways"
+				},
+				{
+					"title": "UROP Research Project",
+					"date": "Summer 2022",
+					"text": [
+						"Amplitude modulation, do i still have the notes?",
+						"img pictures?",
+						"300kHz ultrasounds, blood brain barrier"
+					],
+					"img": "https://placehold.co/600x400/gray/white"
+				},
+				{
+					"title": "Unity project: Physiotherapy game",
+					"text": ["show sprites!! (gifs?)"],
+					"img": "https://placehold.co/600x400/gray/white"
+				},
+				{
+					"title": "Joins THG Ingenuity as Accelerator - Graduate Software Engineer",
+					"date": "Sept 2024",
+					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
+					"img": "https://placehold.co/600x400/gray/white"
+				},
+				{
+					"title": "Graduate with MEng first in BioEngineering (programing stream)",
+					"date": "Oct 2024",
+					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
+					"img": "https://placehold.co/600x400/gray/white"
+				},
+				{
+					"title": "Mini proejcts: Black friday data stream, flatmatch webapp",
+					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
+					"img": "https://placehold.co/600x400/gray/white"
+				},
+				{
+					"title": "Graduate Software Engineer as Front End developer",
+					"date": "April 2025",
+					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
+					"img": "https://placehold.co/600x400/gray/white"
+				}
+			],
+			"end": "Me Now"
 		}
 	},
 	"components": {

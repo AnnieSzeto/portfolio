@@ -12,7 +12,6 @@ interface PictureProps {
 	imgClasses?: string;
 	loading?: 'lazy' | 'eager';
 	wrapperClass?: string;
-	pictureClass?: string;
 	additionalBreakPoints?: {
 		source?: string;
 		width?: number;
@@ -22,6 +21,7 @@ interface PictureProps {
 	decoding?: 'auto' | 'async' | 'sync';
 	fetchpriority?: 'auto' | 'high' | 'low';
 	useHighResImages?: boolean;
+	[key: string]: any; //restProps
 }
 
 const Picture: React.FC<PictureProps> = ({
@@ -35,11 +35,11 @@ const Picture: React.FC<PictureProps> = ({
 	imgClasses,
 	loading = 'lazy',
 	wrapperClass = 'overflow-hidden',
-	pictureClass,
 	additionalBreakPoints = [],
 	decoding = 'auto',
 	fetchpriority = 'auto',
-	useHighResImages = false
+	useHighResImages = false,
+	...restProps
 }) => {
 	const imageRef = useRef<HTMLImageElement>(null);
 
@@ -94,8 +94,7 @@ const Picture: React.FC<PictureProps> = ({
 	};
 
 	return (
-		<div className={wrapperClass}>
-			<picture className={pictureClass}>
+			<picture className={wrapperClass} {...restProps}>
 				{generateBreakpoints().map((object, i) => (
 					<source
 						key={i}
@@ -122,13 +121,12 @@ const Picture: React.FC<PictureProps> = ({
 						loading={loading}
 						width={w}
 						height={h}
-						className={`${imgClasses} mx-auto object-cover`}
+						className={`${imgClasses} mx-auto ${crop && 'object-cover'}`}
 						decoding={decoding}
 						fetchPriority={fetchpriority}
 					/>
 				)}
 			</picture>
-		</div>
 	);
 };
 
