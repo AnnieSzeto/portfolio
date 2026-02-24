@@ -19,7 +19,77 @@
 	--transition: 0.15s;
 }
 
-.scene {
+.inf-s-speed{
+
+  > label {
+    margin-right: 16px;
+  }
+
+	> input {
+		appearance: none;
+		cursor: pointer;
+		background: whitesmoke;
+		border: 1px solid darkgray;
+    border-left: transparent;
+    border-right: transparent;
+		width: 15px;
+		height: 8px;
+
+		&:hover {
+			height: 15px;
+			border: 1px solid darkgray;
+			border-radius: 5px;
+		}
+
+		&:checked {
+			border-color: rgb(59, 144, 255);
+			background: rgb(59, 144, 255);
+		}
+
+    &:first-of-type {
+      border-top-left-radius: 50px;
+      border-bottom-left-radius: 50px;
+    }
+		&:last-child {
+			border-right: 1px solid darkgray;
+      border-top-right-radius: 50px;
+      border-bottom-right-radius: 50px;
+		}
+
+		&:has(~ input:checked) {
+			border-color: rgb(59, 144, 255);
+			background: rgb(59, 144, 255);
+		}
+	}
+}
+/* Speed control - set CSS variable based on checked radio */
+#inf-scroll-base:has(#speed-1:checked) { --speed: 20s; }
+#inf-scroll-base:has(#speed-2:checked) { --speed: 19s; }
+#inf-scroll-base:has(#speed-3:checked) { --speed: 18s; }
+#inf-scroll-base:has(#speed-4:checked) { --speed: 17s; }
+#inf-scroll-base:has(#speed-5:checked) { --speed: 16s; }
+#inf-scroll-base:has(#speed-6:checked) { --speed: 15s; }
+#inf-scroll-base:has(#speed-7:checked) { --speed: 14s; }
+#inf-scroll-base:has(#speed-8:checked) { --speed: 13s; }
+#inf-scroll-base:has(#speed-9:checked) { --speed: 12s; }
+#inf-scroll-base:has(#speed-10:checked) { --speed: 11s; }
+#inf-scroll-base:has(#speed-11:checked) { --speed: 10s; }
+#inf-scroll-base:has(#speed-12:checked) { --speed: 9s; }
+#inf-scroll-base:has(#speed-13:checked) { --speed: 8s; }
+#inf-scroll-base:has(#speed-14:checked) { --speed: 7s; }
+#inf-scroll-base:has(#speed-15:checked) { --speed: 6s; }
+#inf-scroll-base:has(#speed-16:checked) { --speed: 5s; }
+#inf-scroll-base:has(#speed-17:checked) { --speed: 4s; }
+#inf-scroll-base:has(#speed-18:checked) { --speed: 3s; }
+#inf-scroll-base:has(#speed-19:checked) { --speed: 2s; }
+#inf-scroll-base:has(#speed-20:checked) { --speed: 1s; }
+
+/* Handle border for last input when checked */
+#inf-scroll-base:has(#speed-20:checked) .inf-s-speed > input:last-child {
+	border-right-color: rgb(59, 144, 255);
+}
+
+.inf-scroll-scene {
 	container-type: inline-size;
 	transform-style: preserve-3d;
 	outline: 4px dashed transparent;
@@ -30,7 +100,7 @@
 }
 
 #inf-scroll-base:has(#checkbox-overflow:checked) {
-	.scene {
+	.inf-scroll-scene {
 		mask: unset;
 		outline: 4px dashed oklch(78.9% 0.154 211.53);
 	}
@@ -118,24 +188,23 @@
 	}
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	.inf-scroll-item {
-		--duration: calc(var(--speed) * 1);
-		--delay: calc((var(--duration) / var(--count)) * (var(--index) - var(--count)));
-		animation: slide var(--duration) var(--delay) infinite linear;
-	}
-
-	.inf-scroll-item:hover {
-		--active: 1;
-	}
-
-	@keyframes slide {
-		0% {
-			translate: calc(((round(down, var(--index), 5) * -22.7%)) + 215%);
-		}
-
-		100% {
-			translate: calc(((round(down, var(--index), 5) * -22.7%)) - 115%);
-		}
-	}
+.inf-scroll-item {
+  --duration: calc(var(--speed) * 1);
+  --delay: calc((var(--duration) / var(--count)) * (var(--index) - var(--count)));
+  animation: slide var(--duration) var(--delay) infinite linear;
 }
+
+.inf-scroll-item:hover {
+  --active: 1;
+}
+
+@keyframes slide {
+  0% {
+    translate: calc(((round(down, var(--index), 5) * -22.7%)) + 215%);
+  }
+
+  100% {
+    translate: calc(((round(down, var(--index), 5) * -22.7%)) - 115%);
+  }
+}
+

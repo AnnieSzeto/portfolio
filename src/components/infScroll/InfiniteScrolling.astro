@@ -1,75 +1,57 @@
 ---
 import Checkbox from '@elements/Checkbox';
+import Icon from '@utils/Icon.astro';
 
 import InfiniteScrollingItem from './InfiniteScrollingItem.astro';
-import henryGif from '../../assets/henry-stickmin-running.gif';
 import './InfiniteScrolling.css';
 
 const { i18n, lang } = Astro.locals;
 ---
 
-<ul class="hidden">
-	<li>change thumb tack so hover shows running gif</li>
-	<li>running speed changes depending on slider value</li>
-	<li>bg is animated blue replacing the infinite scrolling title</li>
-</ul>
-<div id="inf-scroll-base" class="relative mt-10 mb-40 flex w-full flex-col gap-4 sm:px-5 md:px-10">
+<div id="inf-scroll-base" class="relative pt-20 pb-40 gap-6 overflow-hidden flex w-full flex-col">
 	<div
-		class="controls bg-neutral shadow-shadow mx-auto flex w-full max-w-250 min-w-100 justify-around gap-8 rounded-md p-5 px-10 shadow-lg"
+		class="bg-neutral shadow-shadow mx-auto flex flex-col sm:flex-row w-full max-w-250 min-w-80 sm:gap-8 justify-around rounded-md p-5 px-10 shadow-lg z-[2]"
 	>
 		<Checkbox displayName={i18n(() => lang.components.infscroll.settings.overflow)} id="overflow" />
-		<div class="flex w-3/5 items-center justify-center gap-3">
+		<div class="inf-s-speed flex w-full sm:w-3/5 items-center p-2">
 			<label for="speed">{i18n(() => lang.components.infscroll.settings.speed)}</label>
-			<input type="range" min="2" step="1" max="20" value="10" id="speed" class="w-4/5" />
+			{Array.from({length: 20}).map((_,i)=>
+				<input type="radio" name="speed" id={`speed-${i+1}`} checked={i === 10}/>
+			)}
 		</div>
 	</div>
-	<div class="w-full">
-		<article
-			class="inf-scroll-article bg-neutral shadow-shadow mx-auto w-full max-w-250 min-w-100 overflow-hidden rounded-md p-10 shadow-lg md:p-20 lg:p-30 lg:pt-20"
-		>
-			<div class="inf-scroll-header mb-6">
-				<h2 class="text-4xl flex gap-1">
-					{lang.components.infscroll.title.map((t:string) => <span>{i18n(()=> t )}</span>)}
-				</h2>
-			</div>
-			<div class="scene flex h-75 w-full items-center justify-center">
-				<ul
-					class="inf-scroll-grid relative mt-[-5rem] grid w-full grid-flow-col grid-rows-[1fr_1fr_1fr_1fr_1fr] gap-[2rem_3rem] px-8"
-				>
-					{
-						lang.components.infscroll.items.map(
-							(item: { icon: string; text: string; imgUrl: string }, index: number) => (
-								<InfiniteScrollingItem
-									icon={item.icon}
-									text={item.text}
-									imgUrl={item.imgUrl}
-									index={index}
-								/>
-							)
-						)
-					}
-				</ul>
-			</div>
-		</article>
-	</div>
-	<div
-		class="bg-neutral shadow-shadow mx-auto w-full max-w-250 min-w-100 justify-around rounded-md p-5 px-10 shadow-lg flex flex-col"
+	<article
+		class="inf-scroll-article bg-neutral shadow-shadow mx-auto w-full max-w-250 min-w-80 overflow-visible rounded-md p-10 shadow-lg md:p-20 lg:p-30 lg:pt-20"
 	>
-		{lang.components.infscroll.refs.map((ref: {text:string; url:string}) => 
-		<a class="hover:text-secondary underline" href={ref.url}> {i18n(() => ref.text)}</a>
-	)}
+		<div class="inf-scroll-header mb-6">
+			<h2 class="flex gap-1 text-4xl">
+				{lang.components.infscroll.title.map((t: string) => <span>{i18n(() => t)}</span>)}
+			</h2>
+		</div>
+		<div class="inf-scroll-scene flex h-75 w-full items-center justify-center">
+			<ul
+				class="inf-scroll-grid relative mt-[-5rem] grid w-full grid-flow-col grid-rows-[1fr_1fr_1fr_1fr_1fr] gap-[2rem_3rem] px-8"
+			>
+				{lang.components.infscroll.items.map(
+					(item: { icon: string; text: string; imgUrl: string }, index: number) => (
+						<InfiniteScrollingItem
+							icon={item.icon}
+							text={item.text}
+							imgUrl={item.imgUrl}
+							index={index}
+						/>
+					)
+				)}
+			</ul>
+		</div>
+	</article>
+	<div
+		class="bg-neutral shadow-shadow mx-auto flex w-full max-w-250 min-w-80 flex-col justify-around rounded-md p-5 px-10 shadow-lg"
+	>
+		{lang.components.infscroll.refs.map((ref: { text: string; url: string }) => (
+			<a class="hover:text-secondary underline" href={ref.url}>
+				{i18n(() => ref.text)}<Icon icon="open"/>
+			</a>
+		))}
 	</div>
 </div>
-
-<script>
-	const ranger = document.querySelector('#speed') as HTMLInputElement;
-	const base = document.querySelector('#inf-scroll-base') as HTMLElement;
-
-	if (ranger && base) {
-		const speedUpdate = () => {
-			const inverted = 22 - Number(ranger.value);
-			base.style.setProperty('--speed', `${inverted}s`);
-		};
-		ranger.addEventListener('input', speedUpdate);
-	}
-</script>
