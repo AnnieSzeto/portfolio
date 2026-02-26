@@ -247,6 +247,13 @@ h2 span:last-of-type {
 			transition:
 				opacity 0.3s ease-in-out,
 				transform 0.5s ease-in-out;
+			
+			&:first-of-type {
+				margin-top: 300px;
+			}
+			&:last-of-type {
+				margin-bottom: 300px;
+			}
 		}
 
 		.timelinept .timelinepic {
@@ -255,10 +262,15 @@ h2 span:last-of-type {
 		}
 
 		.timelinept:nth-of-type(odd) {
-			@apply left-[23.75%] text-left;
+			left: calc(25vw - 16px);
+			text-align: left;
 
 			.timelinepic {
 				left: -90%;
+
+				> img {
+					margin-left:auto;
+				}
 			}
 		}
 		.timelinept:nth-of-type(odd).unseen {
@@ -275,7 +287,9 @@ h2 span:last-of-type {
 		}
 
 		.timelinept:nth-of-type(even) {
-			@apply right-[23.75%] flex-row-reverse text-right;
+			right: calc(25vw - 16px);
+			text-align: right;
+			flex-direction: row-reverse;
 
 			.point-content {
 				flex-direction: row-reverse;
@@ -283,6 +297,10 @@ h2 span:last-of-type {
 
 			.timelinepic {
 				right: -90%;
+
+				> img {
+					margin-right:auto;
+				}
 			}
 		}
 		.timelinept:nth-of-type(even).unseen {
@@ -309,8 +327,9 @@ h2 span:last-of-type {
 	transform-origin: center center;
 	left: 0;
 	top: 0;
-	--duration: 20s;
-	--delay: calc(var(--index) * (var(--duration) / 6) * -1);
+	--width: 240px;
+	--duration: 50s;
+	--delay: calc(var(--duration) * (var(--offset) / var(--total-width)) - var(--duration));
 	animation: horizontal-scroll var(--duration) var(--delay) infinite linear;
 }
 
@@ -322,11 +341,19 @@ h2 span:last-of-type {
 	scale: 110%;
 }
 
+
+@media (min-width: 640px) {
+	.hkpics {
+		--width: 360px;
+	}
+}
+
+
 @keyframes horizontal-scroll {
 	0% {
-		translate: -200% 0;
+		translate: -100vw 0;
 	}
 	100% {
-		translate: 300% 0;
+		translate: calc((var(--total-width) * var(--width)) - 100vw) 0;
 	}
 }

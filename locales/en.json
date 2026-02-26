@@ -53,7 +53,9 @@
 				"source": { "icon": "github", "text": "Github" }
 			},
 			"bloxorz": {
-				"description": ["Only JS used is to allow for keyboard event listeners if you have one (e.g. for desktop), otherwise pure CSS only."],
+				"description": [
+					"Only JS used is to allow for keyboard event listeners if you have one (e.g. for desktop), otherwise pure CSS only.",
+					"How to play: try to get the cuboid into the the hole with the green dot by rolling it around with the arrow keys! You can use your keyboard arrow keys if you have one with you."],
 				"source": {
 					"icon": "codepen",
 					"text": "CodePen"
@@ -77,12 +79,18 @@
 			"start": {
 				"title": "starting point -- Hong Kong",
 				"imgs": [
-					"htplacehasdfa8a8a8/white",
-					"https://placehold.co/600x400/dadada/white",
-					"https://placehold.co/600x400/8a8a8a/white",
-					"https://placehold.co/600x400/dedede/white",
-					"https://placehold.co/600x400/9a9a9a/white",
-					"https://placehold.co/600x400/bebebe/white"
+					{"url":"/images/timeline/hk1-lg.JPG", "aspect": 1.33 },
+					{"url":"/images/timeline/hk2-sm.JPG", "aspect": 1.33 },
+					{"url":"/images/timeline/hk3-sm.JPG", "aspect": 1.66 },
+					{"url":"/images/timeline/hk4-sm.JPG", "aspect": 1.33 },
+					{"url":"/images/timeline/hk9-md.JPG", "aspect": 1.33 },
+					{"url":"/images/timeline/hk5-sm.JPG", "aspect": 1.60 },
+					{"url":"/images/timeline/hk6-sm.JPG", "aspect": 1.33 },
+					{"url":"/images/timeline/hk10-md.JPG", "aspect": 1.33 },
+					{"url":"/images/timeline/hk7-sm.JPG", "aspect": 0.75 },
+					{"url":"/images/timeline/hk8-md.JPG", "aspect": 1.33 },
+					{"url":"/images/timeline/hk11-md.jpg", "aspect": 1.33 },
+					{"url":"/images/timeline/hk12-sm.jpg", "aspect": 0.75 }
 				]
 			},
 			"pts": [
@@ -95,7 +103,7 @@
 						"tesdflaksjdfl lksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
 						"tesdflaksjdflkjasdlskdjflasjdflkasdj lkdafj lsa"
 					],
-					"img": "https://placehold.co/600x400/gray/white"
+					"img": "/images/timeline/harrow-4.JPG"
 				},
 				{
 					"title": "University: Imperial College London",
@@ -107,7 +115,7 @@
 						"tesdflaksjdfl lksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
 						"tesdflaksjdflkjasdlskdjflasjdflkasdj lkdafj lsa"
 					],
-					"img": "https://placehold.co/600x400/gray/white"
+					"img": "/images/timeline/imperial1-lg.jpg"
 				},
 				{
 					"title": "First interaction with programming",
@@ -139,7 +147,7 @@
 					"title": "Graduate with MEng first in BioEngineering (programing stream)",
 					"date": "Oct 2024",
 					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
-					"img": "https://placehold.co/600x400/gray/white"
+					"img": "/images/timeline/grad-2.JPG"
 				},
 				{
 					"title": "Mini proejcts: Black friday data stream, flatmatch webapp",

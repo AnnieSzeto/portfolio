@@ -13,7 +13,16 @@ interface Node {
 	img?: string;
 }
 
-const hkpicUrl: string[] = lang.pages.timeline.start.imgs
+const hkpicsRaw: {url:string;aspect:number}[] = lang.pages.timeline.start.imgs
+let cumulative=0;
+const hkpics = hkpicsRaw.map((pic) => {
+	cumulative += pic.aspect;
+	const offset = cumulative;
+	console.log(offset, cumulative)
+	return {...pic,offset}
+})
+const totalWidth = cumulative
+
 const pointsInTime: Node[] = lang.pages.timeline.pts
 
 ---
@@ -60,9 +69,9 @@ const pointsInTime: Node[] = lang.pages.timeline.pts
 	>
 		<h2 class="text-center text-2xl my-10">{i18n(() => lang.pages.timeline.title)}</h2>
 		<div class="w-full flex flex-col gap-10">
-			<div class="hkpics-container w-full flex relative h-60 md:h-[24vw]">
-				{hkpicUrl.map((url, index)=>
-					<Picture src={url} wrapperClass="hkpics h-full aspect-video" imgClasses="w-full h-full" style={{ "--index": index }} client:load/>
+			<div class="hkpics-container w-full flex relative h-60 md:h-90">
+				{hkpics.map((pic, index)=>
+					<Picture src={pic.url} wrapperClass="hkpics h-full" imgClasses="w-auto h-full object-cover" style={{ "--offset": pic.offset, "--total-width": totalWidth }} client:load/>
 				)}
 			</div>
 			<div class="w-full flex md:flex-col-reverse gap-2 items-center md:justify-center px-2 -mb-2 z-1">
@@ -85,7 +94,7 @@ const pointsInTime: Node[] = lang.pages.timeline.pts
 						)}
 					</div>
 				</div>
-				{points.img && <Picture client:load src={points.img} wrapperClass="timelinepic w-[95%] self-end md:self-auto md:w-[40vw]" imgClasses="w-full h-full" />}
+				{points.img && <Picture client:load src={points.img} wrapperClass="timelinepic w-[95%] self-end md:self-auto md:w-[40vw]" imgClasses="max-h-130 max-w-170 w-auto h-full" />}
 			</li>
 		)}
 		</ul>
