@@ -135,7 +135,7 @@
   width: 40px;
   height: 80px;
   background: var(--color-faded-translucent);
-  border: 1px solid var(--color-secondary);
+  border: 1px solid var(--color-blue);
   position: absolute;
   display: flex;
   align-items: center;
