@@ -62,7 +62,7 @@ const pointsInTime: Node[] = lang.pages.timeline.pts
 		<div class="w-full flex flex-col gap-10">
 			<div class="hkpics-container w-full flex relative h-60 md:h-[24vw]">
 				{hkpicUrl.map((url, index)=>
-					<Picture src={url} wrapperClass="hkpics h-full aspect-video" imgClasses="w-full h-full" style={{ "--index": index }}/>
+					<Picture src={url} wrapperClass="hkpics h-full aspect-video" imgClasses="w-full h-full" style={{ "--index": index }} client:load/>
 				)}
 			</div>
 			<div class="w-full flex md:flex-col-reverse gap-2 items-center md:justify-center px-2 -mb-2 z-1">
@@ -85,7 +85,7 @@ const pointsInTime: Node[] = lang.pages.timeline.pts
 						)}
 					</div>
 				</div>
-				{points.img && <Picture src={points.img} wrapperClass="timelinepic w-[95%] self-end md:self-auto md:w-[40vw]" imgClasses="w-full h-full" />}
+				{points.img && <Picture client:load src={points.img} wrapperClass="timelinepic w-[95%] self-end md:self-auto md:w-[40vw]" imgClasses="w-full h-full" />}
 			</li>
 		)}
 		</ul>
@@ -98,7 +98,7 @@ const pointsInTime: Node[] = lang.pages.timeline.pts
 						.replace(',', '')
 				}</span>
 			</div>
-			<Picture src="https://placehold.co/800x400/gray/white" wrapperClass="max-h-90 w-full max-w-200 mx-auto" imgClasses="w-full h-full" />
+			<Picture client:load src="https://placehold.co/800x400/gray/white" wrapperClass="max-h-90 w-full max-w-200 mx-auto" imgClasses="w-full h-full" />
 		</div>
 	</article>
 </Layout>
