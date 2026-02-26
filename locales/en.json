@@ -77,7 +77,7 @@
 		"timeline": {
 			"title": "Where was I?",
 			"start": {
-				"title": "starting point -- Hong Kong",
+				"title": "starting point -- HONG KONG",
 				"imgs": [
 					{"url":"/images/timeline/hk1-lg.JPG", "aspect": 1.33 },
 					{"url":"/images/timeline/hk2-sm.JPG", "aspect": 1.33 },
@@ -96,18 +96,18 @@
 			"pts": [
 				{
 					"title": "Secondary Education: Harrow International School Hong Kong",
-					"date": "~Jul 2020",
+					"date": "~Summer 2020",
 					"text": [
-						"tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
-						"tesdflaksjdflkjasdkfalskdjflsakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
-						"tesdflaksjdfl lksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
-						"tesdflaksjdflkjasdlskdjflasjdflkasdj lkdafj lsa"
+						"Took IGCSEs and International A-Levels in HISHK",
+						"4 IALs: Maths (A*), Further Maths (A*), Chemistry (A), Physics (A*)",
+						"11 IGCSEs: 8 subjects grade A*, including Further Pure Mathematics, Mathematics, Biology, Chemistry, Physics, Geography, Religious Studies, Chinese; grade 9 in English (lit. & lang.) and 8 for Fine Arts."
 					],
 					"img": "/images/timeline/harrow-4.JPG"
 				},
+				{"title":"LONDON"},
 				{
 					"title": "University: Imperial College London",
-					"date": "Oct 2020",
+					"date": "Fall 2020",
 					"subtitle": "Biomedical Engineering student",
 					"text": [
 						"tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
@@ -138,16 +138,22 @@
 					"img": "https://placehold.co/600x400/gray/white"
 				},
 				{
-					"title": "Joins THG Ingenuity as Accelerator - Graduate Software Engineer",
-					"date": "Sept 2024",
-					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
+					"title": "Thesis: MRI motion correction—Limitations of DISORDER",
+					"text": ["graphs"],
 					"img": "https://placehold.co/600x400/gray/white"
 				},
 				{
 					"title": "Graduate with MEng first in BioEngineering (programing stream)",
-					"date": "Oct 2024",
+					"date": "Fall 2024",
 					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
 					"img": "/images/timeline/grad-2.JPG"
+				},
+				{"title":"MANCHESTER"},
+				{
+					"title": "Joins THG Ingenuity as Accelerator - Graduate Software Engineer",
+					"date": "Fall 2024",
+					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
+					"img": "https://placehold.co/600x400/gray/white"
 				},
 				{
 					"title": "Mini proejcts: Black friday data stream, flatmatch webapp",

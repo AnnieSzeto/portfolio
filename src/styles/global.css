@@ -239,7 +239,7 @@ h2 span:last-of-type {
 	@apply bg-neutral w-full rounded-b-md px-5 py-3;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
 	.timeline {
 		.timelinept {
 			opacity: 1;
@@ -266,11 +266,8 @@ h2 span:last-of-type {
 			text-align: left;
 
 			.timelinepic {
-				left: -90%;
-
-				> img {
-					margin-left:auto;
-				}
+				left: -85%;
+				justify-content: end;
 			}
 		}
 		.timelinept:nth-of-type(odd).unseen {
@@ -296,11 +293,8 @@ h2 span:last-of-type {
 			}
 
 			.timelinepic {
-				right: -90%;
-
-				> img {
-					margin-right:auto;
-				}
+				right: -85%;
+				justify-content: start;
 			}
 		}
 		.timelinept:nth-of-type(even).unseen {
@@ -319,7 +313,7 @@ h2 span:last-of-type {
 }
 
 #timeline-progress {
-	transition-duration: 100ms;
+	transition-duration:0ms;
 }
 
 .hkpics {
@@ -342,12 +336,16 @@ h2 span:last-of-type {
 }
 
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
 	.hkpics {
 		--width: 360px;
 	}
 }
-
+@media (min-width: 1280px) {
+	.hkpics {
+		--width: 440px;
+	}
+}
 
 @keyframes horizontal-scroll {
 	0% {

@@ -69,14 +69,14 @@ const pointsInTime: Node[] = lang.pages.timeline.pts
 	>
 		<h2 class="text-center text-2xl my-10">{i18n(() => lang.pages.timeline.title)}</h2>
 		<div class="w-full flex flex-col gap-10">
-			<div class="hkpics-container w-full flex relative h-60 md:h-90">
+			<div class="hkpics-container w-full flex relative h-60 md:h-90 xl:h-110">
 				{hkpics.map((pic, index)=>
 					<Picture src={pic.url} wrapperClass="hkpics h-full" imgClasses="w-auto h-full object-cover" style={{ "--offset": pic.offset, "--total-width": totalWidth }} client:load/>
 				)}
 			</div>
-			<div class="w-full flex md:flex-col-reverse gap-2 items-center md:justify-center px-2 -mb-2 z-1">
+			<div class="w-full flex md:flex-col-reverse gap-6 md:gap-2 items-center md:justify-center px-2 -mb-2 z-1">
 				<Icon icon="circle" class="h-4 w-4 flex-shrink-0 text-highlight" />
-				<span class="">{i18n(() => lang.pages.timeline.start.title)}</span>
+				<h2 class="text-xl font-bold">{i18n(() => lang.pages.timeline.start.title)}</h2>
 			</div>
 		</div>
 		<ul class="timeline relative flex flex-col w-full items-start md:items-center">
@@ -84,30 +84,30 @@ const pointsInTime: Node[] = lang.pages.timeline.pts
 				<div id="timeline-progress" class="absolute top-0 left-0 w-2 h-0 bg-highlight"/>
 			</div>
 		{pointsInTime.map(points => 
-			<li class="timelinept flex gap-6 w-full md:w-1/2 flex-col md:flex-row relative md:items-center my-20 md:my-40 px-2">
+			<li class="timelinept flex gap-6 w-full md:w-1/2 flex-col md:flex-row relative md:items-center my-20 md:my-30 lg:my-40 px-2">
 				<div class="point-content flex gap-6">
-					<Icon icon="circle" class="mt-2 h-4 w-4 flex-shrink-0 text-secondary" /> 
+					<Icon icon="circle" class="timelinedot mt-2 h-4 w-4 flex-shrink-0 text-secondary" /> 
 					<div class="flex flex-col">
 						<h2 class="text-xl font-bold">{points.date && i18n(() => points.date!)} {i18n(() => points.title)}</h2>
-						{points.text.map((line:string) => 
+						{points.text?.map((line:string) => 
 							<span>{i18n(() => line)}</span>
 						)}
 					</div>
 				</div>
-				{points.img && <Picture client:load src={points.img} wrapperClass="timelinepic w-[95%] self-end md:self-auto md:w-[40vw]" imgClasses="max-h-130 max-w-170 w-auto h-full" />}
+				{points.img && <Picture client:load src={points.img} wrapperClass="timelinepic max-w-full w-[95%] self-end md:self-auto md:w-[40vw] flex" imgClasses="md:max-h-130 max-w-[95%] md:max-w-[43vw] w-full h-auto md:w-auto md:h-full" />}
 			</li>
 		)}
 		</ul>
 		<div class="w-full flex flex-col gap-10 -mt-2 z-1">
-			<div class="w-full flex md:flex-col gap-2 items-center md:justify-center px-2">
-				<Icon icon="circle" class="h-4 w-4 flex-shrink-0 text-secondary" />
-				<span>{i18n(() => lang.pages.timeline.end)} {
+			<div class="w-full flex md:flex-col gap-6 md:gap-2 items-center md:justify-center px-2">
+				<Icon icon="circle" class="timelinedot h-4 w-4 flex-shrink-0 text-secondary" />
+				<h2 class="text-xl font-bold">{i18n(() => lang.pages.timeline.end)} {
 					new Date()
 						.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 						.replace(',', '')
-				}</span>
+				}</h2>
 			</div>
-			<Picture client:load src="https://placehold.co/800x400/gray/white" wrapperClass="max-h-90 w-full max-w-200 mx-auto" imgClasses="w-full h-full" />
+			<Picture client:load src="https://placehold.co/800x400/gray/white" wrapperClass="max-h-120 w-full max-w-240 mx-auto" imgClasses="w-full h-full" />
 		</div>
 	</article>
 </Layout>
@@ -147,7 +147,7 @@ const pointsInTime: Node[] = lang.pages.timeline.pts
 		progressBar.style.height = `${clampedHeight}px`;
 
 		// Update icon colors based on progress
-		const icons = timeline.querySelectorAll('.timelinept .point-content > svg');
+		const icons = document.querySelectorAll('.timelinedot');
 		icons.forEach((icon) => {
 			const iconRect = icon.getBoundingClientRect();
 			const iconTop = iconRect.top - timelineRect.top;
