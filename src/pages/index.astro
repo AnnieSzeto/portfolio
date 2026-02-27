@@ -2,10 +2,11 @@
 import Picture from '@utils/Picture';
 import Icon from '@utils/Icon.astro';
 import Layout from '../layouts/Layout.astro';
+import Gameoflife from '@components/conways/GameOfLife.tsx';
 
 const { i18n, lang } = Astro.locals;
 
-interface Node {
+interface TimelinePoints {
 	title: string;
 	text: string[];
 	date?: string;
@@ -18,12 +19,11 @@ let cumulative=0;
 const hkpics = hkpicsRaw.map((pic) => {
 	cumulative += pic.aspect;
 	const offset = cumulative;
-	console.log(offset, cumulative)
 	return {...pic,offset}
 })
 const totalWidth = cumulative
 
-const pointsInTime: Node[] = lang.pages.timeline.pts
+const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts
 
 ---
 
@@ -95,6 +95,7 @@ const pointsInTime: Node[] = lang.pages.timeline.pts
 					</div>
 				</div>
 				{points.img && <Picture client:load src={points.img} wrapperClass="timelinepic max-w-full w-[95%] self-end md:self-auto md:w-[40vw] flex" imgClasses="md:max-h-130 max-w-[95%] md:max-w-[43vw] w-full h-auto md:w-auto md:h-full" />}
+				{points.demo === 'conways' && <Gameoflife className="timelinepic max-w-full w-[95%] self-end md:self-auto md:w-[40vw] flex" client:idle />}
 			</li>
 		)}
 		</ul>
