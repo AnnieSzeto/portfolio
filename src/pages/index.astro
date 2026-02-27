@@ -8,6 +8,7 @@ const { i18n, lang } = Astro.locals;
 
 interface TimelinePoints {
 	title: string;
+	subtitle?: string;
 	text: string[];
 	date?: string;
 	demo?: string;
@@ -89,13 +90,14 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts
 					<Icon icon="circle" class="timelinedot mt-2 h-4 w-4 flex-shrink-0 text-secondary" /> 
 					<div class="flex flex-col">
 						<h2 class="text-xl font-bold">{points.date && i18n(() => points.date!)} {i18n(() => points.title)}</h2>
+						{points.subtitle && <h3 class="text-md uppercase font-bold text-faded">{i18n(() => points.subtitle!)}</h3>}
 						{points.text?.map((line:string) => 
 							<span>{i18n(() => line)}</span>
 						)}
 					</div>
 				</div>
-				{points.img && <Picture client:load src={points.img} wrapperClass="timelinepic max-w-full w-[95%] self-end md:self-auto md:w-[40vw] flex" imgClasses="md:max-h-130 max-w-[95%] md:max-w-[43vw] w-full h-auto md:w-auto md:h-full" />}
-				{points.demo === 'conways' && <Gameoflife className="timelinepic max-w-full w-[95%] self-end md:self-auto md:w-[40vw] flex" client:idle />}
+				{points.img && <Picture client:load src={points.img} wrapperClass="timelinepic max-w-full w-[95%] self-end md:self-auto md:w-[40vw] flex" imgClasses="md:max-h-130 max-w-[100%] md:max-w-[43vw] w-full h-auto md:w-auto md:h-full" />}
+				{points.demo === 'conways' && <Gameoflife i18n={i18n} lang={lang} className="timelinepic max-w-full w-[95%] self-end md:self-auto md:w-[40vw] flex" client:idle />}
 			</li>
 		)}
 		</ul>

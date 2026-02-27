@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '@utils/Icon';
+import { useI18n } from 'src/hooks/usei18n';
 
 interface GameOfLifeProps {
   className: string;
+  i18n: (callback: () => string, ...params: any[]) => string;
+	lang: any;
 }
 
 const ROWS = 165;
 const COLS = 300;
 const CELL_SIZE = 2;
-const DELAY_MS = 50;
+const DELAY_MS = 20;
 
 // Puffer train pattern
 const PATTERN: number[][] = [
@@ -182,8 +185,10 @@ const createInitialGrid = (): number[][] => {
 	return grid;
 };
 
-export const GameOfLife: React.FC<GameOfLifeProps> = ({ className }) => {
-	const [running, setRunning] = useState(false);
+export const GameOfLife: React.FC<GameOfLifeProps> = ({ className, i18n: serverI18n, lang: serverLang }) => {
+  const { i18n, lang } = useI18n(serverI18n, serverLang);
+  
+  const [running, setRunning] = useState(false);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const workerRef = useRef<Worker | null>(null);
 	const gridRef = useRef<number[][]>(createInitialGrid());
@@ -329,7 +334,7 @@ export const GameOfLife: React.FC<GameOfLifeProps> = ({ className }) => {
 
 	return (
 		<div className={`gameoflife relative flex flex-col gap-1 overflow-hidden ${className}`}>
-      <p className='text-sm text-left text-blue'>Feel free to draw a pattern above!</p>
+      <p className='text-sm text-left text-blue'>{i18n(() => lang.components.conways.instructions)}</p>
 			<div className="absolute top-7 right-2 flex gap-2 mb-2">
 				<button onClick={toggleRunning} className="opacity-50 hover:opacity-100 active:opacity-100 cursor-pointer overflow-hidden">
 					<Icon icon={running? 'pause' : 'play'} className="h-6 w-6 pointer-events-none" />
@@ -339,7 +344,7 @@ export const GameOfLife: React.FC<GameOfLifeProps> = ({ className }) => {
 				</button>
 			</div>
 			<canvas
-      className='cursor-pointer block image-rendering: pixelated;'
+      	className='cursor-crosshair block image-rendering: pixelated;'
 				ref={canvasRef}
 				width={COLS * CELL_SIZE}
 				height={ROWS * CELL_SIZE}
@@ -347,8 +352,8 @@ export const GameOfLife: React.FC<GameOfLifeProps> = ({ className }) => {
 				onMouseDown={() => (mouseDownRef.current = true)}
 				onMouseMove={handleCanvasMouseMove}
 			/>
-      <p className='text-sm text-left text-blue'>Pattern taken from <a className='underline' href="https://commons.wikimedia.org/wiki/File:Stable_puffer_animation.gif">
-          Simpsons contributor, Public domain, via Wikimedia Commons.
+      <p className='text-sm text-left text-blue'>{i18n(() => lang.components.conways.source.text)} <a className='underline' href={lang.components.conways.source.url}>
+          {i18n(() => lang.components.conways.source.anchortext)}
           <Icon icon="open" className="h-4 w-4 inline-block"/>
         </a>
       </p>

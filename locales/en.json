@@ -110,7 +110,7 @@
 					"date": "Fall 2020",
 					"subtitle": "Biomedical Engineering student",
 					"text": [
-						"tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
+						"Enrolled in ICL as biomedical engineering student",
 						"tesdflaksjdflkjasdkfalskdjflsakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
 						"tesdflaksjdfl lksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
 						"tesdflaksjdflkjasdlskdjflasjdflkasdj lkdafj lsa"
@@ -197,6 +197,14 @@
 				"firstplayer": "Player goes first",
 				"columns": "No. of Columns",
 				"rows": "No. of Rows"
+			}
+		},
+		"conways": {
+			"instructions": "Feel free to draw a pattern below!",
+			"source": {
+				"text": "Pattern taken from",
+				"anchortext" : "Simpsons contributor, Public domain, via Wikimedia Commons.",
+				"url" : "https://commons.wikimedia.org/wiki/File:Stable_puffer_animation.gif"
 			}
 		},
 		"infscroll": {
