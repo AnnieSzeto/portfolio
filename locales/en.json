@@ -55,7 +55,8 @@
 			"bloxorz": {
 				"description": [
 					"Only JS used is to allow for keyboard event listeners if you have one (e.g. for desktop), otherwise pure CSS only.",
-					"How to play: try to get the cuboid into the the hole with the green dot by rolling it around with the arrow keys! You can use your keyboard arrow keys if you have one with you."],
+					"How to play: try to get the cuboid into the the hole with the green dot by rolling it around with the arrow keys! You can use your keyboard arrow keys if you have one with you."
+				],
 				"source": {
 					"icon": "codepen",
 					"text": "CodePen"
@@ -79,18 +80,18 @@
 			"start": {
 				"title": "starting point -- HONG KONG",
 				"imgs": [
-					{"url":"/images/timeline/hk1-lg.JPG", "aspect": 1.33 },
-					{"url":"/images/timeline/hk2-sm.JPG", "aspect": 1.33 },
-					{"url":"/images/timeline/hk3-sm.JPG", "aspect": 1.66 },
-					{"url":"/images/timeline/hk4-sm.JPG", "aspect": 1.33 },
-					{"url":"/images/timeline/hk9-md.JPG", "aspect": 1.33 },
-					{"url":"/images/timeline/hk5-sm.JPG", "aspect": 1.60 },
-					{"url":"/images/timeline/hk6-sm.JPG", "aspect": 1.33 },
-					{"url":"/images/timeline/hk10-md.JPG", "aspect": 1.33 },
-					{"url":"/images/timeline/hk7-sm.JPG", "aspect": 0.75 },
-					{"url":"/images/timeline/hk8-md.JPG", "aspect": 1.33 },
-					{"url":"/images/timeline/hk11-md.jpg", "aspect": 1.33 },
-					{"url":"/images/timeline/hk12-sm.jpg", "aspect": 0.75 }
+					{ "url": "/images/timeline/hk1-lg.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk2-sm.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk3-sm.JPG", "aspect": 1.66 },
+					{ "url": "/images/timeline/hk4-sm.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk9-md.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk5-sm.JPG", "aspect": 1.6 },
+					{ "url": "/images/timeline/hk6-sm.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk10-md.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk7-sm.JPG", "aspect": 0.75 },
+					{ "url": "/images/timeline/hk8-md.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk11-md.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk12-sm.jpg", "aspect": 0.75 }
 				]
 			},
 			"pts": [
@@ -98,23 +99,17 @@
 					"title": "Secondary Education: Harrow International School Hong Kong",
 					"date": "~Summer 2020",
 					"text": [
-						"Took IGCSEs and International A-Levels in HISHK",
-						"4 IALs: Maths (A*), Further Maths (A*), Chemistry (A), Physics (A*)",
-						"11 IGCSEs: 8 subjects grade A*, including Further Pure Mathematics, Mathematics, Biology, Chemistry, Physics, Geography, Religious Studies, Chinese; grade 9 in English (lit. & lang.) and 8 for Fine Arts."
+						"Completed IGCSEs and International A-Levels at Harrow International School Hong Kong.",
+						"International A-Levels: Maths (A*), Further Maths (A*), Physics (A*), Chemistry (A)",
+						"IGCSEs: 11 subjects—8 at grade A* (Further Pure Mathematics, Mathematics, Biology, Chemistry, Physics, Geography, Religious Studies, Chinese); English Literature & Language (9), Fine Arts (8) under the updated 9-1 grading."
 					],
 					"img": "/images/timeline/harrow-4.JPG"
 				},
-				{"title":"LONDON"},
+				{ "title": "LONDON" },
 				{
 					"title": "University: Imperial College London",
 					"date": "Fall 2020",
 					"subtitle": "Biomedical Engineering student",
-					"text": [
-						"Enrolled in ICL as biomedical engineering student",
-						"tesdflaksjdflkjasdkfalskdjflsakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
-						"tesdflaksjdfl lksd asdkjf alskdjflasjdflkasdj lkdafj lsa",
-						"tesdflaksjdflkjasdlskdjflasjdflkasdj lkdafj lsa"
-					],
 					"img": "/images/timeline/imperial1-lg.jpg"
 				},
 				{
@@ -126,29 +121,37 @@
 					"title": "UROP Research Project",
 					"date": "Summer 2022",
 					"text": [
-						"Amplitude modulation, do i still have the notes?",
-						"img pictures?",
-						"300kHz ultrasounds, blood brain barrier"
+						"Participated in an Undergraduate Research Opportunity Project assisting postgraduates researching ultrasound-mediated drug delivery to the brain.",
+						"The blood-brain barrier normally prevents most drugs from entering brain tissue. The technique used focuses ultrasound bursts towards the targeted area of the blood brain barrier, causing the barrier to vibrate and flex, creating gaps between the cells large enough for the injected drugs to pass through it.",
+						"The ultrasound signal used in this uses amplitude modulation with specific 1-2-1 pulse ratios that helps isolate the barrier's response signal by cancelling the returning echoes after reflecting from the surrounding tissue.",
+						"Experiments were conducted using mice with 1MHz and 300kHz ultrasound frequencies."
 					],
+					"skills": ["solidworks", "cryostat sectioning", "matlab", "microscopy", "wet labs"],
 					"img": "https://placehold.co/600x400/gray/white"
 				},
 				{
-					"title": "Unity project: Physiotherapy game",
+					"title": "Physiotherapy game (with Unity Game Engine)",
 					"text": ["show sprites!! (gifs?)"],
+					"skills": ["procreate", "unity"],
 					"img": "https://placehold.co/600x400/gray/white"
 				},
 				{
 					"title": "Thesis: MRI motion correction—Limitations of DISORDER",
-					"text": ["graphs"],
+					"text": [
+						"MRI provides detailed 3D images without radiation, but scans take minutes—making patient motion a significant challenge. Even small movements cause blurring and artifacts.",
+						"DISORDER (2020) is an algorithm that retrospectively corrects for rigid-body motion by [brief explanation of mechanism]. My thesis investigated its limitations when applied to bSSFP sequences, which [explain why bSSFP is relevant].",
+						"Key findings: [your conclusions]"
+					],
+					"skills": ["matlab"],
 					"img": "https://placehold.co/600x400/gray/white"
 				},
 				{
-					"title": "Graduate with MEng first in BioEngineering (programing stream)",
+					"title": "Graduate with MEng first in BioEngineering",
+					"subtitle": "Biomedical Engineering: Computational Stream",
 					"date": "Fall 2024",
-					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
 					"img": "/images/timeline/grad-2.JPG"
 				},
-				{"title":"MANCHESTER"},
+				{ "title": "MANCHESTER" },
 				{
 					"title": "Joins THG Ingenuity as Accelerator - Graduate Software Engineer",
 					"date": "Fall 2024",
@@ -163,7 +166,6 @@
 				{
 					"title": "Graduate Software Engineer as Front End developer",
 					"date": "April 2025",
-					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
 					"img": "https://placehold.co/600x400/gray/white"
 				}
 			],
@@ -172,9 +174,7 @@
 	},
 	"components": {
 		"bloxorz": {
-			"title": [
-				"CSS Only", "BLOXORZ"
-			]
+			"title": ["CSS Only", "BLOXORZ"]
 		},
 		"connectfour": {
 			"title": "Connect 4 :)",
@@ -203,8 +203,8 @@
 			"instructions": "Feel free to draw a pattern below!",
 			"source": {
 				"text": "Pattern taken from",
-				"anchortext" : "Simpsons contributor, Public domain, via Wikimedia Commons.",
-				"url" : "https://commons.wikimedia.org/wiki/File:Stable_puffer_animation.gif"
+				"anchortext": "Simpsons contributor, Public domain, via Wikimedia Commons.",
+				"url": "https://commons.wikimedia.org/wiki/File:Stable_puffer_animation.gif"
 			}
 		},
 		"infscroll": {
