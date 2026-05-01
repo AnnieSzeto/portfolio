@@ -184,7 +184,7 @@ select {
 }
 @media (max-width: 640px) {
 	#modal {
-		transition: all 0.5s;
+		transition: all 0.3s;
 		translate: 0 100%;
 	}
 }

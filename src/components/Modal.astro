@@ -8,11 +8,9 @@ import ModalContent from './ModalContent';
 	class="bg-neutral mt-auto min-h-100 min-w-full cursor-pointer overflow-y-auto rounded-t-2xl sm:m-auto sm:min-h-50 sm:max-w-4/5 sm:min-w-60 sm:rounded-lg"
 	aria-modal="false"
 >
-	<form method="dialog" class="absolute top-3 right-3 z-20">
-		<button class="modal-close-button flex cursor-pointer items-end">
-			<Icon icon="cross" class="h-6 w-6" />
-		</button>
-	</form>
+	<button type="button" class="modal-close-button absolute top-3 right-3 z-20 flex cursor-pointer items-end">
+		<Icon icon="cross" class="h-6 w-6" />
+	</button>
 	<div class="min-h-100 sm:min-h-50">
 		<ModalContent client:only="react" />
 	</div>
@@ -20,6 +18,23 @@ import ModalContent from './ModalContent';
 
 <script>
 	const modal = document.getElementById('modal') as HTMLDialogElement;
+	const closeButton = modal?.querySelector('.modal-close-button');
+
+	function closeWithTransition() {
+		if (window.innerWidth < 640) {
+			modal.style.translate = '';
+			modal.addEventListener('transitionend', () => {
+				modal.close();
+			}, { once: true });
+		} else {
+			modal.close();
+		}
+	}
+
+	closeButton?.addEventListener('click', (e) => {
+		e.preventDefault();
+		closeWithTransition();
+	});
 
 	window.components = window.components || {};
 	window.components.modal = {
@@ -36,15 +51,11 @@ import ModalContent from './ModalContent';
 			modal.style.translate = '0 0';
 		},
 		close: () => {
-			modal?.close();
+			closeWithTransition();
 		}
 	};
 
-	modal?.addEventListener('close', () => {
-		modal.style.translate = '';
-	});
-
 	modal.addEventListener('click', (e) => {
-		if (e.target === modal) modal.close();
+		if (e.target === modal) closeWithTransition();
 	});
 </script>
