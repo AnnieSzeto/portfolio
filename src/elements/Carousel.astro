@@ -73,7 +73,7 @@ const {
 			items.forEach((_, i) => {
 				const pip = document.createElement('button');
 				pip.type = 'button';
-				pip.className = 'carousel-pip h-1 w-5 cursor-pointer ';
+				pip.className = `carousel-pip h-1 w-5 cursor-pointer ${i === 0 ? 'bg-light' : 'bg-shade'}`;
 				pip.setAttribute('aria-label', `Go to slide ${i + 1} of ${items.length}`);
 				pip.addEventListener('click', () => {
 					items[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
@@ -86,13 +86,11 @@ const {
 
 			const observer = new IntersectionObserver(
 				(entries) => {
-					const visibleIndexes = entries
-						.filter((entry) => entry.isIntersecting)
-						.map((entry) => items.indexOf(entry.target));
-					pips.forEach((pip, i) => {
-						const isActive = visibleIndexes.includes(i);
-						pip.classList.toggle('bg-light', isActive);
-						pip.classList.toggle('bg-shade', !isActive);
+					entries.forEach((entry) => {
+						const i = items.indexOf(entry.target);
+						if (i === -1) return;
+						pips[i].classList.toggle('bg-light', entry.isIntersecting);
+						pips[i].classList.toggle('bg-shade', !entry.isIntersecting);
 					});
 				},
 				{ root: track, threshold: 0.7 }
