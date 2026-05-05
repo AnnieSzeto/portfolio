@@ -1,0 +1,133 @@
+---
+import Icon from '@utils/Icon.astro';
+
+interface Props {
+	id: string | number;
+	wrapperClass?: string;
+	showPips?: boolean;
+	infinite?: boolean;
+	prevButtonAriaLabel?: string;
+	nextButtonAriaLabel?: string;
+}
+
+const {
+	id,
+	wrapperClass = '',
+	showPips = false,
+	infinite = false,
+	prevButtonAriaLabel = 'Previous slide',
+	nextButtonAriaLabel = 'Next slide'
+} = Astro.props;
+---
+
+<div class={` relative ${wrapperClass}`} aria-roledescription="carousel">
+  <div class="relative flex">
+    <button
+      id={`carousel-prev-${id}`}
+      type="button"
+      class="absolute left-0 h-full  sm:w-15 sm:opacity-0 hover:opacity-100 bg-linear-to-r from-faded-translucent to-transparent cursor-pointer"
+      aria-label={prevButtonAriaLabel}
+    >
+      <Icon icon="caret-left" height="24" width="24" class="pointer-events-none text-white mr-3 stroke-2 inline h-6 w-6" />
+    </button>
+  
+    <div id={`carousel-track-${id}`} class={`carousel-track flex overflow-x-auto items-center`}>
+      <slot />
+    </div>
+    <button
+      id={`carousel-next-${id}`}
+      type="button"
+      class="absolute right-0 h-full  sm:w-15 sm:opacity-0 hover:opacity-100 bg-linear-to-l from-faded-translucent to-transparent cursor-pointer"
+      aria-label={nextButtonAriaLabel}
+    >
+      <Icon icon="caret-right" height="24" width="24" class="pointer-events-none text-white ml-3 stroke-2 inline h-6 w-6" />
+    </button>
+  </div>
+  {
+    showPips && (
+      <div
+        id={`carousel-pips-${id}`}
+        class="carousel-pips flex flex-1 items-center justify-center gap-1 mt-2"
+      />
+    )
+  }
+</div>
+
+<script define:vars={{ id, showPips, infinite }}>
+
+	document.addEventListener('DOMContentLoaded', () => {
+		const track = document.getElementById(`carousel-track-${id}`);
+		const prevBtn = document.getElementById(`carousel-prev-${id}`);
+		const nextBtn = document.getElementById(`carousel-next-${id}`);
+		const pipsContainer = showPips ? document.getElementById(`carousel-pips-${id}`) : null;
+		if (!track || !prevBtn || !nextBtn) return;
+
+		const items = Array.from(track.children).map((item) => item.children[0]);
+		if (items.length === 0) return;
+
+		// Pips
+		if (pipsContainer) {
+			const frag = document.createDocumentFragment();
+			items.forEach((_, i) => {
+				const pip = document.createElement('button');
+				pip.type = 'button';
+				pip.className = 'carousel-pip h-1 w-5 cursor-pointer ';
+				pip.setAttribute('aria-label', `Go to slide ${i + 1} of ${items.length}`);
+				pip.addEventListener('click', () => {
+					items[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+				});
+				frag.appendChild(pip);
+			});
+			pipsContainer.appendChild(frag);
+
+			const pips = Array.from(pipsContainer.children);
+
+			const observer = new IntersectionObserver(
+				(entries) => {
+					const visibleIndexes = entries
+						.filter((entry) => entry.isIntersecting)
+						.map((entry) => items.indexOf(entry.target));
+					pips.forEach((pip, i) => {
+						const isActive = visibleIndexes.includes(i);
+						pip.classList.toggle('bg-light', isActive);
+						pip.classList.toggle('bg-shade', !isActive);
+					});
+				},
+				{ root: track, threshold: 0.7 }
+			);
+			items.forEach((item) => observer.observe(item));
+		}
+
+		const pageStep = () => Math.max(track.clientWidth * 0.9, 1);
+		prevBtn.addEventListener('click', () => {
+			const max = track.scrollWidth - track.clientWidth;
+			if (track.scrollLeft <= 1) {
+				track.scrollTo({ left: infinite ? max : max, behavior: 'smooth' });
+			} else {
+				track.scrollBy({ left: -pageStep(), behavior: 'smooth' });
+			}
+		});
+
+		nextBtn.addEventListener('click', () => {
+			const max = track.scrollWidth - track.clientWidth;
+			if (track.scrollLeft >= max - 1) {
+				track.scrollTo({ left: 0, behavior: 'smooth' });
+			} else {
+				track.scrollBy({ left: pageStep(), behavior: 'smooth' });
+			}
+		});
+	});
+</script>
+
+<style>
+	.carousel-track {
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+		overscroll-behavior-x: contain;
+		scroll-behavior: smooth;
+	}
+	.carousel-track::-webkit-scrollbar {
+		display: none;
+	}
+</style>

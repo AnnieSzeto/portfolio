@@ -103,14 +103,14 @@
 						"International A-Levels: Maths (A*), Further Maths (A*), Physics (A*), Chemistry (A)",
 						"IGCSEs: 11 subjects—8 at grade A* (Further Pure Mathematics, Mathematics, Biology, Chemistry, Physics, Geography, Religious Studies, Chinese); English Literature & Language (9), Fine Arts (8) under the updated 9-1 grading."
 					],
-					"img": "/images/timeline/harrow-4.JPG"
+					"img": ["/images/timeline/harrow-4.JPG"]
 				},
 				{ "title": "LONDON" },
 				{
 					"title": "University: Imperial College London",
 					"date": "Fall 2020",
 					"subtitle": "Biomedical Engineering student",
-					"img": "/images/timeline/imperial1-lg.jpg"
+					"img": ["/images/timeline/imperial1-lg.jpg"]
 				},
 				{
 					"title": "First interaction with programming",
@@ -127,13 +127,13 @@
 						"Experiments were conducted using mice with 1MHz and 300kHz ultrasound frequencies."
 					],
 					"skills": ["solidworks", "cryostat sectioning", "matlab", "microscopy", "wet labs"],
-					"img": "https://placehold.co/600x400/gray/white"
+					"img": ["/images/timeline/urop1.png","/images/timeline/urop2.png","/images/timeline/urop1.png","/images/timeline/urop2.png"]
 				},
 				{
 					"title": "Physiotherapy game (with Unity Game Engine)",
 					"text": ["show sprites!! (gifs?)"],
 					"skills": ["procreate", "unity"],
-					"img": "https://placehold.co/600x400/gray/white"
+					"img": ["https://placehold.co/600x400/gray/white"]
 				},
 				{
 					"title": "Thesis: MRI motion correction—Limitations of DISORDER",
@@ -143,33 +143,33 @@
 						"Key findings: [your conclusions]"
 					],
 					"skills": ["matlab"],
-					"img": "https://placehold.co/600x400/gray/white"
+					"img": ["https://placehold.co/600x400/gray/white"]
 				},
 				{
 					"title": "Graduate with MEng first in BioEngineering",
 					"subtitle": "Biomedical Engineering: Computational Stream",
 					"date": "Fall 2024",
-					"img": "/images/timeline/grad-2.JPG"
+					"img": ["/images/timeline/grad-2.JPG"]
 				},
 				{ "title": "MANCHESTER" },
 				{
 					"title": "Joins THG Ingenuity as Accelerator - Graduate Software Engineer",
 					"date": "Fall 2024",
 					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
-					"img": "https://placehold.co/600x400/gray/white"
+					"img": ["https://placehold.co/600x400/gray/white"]
 				},
 				{
 					"title": "Mini proejcts: Black friday data stream, flatmatch webapp",
 					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
-					"img": "https://placehold.co/600x400/gray/white"
+					"img": ["https://placehold.co/600x400/gray/white"]
 				},
 				{
 					"title": "Graduate Software Engineer as Front End developer",
 					"date": "April 2025",
-					"img": "https://placehold.co/600x400/gray/white"
+					"img": ["https://placehold.co/600x400/gray/white"]
 				}
 			],
-			"end": "Me Now"
+			"end": "Now"
 		}
 	},
 	"components": {
