@@ -113,10 +113,10 @@
 					"img": ["/images/timeline/imperial1-lg.jpg"]
 				},
 				{
-					"title": "First interaction with programming",
+					"title": "First contact with programming",
 					"text": ["Conways game of life", "DNA encoding"],
 					"demo": "conways",
-					"progs": ["python", "java"]
+					"progs": ["python", "java", "matlab", "html"]
 				},
 				{
 					"title": "UROP Research Project",
@@ -156,7 +156,7 @@
 						"DISORDER (2020) is an algorithm that retrospectively corrects for rigid-body motion by [brief explanation of mechanism]. My thesis investigated its limitations when applied to bSSFP sequences, which [explain why bSSFP is relevant].",
 						"Key findings: [your conclusions]"
 					],
-					"progs": ["matlab"],
+					"progs": ["matlab", "latex"],
 					"img": ["/images/timeline/fyp4.png", "/images/timeline/fyp1.gif"]
 				},
 				{
@@ -170,7 +170,7 @@
 					"title": "Joins THG Ingenuity as Accelerator - Graduate Software Engineer",
 					"date": "Fall 2024",
 					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
-					"progs": ["html", "css", "ts", "react", "astro", "tailwind"]
+					"progs": ["html", "css", "ts", "react", "astro", "tailwind", "python", "java", "spring"]
 				},
 				{
 					"title": "Mini projcts: Black friday data stream, flatmatch webapp",

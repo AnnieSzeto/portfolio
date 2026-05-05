@@ -18,7 +18,7 @@ const links: { src: string; text: string }[] = lang.header.nav.links || [];
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.png" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Portfolio</title>
 		<script is:inline define:vars={{ currentLang, lang }}>
@@ -56,23 +56,34 @@ const links: { src: string; text: string }[] = lang.header.nav.links || [];
 		</main>
 		<footer>
 			<Theme client:load />
-			<div class="from-main-transparent flex flex-col md:flex-row bg-linear-to-t via-main-transparent to-transparent px-4 md:px-10 lg:px-30 py-30 gap-10">
-				<div class="flex-1 flex flex-col text-sm gap-2">
+			<div
+				class="from-main-transparent via-main-transparent flex flex-col gap-10 bg-linear-to-t to-transparent px-4 py-30 md:flex-row md:px-10 lg:px-30"
+			>
+				<div class="flex flex-1 flex-col gap-2 text-sm">
 					<span class="uppercase">{i18n(() => lang.header.nav.explore)}</span>
-					{links.map((link) => <a class="hover:underline active:underline" href={link.src}>{i18n(() => link.text)}</a>)}
+					{
+						links.map((link) => (
+							<a class="hover:underline active:underline" href={link.src}>
+								{i18n(() => link.text)}
+							</a>
+						))
+					}
 				</div>
-				<div class="flex-1 flex flex-col text-xs gap-2">
+				<div class="flex flex-1 flex-col gap-2 text-xs">
 					<span>{i18n(() => lang.header.nav.findme)}</span>
-					{lang.home.info.map((link: { icon?: string; text: string; url?: string }) =>
-					link.url && (
-						<a
-							href={link.url}
-							class="hover:text-lighter flex cursor-pointer items-center gap-2 underline"
-						>
-							{link.icon && <Icon icon={link.icon} class="h-4 w-4" />} {i18n(() => link.text)}
-						</a>
-					)
-				)}
+					{
+						lang.home.info.map(
+							(link: { icon?: string; text: string; url?: string }) =>
+								link.url && (
+									<a
+										href={link.url}
+										class="hover:text-lighter flex cursor-pointer items-center gap-2 underline"
+									>
+										{link.icon && <Icon icon={link.icon} class="h-4 w-4" />} {i18n(() => link.text)}
+									</a>
+								)
+						)
+					}
 				</div>
 			</div>
 		</footer>
