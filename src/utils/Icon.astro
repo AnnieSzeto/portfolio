@@ -3,14 +3,6 @@ import { parse } from 'node-html-parser';
 
 const { icon, title, aria = true, ...props } = Astro.props;
 
-// function localsLookup(icon) {
-//     const lookup = Astro.locals.altitude?.runtime?.config?.icons?.[icon];
-
-//     if (lookup?.includes('script')) return undefined;
-
-//     return lookup;
-// }
-
 function diskLookup(icon: string): string {
 	const filepath = `/src/assets/icons/${icon}.svg`;
 
@@ -20,7 +12,7 @@ function diskLookup(icon: string): string {
 		import: 'default'
 	});
 
-	return files?.[filepath];
+	return files?.[filepath] as string;
 }
 
 const svgString = diskLookup(icon); //localsLookup(icon) ||
