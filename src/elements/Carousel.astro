@@ -21,40 +21,42 @@ const {
 ---
 
 <div class={` relative ${wrapperClass}`} aria-roledescription="carousel">
-  <div class="relative flex">
-    <button
-      id={`carousel-prev-${id}`}
-      type="button"
-      class="absolute left-0 h-full  sm:w-15 sm:opacity-0 hover:opacity-100 bg-linear-to-r from-faded-translucent to-transparent cursor-pointer"
-      aria-label={prevButtonAriaLabel}
-    >
-      <Icon icon="caret-left" height="24" width="24" class="pointer-events-none text-white mr-3 stroke-2 inline h-6 w-6" />
-    </button>
-  
-    <div id={`carousel-track-${id}`} class={`carousel-track flex overflow-x-auto items-center`}>
-      <slot />
-    </div>
-    <button
-      id={`carousel-next-${id}`}
-      type="button"
-      class="absolute right-0 h-full  sm:w-15 sm:opacity-0 hover:opacity-100 bg-linear-to-l from-faded-translucent to-transparent cursor-pointer"
-      aria-label={nextButtonAriaLabel}
-    >
-      <Icon icon="caret-right" height="24" width="24" class="pointer-events-none text-white ml-3 stroke-2 inline h-6 w-6" />
-    </button>
-  </div>
-  {
-    showPips && (
-      <div
-        id={`carousel-pips-${id}`}
-        class="carousel-pips flex flex-1 items-center justify-center gap-1 mt-2"
-      />
-    )
-  }
+	<div class="relative flex">
+		<button
+			id={`carousel-prev-${id}`}
+			type="button"
+			class="from-faded-translucent absolute left-0 h-full cursor-pointer bg-linear-to-r to-transparent hover:opacity-100 sm:w-15 sm:opacity-0"
+			aria-label={prevButtonAriaLabel}
+		>
+			<Icon icon="caret-left" class="pointer-events-none mr-3 inline h-6 w-6 stroke-2 text-white" />
+		</button>
+
+		<div id={`carousel-track-${id}`} class={`carousel-track flex overflow-x-auto items-center`}>
+			<slot />
+		</div>
+		<button
+			id={`carousel-next-${id}`}
+			type="button"
+			class="from-faded-translucent absolute right-0 h-full cursor-pointer bg-linear-to-l to-transparent hover:opacity-100 sm:w-15 sm:opacity-0"
+			aria-label={nextButtonAriaLabel}
+		>
+			<Icon
+				icon="caret-right"
+				class="pointer-events-none ml-3 inline h-6 w-6 stroke-2 text-white"
+			/>
+		</button>
+	</div>
+	{
+		showPips && (
+			<div
+				id={`carousel-pips-${id}`}
+				class="carousel-pips mt-2 flex flex-1 items-center justify-center gap-1"
+			/>
+		)
+	}
 </div>
 
 <script define:vars={{ id, showPips, infinite }}>
-
 	document.addEventListener('DOMContentLoaded', () => {
 		const track = document.getElementById(`carousel-track-${id}`);
 		const prevBtn = document.getElementById(`carousel-prev-${id}`);

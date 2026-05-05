@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 60 750 730">
+  <defs>
+    <linearGradient id="procreate-a" x1="357.58" y1="674.39" x2="357.58" y2="479.12" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fde66a"/>
+      <stop offset=".35" stop-color="#fce469"/>
+      <stop offset=".48" stop-color="#fcdd66"/>
+      <stop offset=".57" stop-color="#fcd160"/>
+      <stop offset=".65" stop-color="#fcc058"/>
+      <stop offset=".71" stop-color="#fcaa4e"/>
+      <stop offset=".77" stop-color="#fb8f42"/>
+      <stop offset=".82" stop-color="#fb6f34"/>
+      <stop offset=".84" stop-color="#fb5e2c"/>
+    </linearGradient>
+    <linearGradient id="procreate-b" x1="365.96" y1="618.55" x2="543.65" y2="310.78" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f8b88a"/>
+      <stop offset=".16" stop-color="#f8b58a"/>
+      <stop offset=".25" stop-color="#f8ad8e"/>
+      <stop offset=".32" stop-color="#f89f93"/>
+      <stop offset=".39" stop-color="#f98b9b"/>
+      <stop offset=".44" stop-color="#f971a5"/>
+      <stop offset=".47" stop-color="#fa61ac"/>
+      <stop offset=".53" stop-color="#ed579a"/>
+      <stop offset=".65" stop-color="#cc3e6d"/>
+      <stop offset=".81" stop-color="#971725"/>
+      <stop offset=".82" stop-color="#91131d"/>
+    </linearGradient>
+    <linearGradient id="procreate-c" x1="205.28" y1="425.09" x2="694.64" y2="425.09" gradientUnits="userSpaceOnUse">
+      <stop offset=".29" stop-color="#feefd9"/>
+      <stop offset=".3" stop-color="#fce5d8"/>
+      <stop offset=".4" stop-color="#f3b9d8"/>
+      <stop offset=".49" stop-color="#ed96d8"/>
+      <stop offset=".58" stop-color="#e87dd8"/>
+      <stop offset=".66" stop-color="#e56ed8"/>
+      <stop offset=".72" stop-color="#e569d8"/>
+      <stop offset=".77" stop-color="#e168d7"/>
+      <stop offset=".82" stop-color="#d565d4"/>
+      <stop offset=".87" stop-color="#c261d1"/>
+      <stop offset=".92" stop-color="#a75acb"/>
+      <stop offset=".96" stop-color="#8452c4"/>
+      <stop offset="1" stop-color="#624bbe"/>
+    </linearGradient>
+    <linearGradient id="procreate-d" x1="232.98" y1="472.54" x2="540.97" y2="526.85" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d6f9b5"/>
+      <stop offset=".25" stop-color="#7aee8b"/>
+      <stop offset=".33" stop-color="#66d49c"/>
+      <stop offset=".45" stop-color="#4cb4b2"/>
+      <stop offset=".57" stop-color="#399bc3"/>
+      <stop offset=".7" stop-color="#2b89cf"/>
+      <stop offset=".84" stop-color="#227ed6"/>
+      <stop offset="1" stop-color="#207bd9"/>
+    </linearGradient>
+    <linearGradient id="procreate-e" x1="445.5" y1="271.69" x2="671.09" y2="311.46" gradientUnits="userSpaceOnUse">
+      <stop offset=".24" stop-color="#45a1e6"/>
+      <stop offset=".52" stop-color="#a85adc"/>
+      <stop offset=".85" stop-color="#5939a8"/>
+      <stop offset="1" stop-color="#3a2c93"/>
+    </linearGradient>
+  </defs>
+  <g data-name="ProCreate original">
+    <path data-name="App Icon" d="M276.24 107.29h346.8c79.75 0 144.5 64.75 144.5 144.5v346.8c0 79.75-64.75 144.5-144.5 144.5h-346.8c-79.75 0-144.5-64.75-144.5-144.5v-346.8c0-79.75 64.75-144.5 144.5-144.5" style="stroke-width:0;fill:#323232"/>
+    <path d="M287.97 531.49c-10.91 7.74-20.4 16.39-28.66 25.49-46.73 51.46-53.87 117.41-53.87 117.41s20.01-99.53 88.94-126.06c66.76-25.7 171.25-41.84 207.94-64.62 16.62-10.32.02 0 0 0-85.05 33.35-147.14.08-214.35 47.78" style="stroke-width:0;fill:url(#procreate-procreate-a)"/>
+    <path d="M650.3 372.35c-12.4 15.2-28.07 29.33-47.81 41.49-63.3 38.99-122.33 42.18-181.86 51.56-48.68 7.67-96.25 29.65-134.52 63.28-10.08 8.86-18.97 18.44-26.79 28.3 8.26-9.09 17.75-17.74 28.66-25.49 90.35-64.12 160.77 19.21 322.47-113.1 16.05-15.09 29.16-30.57 39.85-46.04" style="stroke-width:0;fill:url(#procreate-b)"/>
+    <path d="M286.1 528.68c38.27-33.62 85.84-55.61 134.52-63.28 59.53-9.37 118.56-12.57 181.86-51.56 19.74-12.16 35.41-26.29 47.81-41.49 32.29-46.73 42.47-93.46 44.25-129.62 1.02-38.63-6.28-66.95-6.28-66.95s17.33 113.38-94.69 176.66c-82.55 46.63-213.73 37.97-304.19 125.15-91.74 88.41-83.94 196.8-83.94 196.8s7.14-65.96 53.87-117.41c7.82-9.86 16.71-19.44 26.79-28.3" style="stroke-width:0;fill:url(#procreate-c)"/>
+    <path d="M576.32 326.38c-135.41 70.5-198.46 40.6-290.87 129.01-92.06 88.07-80 219-80 219s-7.8-108.39 83.94-196.8c38.96-37.55 85.47-57.31 132.4-71.38 18.35-9.16 41.66-20.38 71.33-34.16 40.83-18.97 66.56-33.56 83.21-45.67Z" style="fill:url(#procreate-d);stroke-width:0"/>
+    <path d="M688.27 175.78s-4.1 89.44-88.62 137.86c-8.02 4.59-15.78 8.82-23.33 12.75-16.65 12.11-42.38 26.71-83.21 45.67-29.67 13.78-52.98 25-71.33 34.16 62.03-18.59 124.79-27.22 171.79-53.77 112.02-63.28 94.69-176.66 94.69-176.66Z" style="stroke-width:0;fill:url(#procreate-e)"/>
+  </g>
+</svg>
+

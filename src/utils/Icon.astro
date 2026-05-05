@@ -11,7 +11,7 @@ const { icon, title, aria = true, ...props } = Astro.props;
 //     return lookup;
 // }
 
-function diskLookup(icon: string) {
+function diskLookup(icon: string): string {
 	const filepath = `/src/assets/icons/${icon}.svg`;
 
 	const files = import.meta.glob('/src/assets/icons/*.svg', {

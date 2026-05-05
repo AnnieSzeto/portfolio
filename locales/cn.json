@@ -67,7 +67,7 @@
 			"summary": "这里有一些我遇到过的有趣组件，试过重新做过，有纯 CSS 挑战，也有一些我工作上没机会试的漂亮 UI 设计 xD",
 			"view": "查看"
 		},
-				"timeline": {
+		"timeline": {
 			"title": "Where was I?",
 			"start": {
 				"title": "starting point -- HONG KONG",
@@ -119,7 +119,12 @@
 						"Experiments were conducted using mice with 1MHz and 300kHz ultrasound frequencies."
 					],
 					"skills": ["solidworks", "cryostat sectioning", "matlab", "microscopy", "wet labs"],
-					"img": ["/images/timeline/urop1.png","/images/timeline/urop2.png","/images/timeline/urop1.png","/images/timeline/urop2.png"]
+					"img": [
+						"/images/timeline/urop1.png",
+						"/images/timeline/urop2.png",
+						"/images/timeline/urop1.png",
+						"/images/timeline/urop2.png"
+					]
 				},
 				{
 					"title": "Physiotherapy game (with Unity Game Engine)",
@@ -166,9 +171,7 @@
 	},
 	"components": {
 		"bloxorz": {
-			"title": [
-				"纯 CSS", "方块滚滚"
-			]
+			"title": ["纯 CSS", "方块滚滚"]
 		},
 		"connectfour": {
 			"title": "四子棋 :)",

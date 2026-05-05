@@ -3,7 +3,7 @@
 		"nav": {
 			"links": [
 				{ "src": "/", "text": "Back To Profile :)" },
-				{ "src": "/samplecomponents", "text": "Sample Components" },
+				{ "src": "/samplecomponents", "text": "Fun Components" },
 				{ "src": "/miniprojects", "text": "Mini Projects" }
 			],
 			"explore": "Explore other pages:",
@@ -34,7 +34,7 @@
 			"Feel free to explore the site!"
 		],
 		"info": [
-			{ "icon": "globe", "text": "Currently in Manchester UK" },
+			{ "icon": "globe", "text": "Currently based in Manchester UK" },
 			{ "icon": "github", "text": "Github Account", "url": "https://github.com/AnnieSzeto" },
 			{
 				"icon": "linkedin",
@@ -71,7 +71,7 @@
 			}
 		},
 		"samplecomponents": {
-			"title": "Sample Components",
+			"title": "Fun Components",
 			"summary": "This page contains interesting components that I've come across and tried to recreate, be it css only challenges or cool UI designs that i didn't get the chance to explore for work xD",
 			"view": "View on"
 		},
@@ -115,7 +115,8 @@
 				{
 					"title": "First interaction with programming",
 					"text": ["Conways game of life", "DNA encoding"],
-					"demo": "conways"
+					"demo": "conways",
+					"progs": ["python"]
 				},
 				{
 					"title": "UROP Research Project",
@@ -126,15 +127,27 @@
 						"The ultrasound signal used in this uses amplitude modulation with specific 1-2-1 pulse ratios that helps isolate the barrier's response signal by cancelling the returning echoes after reflecting from the surrounding tissue.",
 						"Experiments were conducted using mice with 1MHz and 300kHz ultrasound frequencies."
 					],
-					"skills": ["solidworks", "cryostat sectioning", "matlab", "microscopy", "wet labs"],
-					"img": ["/images/timeline/urop4.png","/images/timeline/urop1.png","/images/timeline/urop2.png","/images/timeline/urop3.png"]
+					"skills": ["cryostat sectioning", "microscopy", "wet labs"],
+					"progs": ["solidworks", "matlab"],
+					"img": [
+						"/images/timeline/urop4.png",
+						"/images/timeline/urop1.png",
+						"/images/timeline/urop2.png",
+						"/images/timeline/urop3.png"
+					]
 				},
 				{
 					"title": "Physiotherapy game (with Unity Game Engine)",
-					"text": ["Collaborated with nine other students and designed a 2D RPG with 3D minigames using Unity to encourage home physiotherapy"],
-					"skills": ["procreate", "unity"],
+					"text": [
+						"Collaborated with nine other students and designed a 2D RPG with 3D minigames using Unity to encourage home physiotherapy"
+					],
+					"progs": ["procreate", "unity", "c-sharp", "nuitrack", "firebase"],
 					"inlineimg": "/images/timeline/dapp2.gif",
-					"img": ["/images/timeline/dapp.png", "/images/timeline/dapp4.png","/images/timeline/dapp3.gif"]
+					"img": [
+						"/images/timeline/dapp.png",
+						"/images/timeline/dapp4.png",
+						"/images/timeline/dapp3.gif"
+					]
 				},
 				{
 					"title": "Thesis: MRI motion correction—Limitations of DISORDER",
@@ -143,7 +156,7 @@
 						"DISORDER (2020) is an algorithm that retrospectively corrects for rigid-body motion by [brief explanation of mechanism]. My thesis investigated its limitations when applied to bSSFP sequences, which [explain why bSSFP is relevant].",
 						"Key findings: [your conclusions]"
 					],
-					"skills": ["matlab"],
+					"progs": ["matlab"],
 					"img": ["/images/timeline/fyp4.png", "/images/timeline/fyp1.gif"]
 				},
 				{
@@ -160,14 +173,37 @@
 					"img": ["https://placehold.co/600x400/gray/white"]
 				},
 				{
-					"title": "Mini proejcts: Black friday data stream, flatmatch webapp",
+					"title": "Mini projcts: Black friday data stream, flatmatch webapp",
 					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
-					"img": ["https://placehold.co/600x400/gray/white"]
+					"video": ["/images/timeline/bf-data-stream.mov"],
+					"skills": ["Live data stream handling"],
+					"progs": ["html", "css", "ts", "react"]
+				},
+				{
+					"title": "Mini projcts: Flatmatch webapp",
+					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
+					"img": [
+						"/images/timeline/flatmatch.png",
+						"/images/timeline/flatmatch5.png",
+						"/images/timeline/flatmatch8.png",
+						"/images/timeline/flatmatch6.png",
+						"/images/timeline/flatmatch7.png",
+						"/images/timeline/flatmatch1.png",
+						"/images/timeline/flatmatch2.png",
+						"/images/timeline/flatmatch3.png",
+						"/images/timeline/flatmatch4.png"
+					],
+					"skills": ["Google Maps API"],
+					"progs": ["html", "css", "ts", "react", "java", "spring", "postgres"]
 				},
 				{
 					"title": "Graduate Software Engineer as Front End developer",
 					"date": "April 2025",
-					"img": ["https://placehold.co/600x400/gray/white"]
+					"progs": ["html", "css", "ts", "react", "nextjs", "astro"]
+				},
+				{
+					"title": "Software Engineer as Front End developer",
+					"date": "Jan 2026"
 				}
 			],
 			"end": "Now"
