@@ -273,6 +273,10 @@ h2 span:last-of-type {
 				left: -85%;
 				justify-content: end;
 			}
+
+			.timelineinlinepic{
+				align-self: start;
+			}
 		}
 		.timelinept:nth-of-type(odd).unseen {
 			opacity: 0;
@@ -299,6 +303,10 @@ h2 span:last-of-type {
 			.timelinepic {
 				right: -85%;
 				justify-content: start;
+			}
+
+			.timelineinlinepic{
+				align-self: end;
 			}
 		}
 		.timelinept:nth-of-type(even).unseen {

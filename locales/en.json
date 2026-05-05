@@ -127,13 +127,14 @@
 						"Experiments were conducted using mice with 1MHz and 300kHz ultrasound frequencies."
 					],
 					"skills": ["solidworks", "cryostat sectioning", "matlab", "microscopy", "wet labs"],
-					"img": ["/images/timeline/urop1.png","/images/timeline/urop2.png","/images/timeline/urop1.png","/images/timeline/urop2.png"]
+					"img": ["/images/timeline/urop4.png","/images/timeline/urop1.png","/images/timeline/urop2.png","/images/timeline/urop3.png"]
 				},
 				{
 					"title": "Physiotherapy game (with Unity Game Engine)",
-					"text": ["show sprites!! (gifs?)"],
+					"text": ["Collaborated with nine other students and designed a 2D RPG with 3D minigames using Unity to encourage home physiotherapy"],
 					"skills": ["procreate", "unity"],
-					"img": ["https://placehold.co/600x400/gray/white"]
+					"inlineimg": "/images/timeline/dapp2.gif",
+					"img": ["/images/timeline/dapp.png", "/images/timeline/dapp4.png","/images/timeline/dapp3.gif"]
 				},
 				{
 					"title": "Thesis: MRI motion correction—Limitations of DISORDER",
@@ -143,7 +144,7 @@
 						"Key findings: [your conclusions]"
 					],
 					"skills": ["matlab"],
-					"img": ["https://placehold.co/600x400/gray/white"]
+					"img": ["/images/timeline/fyp4.png", "/images/timeline/fyp1.gif"]
 				},
 				{
 					"title": "Graduate with MEng first in BioEngineering",

@@ -14,6 +14,7 @@ interface TimelinePoints {
 	date?: string;
 	demo?: string;
 	img?: string[];
+	inlineimg?: string;
 }
 
 const hkpicsRaw: {url:string;aspect:number}[] = lang.pages.timeline.start.imgs
@@ -95,10 +96,11 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts
 						{points.text?.map((line:string) => 
 							<span>{i18n(() => line)}</span>
 						)}
+						{points.inlineimg && <img class="timelineinlinepic object-cover sm:max-w-3/4 mt-5" src={points.inlineimg}/>}
 					</div>
 				</div>
 				{points.img && (points.img.length > 1
-					? <Carousel id="test" showPips={true} wrapperClass="timelinepic max-w-full w-[95%] self-end md:self-auto md:w-[40vw]">
+					? <Carousel id={points.img[0]} showPips={true} wrapperClass="timelinepic max-w-full w-[95%] self-end md:self-auto md:w-[40vw]">
 						{points.img.map((imgSrc)=>
 							<Picture client:load src={imgSrc} wrapperClass="snap-center min-w-full w-full px-[1px]"/>
 						)}
