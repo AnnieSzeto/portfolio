@@ -98,7 +98,7 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 			</div>
 			{
 				pointsInTime.map((points) => (
-					<li class="timelinept relative my-20 flex w-full flex-col gap-6 px-2 md:my-30 md:w-1/2 md:flex-row md:items-center lg:my-40">
+					<li class="timelinept relative my-20 flex w-full flex-col gap-6 px-2 md:my-30 md:w-1/2 md:flex-row md:items-center lg:my-40 2xl:my-50">
 						<div class="point-content flex gap-6">
 							<Icon icon="circle" class="timelinedot text-secondary mt-2 h-4 w-4 flex-shrink-0" />
 							<div class="flex flex-col gap-2">
@@ -133,7 +133,7 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 										{points.progs && (
 											<div class="flex gap-2">
 												{points.progs.map((prog) => (
-													<Icon icon={`prog-${prog}`} class="h-10 w-10" />
+													<Icon icon={`prog-${prog}`} class="text-text h-10 w-10" />
 												))}
 											</div>
 										)}

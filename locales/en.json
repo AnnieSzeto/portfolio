@@ -116,7 +116,7 @@
 					"title": "First interaction with programming",
 					"text": ["Conways game of life", "DNA encoding"],
 					"demo": "conways",
-					"progs": ["python"]
+					"progs": ["python", "java"]
 				},
 				{
 					"title": "UROP Research Project",
@@ -170,7 +170,7 @@
 					"title": "Joins THG Ingenuity as Accelerator - Graduate Software Engineer",
 					"date": "Fall 2024",
 					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
-					"img": ["https://placehold.co/600x400/gray/white"]
+					"progs": ["html", "css", "ts", "react", "astro", "tailwind"]
 				},
 				{
 					"title": "Mini projcts: Black friday data stream, flatmatch webapp",
@@ -194,16 +194,27 @@
 						"/images/timeline/flatmatch4.png"
 					],
 					"skills": ["Google Maps API"],
-					"progs": ["html", "css", "ts", "react", "java", "spring", "postgres"]
+					"progs": ["html", "css", "ts", "react", "java", "spring", "postgres", "tailwind"]
 				},
 				{
 					"title": "Graduate Software Engineer as Front End developer",
 					"date": "April 2025",
-					"progs": ["html", "css", "ts", "react", "nextjs", "astro"]
+					"progs": ["html", "css", "ts", "react", "nextjs", "astro", "tailwind", "gql"]
 				},
 				{
 					"title": "Software Engineer as Front End developer",
-					"date": "Jan 2026"
+					"date": "Jan 2026",
+					"progs": [
+						"html",
+						"ts",
+						"nextjs",
+						"lit",
+						"python",
+						"fastapi",
+						"fastify",
+						"react",
+						"terraform"
+					]
 				}
 			],
 			"end": "Now"
