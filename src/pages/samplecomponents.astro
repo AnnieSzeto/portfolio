@@ -6,9 +6,9 @@ const { i18n, lang } = Astro.locals;
 ---
 
 <Layout>
-	<div class="my-30 flex flex-col gap-5 mx-5 py-20 md:mx-40">
-			<h1 class="text-xl font-bold">{i18n(() => lang.pages.samplecomponents.title)}</h1>
-			<p>{i18n(() => lang.pages.samplecomponents.summary)}</p>
+	<div class="mx-5 my-30 flex flex-col gap-5 py-20 md:mx-40">
+		<h1 class="text-xl font-bold">{i18n(() => lang.pages.samplecomponents.title)}</h1>
+		<p>{i18n(() => lang.pages.samplecomponents.summary)}</p>
 	</div>
 	<section class="flex w-full flex-col">
 		<InfiniteScrolling />

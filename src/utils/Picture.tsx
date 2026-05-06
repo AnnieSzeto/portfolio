@@ -30,16 +30,12 @@ const Picture: React.FC<PictureProps> = ({
 	fetchpriority = 'auto',
 	...restProps
 }) => {
-	const sortedBreakpoints = [...additionalBreakPoints].sort((a, b) => b.breakpoint - a.breakpoint);
+	const sortedBreakpoints = [...additionalBreakPoints].sort((a, b) => a.breakpoint - b.breakpoint);
 
 	return (
 		<picture className={wrapperClass} {...restProps}>
 			{sortedBreakpoints.map((bp, i) => (
-				<source
-					key={i}
-					srcSet={bp.src}
-					media={`(max-width: ${bp.breakpoint}px)`}
-				/>
+				<source key={i} srcSet={bp.src} media={`(max-width: ${bp.breakpoint}px)`} />
 			))}
 			<img
 				src={src}

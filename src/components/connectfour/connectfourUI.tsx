@@ -14,7 +14,7 @@ import './connectfour.css';
 interface ConnectFourUIProps {
 	i18n: (callback: () => string, ...params: any[]) => string;
 	lang: any;
-  children?: React.ReactNode;
+	children?: React.ReactNode;
 }
 
 export const ConnectFourUI: React.FC<ConnectFourUIProps> = ({
@@ -182,7 +182,9 @@ export const ConnectFourUI: React.FC<ConnectFourUIProps> = ({
 					<span className="self-center text-center text-base sm:text-lg">
 						{i18n(() => lang.components.connectfour.p1)}
 					</span>
-					<span className="col-span-2 text-center text-3xl">{connect4score.player}</span>
+					<span suppressHydrationWarning className="col-span-2 text-center text-3xl">
+						{connect4score.player}
+					</span>
 				</p>
 				<p className="mx-4 self-center text-center text-2xl">Vs</p>
 
@@ -191,7 +193,9 @@ export const ConnectFourUI: React.FC<ConnectFourUIProps> = ({
 					<span className="self-center text-center text-base sm:text-lg">
 						{i18n(() => lang.components.connectfour.p2)}
 					</span>
-					<span className="col-span-2 text-center text-3xl">{connect4score.bot}</span>
+					<span suppressHydrationWarning className="col-span-2 text-center text-3xl">
+						{connect4score.bot}
+					</span>
 				</p>
 			</div>
 

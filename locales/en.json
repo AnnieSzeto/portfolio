@@ -103,9 +103,9 @@
 						"International A-Levels: Maths (A*), Further Maths (A*), Physics (A*), Chemistry (A)",
 						"IGCSEs: 11 subjects—8 at grade A* (Further Pure Mathematics, Mathematics, Biology, Chemistry, Physics, Geography, Religious Studies, Chinese); English Literature & Language (9), Fine Arts (8) under the updated 9-1 grading."
 					],
-					"img": ["/images/timeline/harrow-4.JPG"]
+					"img": ["/images/timeline/harrow-4.JPG", "/images/timeline/harrow-3.JPG"]
 				},
-				{ "title": "LONDON" },
+				{ "title": "LONDON", "subtitle": "United Kingdom" },
 				{
 					"title": "University: Imperial College London",
 					"date": "Fall 2020",
@@ -114,20 +114,30 @@
 				},
 				{
 					"title": "First contact with programming",
-					"text": ["Conways game of life", "DNA encoding"],
+					"text": [
+						"first introduced to coding here, where i (rephrase: fell in love)",
+						"coursework using matlab",
+						"fluid mechanics: modelling blood velocity profile using Power law and Casson models, )",
+						"solid mechanics: reconstructing 3D positions of optical mocap (motion capture) tracking system ",
+						"Conways game of life",
+						"simple DNA encoding with python",
+						"tic tac toe",
+						"p much the 101 basics and i found it real fun",
+						"background with puzzle games, programming is basically problem solving?"
+					],
 					"demo": "conways",
 					"progs": ["python", "java", "matlab", "html"]
 				},
 				{
 					"title": "UROP Research Project",
-					"date": "Summer 2022",
+					"subtitle": "Undergraduate Research Opportunities Programme",
 					"text": [
-						"Participated in an Undergraduate Research Opportunity Project assisting postgraduates researching ultrasound-mediated drug delivery to the brain.",
+						"Participated in a UROP Project assisting postgraduates researching ultrasound-mediated drug delivery to the brain.",
 						"The blood-brain barrier normally prevents most drugs from entering brain tissue. The technique used focuses ultrasound bursts towards the targeted area of the blood brain barrier, causing the barrier to vibrate and flex, creating gaps between the cells large enough for the injected drugs to pass through it.",
 						"The ultrasound signal used in this uses amplitude modulation with specific 1-2-1 pulse ratios that helps isolate the barrier's response signal by cancelling the returning echoes after reflecting from the surrounding tissue.",
 						"Experiments were conducted using mice with 1MHz and 300kHz ultrasound frequencies."
 					],
-					"skills": ["cryostat sectioning", "microscopy", "wet labs"],
+					"skills": ["Cryostat Sectioning", "Microscopy", "Wet Labs"],
 					"progs": ["solidworks", "matlab"],
 					"img": [
 						"/images/timeline/urop4.png",
@@ -137,9 +147,20 @@
 					]
 				},
 				{
+					"title": "Ant scale?? do i even want this here"
+				},
+				{
 					"title": "Physiotherapy game (with Unity Game Engine)",
 					"text": [
-						"Collaborated with nine other students and designed a 2D RPG with 3D minigames using Unity to encourage home physiotherapy"
+						"Collaborated with nine other students and designed a 2D RPG with 3D minigames using Unity to encourage home physiotherapy",
+						"Used infrared camera paired with Nuitrack SDK to track user movements",
+						"",
+						"Patients suffering long-term disabilities are prone to disinterest in completing home-based physiotherapy due to its monotonous nature, despite it being a vital supplement to in-clinic sessions. A survey conducted revealed that only 27% of youths regularly completed their prescribed home-based therapy. Our aim was thus to create an exergaming solution to incentivise home-based therapy, while simultaneously collecting and processing movement data that may aid in tracking patients’ progress",
+						"",
+						"Evaluating existing game engines, motion capture models and demographic preferences, we selected Unity as a platform to create an RPG-based game, Worm Up, that included exercise-based minigames and utilised the Nuitrack SDK and 3D camera Astra S for skeletal tracking.",
+						"Features, including animal avatars and familiar UK landmarks in gameplay, make it suitable for children, while maintaining interest in the storyline.",
+						"Measures of the player’s progress, such as character level, in-game location, and avatar, as well as physiotherapeutic data are logged automatically into a Google Firebase database at the end of each session.",
+						"Data is exported from Firebase at fixed intervals by the application Flatly, after which it is automatically processed and uploaded for the physiotherapist to log in and access on our Wix website."
 					],
 					"progs": ["procreate", "unity", "c-sharp", "nuitrack", "firebase"],
 					"inlineimg": "/images/timeline/dapp2.gif",
@@ -154,8 +175,12 @@
 					"text": [
 						"MRI provides detailed 3D images without radiation, but scans take minutes—making patient motion a significant challenge. Even small movements cause blurring and artifacts.",
 						"DISORDER (2020) is an algorithm that retrospectively corrects for rigid-body motion by [brief explanation of mechanism]. My thesis investigated its limitations when applied to bSSFP sequences, which [explain why bSSFP is relevant].",
-						"Key findings: [your conclusions]"
+						"",
+						"MRI is a non-invasive imaging technology mainly used in medicine that allows detailed insight into the composition of tissue.",
+						"MRI imaging has always been sensitive to subject motion, primarily due to the long period required for MRI acquisition. Many motion correction methods have been produced in the last few decades, such as DISORDER (Distributed and Incoherent Sample Orders for Reconstruction Deblurring using Encoding Redundancy), introduced in 2020.",
+						"This project aims to optimise using the DISORDER framework in tandem with the bSSFP pulse sequence for MRI imaging to correct for rigid body motion."
 					],
+					"skills": ["Fourier Space", "Medical Imaging", "MRI", "Motion Correction"],
 					"progs": ["matlab", "latex"],
 					"img": ["/images/timeline/fyp4.png", "/images/timeline/fyp1.gif"]
 				},
@@ -165,22 +190,30 @@
 					"date": "Fall 2024",
 					"img": ["/images/timeline/grad-2.JPG"]
 				},
-				{ "title": "MANCHESTER" },
+				{ "title": "MANCHESTER", "subtitle": "United Kingdom" },
 				{
 					"title": "Joins THG Ingenuity as Accelerator - Graduate Software Engineer",
 					"date": "Fall 2024",
 					"progs": ["html", "css", "ts", "react", "astro", "tailwind", "python", "java", "spring"]
 				},
 				{
-					"title": "Mini projcts: Black friday data stream, flatmatch webapp",
-					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
+					"title": "Black Friday Live Dashboard",
+					"text": [
+						"Collaborated with two others to create a webapp for both mobile and desktop browsers that would display live data stream from purchases around the world"
+					],
 					"video": ["/bf-data-stream.mp4"],
 					"skills": ["Live data stream handling"],
 					"progs": ["html", "css", "ts", "react"]
 				},
 				{
-					"title": "Mini projcts: Flatmatch webapp",
-					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
+					"title": "Mini project: Flatmatch Webapp",
+					"text": [
+						"Created a fullstack webapp with three others",
+						"app has live chat feature using (??)",
+						"uses Google maps API as well as places for search and location",
+						"has login authentication using encoded(?) password and cookies",
+						"webscraped from rightmove(?)"
+					],
 					"img": [
 						"/images/timeline/flatmatch.png",
 						"/images/timeline/flatmatch5.png",
@@ -196,13 +229,25 @@
 					"progs": ["html", "css", "ts", "react", "java", "spring", "postgres", "tailwind"]
 				},
 				{
-					"title": "Graduate Software Engineer as Front End developer",
+					"title": "Graduate Software Engineer as Front End developer at THG Ingenuity",
 					"date": "April 2025",
+					"text": [
+						"E-Commerce website ???mono? repo?? with nextjs",
+						"kubernetes and argo control?",
+						"fastly cdn",
+						"migration to Astro proj",
+						"graphql backend api calls",
+						"example features??? gift wrapping???revieve?3rd party integrations like hullabalook?"
+					],
 					"progs": ["html", "css", "ts", "react", "nextjs", "astro", "tailwind", "gql"]
 				},
 				{
-					"title": "Software Engineer as Front End developer",
-					"date": "Jan 2026",
+					"title": "Software Engineer at THG Ingenuity",
+					"date": "Feb 2026",
+					"text": [
+						"Dive into AI with building new ai shopping assistant",
+						"using looker to build user audience? (not even me tho)"
+					],
 					"progs": [
 						"html",
 						"ts",
@@ -212,11 +257,17 @@
 						"fastapi",
 						"fastify",
 						"react",
-						"terraform"
+						"terraform",
+						"looker"
 					]
 				}
 			],
-			"end": "Now"
+			"end": {
+				"text": "Now",
+				"imglg": "/images/timeline/travel-lg.jpg",
+				"imgmd": "",
+				"imgsm": "/images/timeline/travel-sm.jpg"
+			}
 		}
 	},
 	"components": {

@@ -9,23 +9,23 @@ const links: { src: string; text: string }[] = lang.header.nav.links || [];
 <header id="header" class="z-99">
 	<div
 		id="fixed-header"
-		class="header-transition bg-main shadow-lighter2 fixed z-50 flex h-10 w-full items-center justify-between px-1 shadow-sm sm:px-5 md:h-11 md:px-10"
+		class="header-transition bg-main shadow-lighter fixed z-50 flex h-10 w-full items-center justify-between px-1 shadow-sm sm:px-5 md:h-11 md:px-10"
 	>
 		<button
 			id="hambaga"
-			class="header-link group flex h-full cursor-pointer items-center md:pl-[10px]"
+			class="header-link group flex h-full cursor-pointer items-center sm:pl-2 md:pl-[10px]"
 		>
-		<span class="hidden sm:block uppercase">Menu</span>
-		<div class="flex h-full w-10 flex-col justify-around p-2 md:w-11 md:p-[10px]">
-			<div class="bg-text h-[2px] w-full rounded"></div>
-			<div
-				class="bg-text h-[2px] w-3/4 rounded duration-300 group-hover:w-full group-active:w-full"
-			>
-			</div>
-			<div
-				class="bg-text h-[2px] w-1/2 rounded duration-300 group-hover:w-full group-active:w-full"
-			>
-			</div>
+			<span class="hidden uppercase sm:block">Menu</span>
+			<div class="flex h-full w-10 flex-col justify-around p-2 md:w-11 md:p-[10px]">
+				<div class="bg-text h-[2px] w-full rounded"></div>
+				<div
+					class="bg-text h-[2px] w-3/4 rounded duration-300 group-hover:w-full group-active:w-full"
+				>
+				</div>
+				<div
+					class="bg-text h-[2px] w-1/2 rounded duration-300 group-hover:w-full group-active:w-full"
+				>
+				</div>
 			</div>
 		</button>
 		<LangSwitcher client:load i18n={i18n} , lang={lang} currentLangugage={currentLang} />
@@ -33,7 +33,7 @@ const links: { src: string; text: string }[] = lang.header.nav.links || [];
 
 	<ul
 		id="menuu"
-		class="from-main fixed top-0 left-0 z-49 flex w-full translate-y-[-150%] flex-col bg-linear-to-b to-transparent pt-15 pb-20 duration-500 sm:w-100"
+		class="from-main fixed top-0 left-0 z-49 flex w-full translate-y-[-150%] flex-col gap-2 bg-linear-to-b to-transparent px-4 pt-15 pb-20 duration-500 sm:w-100"
 	>
 		{
 			links.map((link, index) => (
@@ -41,11 +41,11 @@ const links: { src: string; text: string }[] = lang.header.nav.links || [];
 					style={{ transitionDelay: `${100 + (index + 1) * 100}ms` }}
 					class="menu-items left-0 translate-x-[-100%] cursor-pointer list-none duration-400"
 				>
-					<div class="group px-10 py-1 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px]">
-						<a class="text-shadow-shade group-hover:text-shadow-md" href={link.src}>
+					<a href={link.src}>
+						<div class="group bg-main-clear hover:bg-main-opaque active:bg-main-opaque rounded-tl-xl rounded-tr-sm rounded-br-xl rounded-bl-sm px-10 py-2 duration-300 hover:translate-x-[10px] hover:translate-y-[-5px] active:translate-x-[10px] active:translate-y-[-5px]">
 							{i18n(() => link.text)}
-						</a>
-					</div>
+						</div>
+					</a>
 				</li>
 			))
 		}

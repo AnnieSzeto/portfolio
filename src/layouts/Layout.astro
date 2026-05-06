@@ -7,7 +7,13 @@ import Header from './Header.astro';
 import Theme from './Theme';
 import '../styles/global.css';
 
+interface Props {
+	wrapperClass?: string;
+}
+
 const { wrapperClass } = Astro.props;
+console.log('whyyy?;', wrapperClass);
+
 const { i18n, lang, currentLang } = Astro.locals;
 
 const links: { src: string; text: string }[] = lang.header.nav.links || [];
@@ -43,14 +49,14 @@ const links: { src: string; text: string }[] = lang.header.nav.links || [];
 			}
 		</script>
 	</head>
-	<body>
+	<body class="flex min-h-[100vh] flex-col">
 		<Header title="Home" />
 		<Modal />
-		<main class="pt-10">
+		<main class="relative flex flex-1 items-stretch">
 			<div id="background" class="bg-background fixed top-0 left-0 z-[-1] h-full w-full scale-125">
 				<img class="h-full w-full blur-2xl" src={background.src} alt="" fetchpriority="high" />
 			</div>
-			<div class={`${wrapperClass ? wrapperClass : ''} h-full w-full`}>
+			<div class={`${wrapperClass ? wrapperClass : ''} w-full`}>
 				<slot />
 			</div>
 		</main>

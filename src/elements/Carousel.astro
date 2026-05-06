@@ -25,7 +25,7 @@ const {
 		<button
 			id={`carousel-prev-${id}`}
 			type="button"
-			class="from-faded-translucent absolute left-0 h-full cursor-pointer bg-linear-to-r to-transparent hover:opacity-100 sm:w-15 sm:opacity-0"
+			class="from-faded-translucent absolute left-0 h-full cursor-pointer bg-linear-to-r to-transparent opacity-50 hover:opacity-100 active:opacity-100 sm:w-15 sm:opacity-0"
 			aria-label={prevButtonAriaLabel}
 		>
 			<Icon icon="caret-left" class="pointer-events-none mr-3 inline h-6 w-6 stroke-2 text-white" />
@@ -37,7 +37,7 @@ const {
 		<button
 			id={`carousel-next-${id}`}
 			type="button"
-			class="from-faded-translucent absolute right-0 h-full cursor-pointer bg-linear-to-l to-transparent hover:opacity-100 sm:w-15 sm:opacity-0"
+			class="from-faded-translucent absolute right-0 h-full cursor-pointer bg-linear-to-l to-transparent opacity-50 hover:opacity-100 active:opacity-100 sm:w-15 sm:opacity-0"
 			aria-label={nextButtonAriaLabel}
 		>
 			<Icon

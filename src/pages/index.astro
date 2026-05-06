@@ -34,7 +34,7 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 
 <Layout>
 	<article
-		class="relative mx-auto flex h-[90vh] w-full max-w-150 flex-col justify-center gap-10 px-3 sm:px-5"
+		class="relative mx-auto flex h-[94vh] w-full max-w-150 flex-col justify-center gap-10 px-3 sm:px-5"
 	>
 		<div class="flex flex-col gap-2">
 			<h1 class="mt-3 w-fit text-3xl">{i18n(() => lang.home.title)}</h1>
@@ -74,7 +74,7 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 		<div class="flex w-full flex-col gap-10">
 			<div class="hkpics-container relative flex h-60 w-full md:h-90 xl:h-110">
 				{
-					hkpics.map((pic, index) => (
+					hkpics.map((pic) => (
 						<Picture
 							src={pic.url}
 							wrapperClass="hkpics h-full"
@@ -98,10 +98,10 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 			</div>
 			{
 				pointsInTime.map((points) => (
-					<li class="timelinept relative my-20 flex w-full flex-col gap-6 px-2 md:my-30 md:w-1/2 md:flex-row md:items-center lg:my-40 2xl:my-50">
+					<li class="timelinept relative my-20 flex w-full flex-col gap-6 pr-6 pl-2 md:my-30 md:w-1/2 md:flex-row md:items-center md:px-6 lg:my-40 2xl:my-50">
 						<div class="point-content flex gap-6">
 							<Icon icon="circle" class="timelinedot text-secondary mt-2 h-4 w-4 flex-shrink-0" />
-							<div class="flex flex-col gap-2">
+							<div class="flex flex-col gap-2 2xl:max-w-200">
 								<h2 class="text-xl font-bold">
 									{points.date && i18n(() => points.date!)} {i18n(() => points.title)}
 								</h2>
@@ -111,29 +111,29 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 									</h3>
 								)}
 								{points.text?.map((line: string) => (
-									<span>{i18n(() => line)}</span>
+									<span class="text-justify">{i18n(() => line)}</span>
 								))}
 								{points.inlineimg && (
 									<img
-										class="timelineinlinepic mt-5 object-cover sm:max-w-3/4"
+										class="timelineinlinepic mx-auto mt-5 object-cover lg:max-w-3/4"
 										src={points.inlineimg}
 									/>
 								)}
 								{(points.skills || points.progs) && (
 									<div class="timelineskills my-4 flex flex-col gap-2">
 										{points.skills && (
-											<div class="flex gap-2">
+											<div class="flex flex-wrap gap-2">
 												{points.skills.map((skill) => (
-													<span class="text-secondary rounded-full border-2 px-3 py-1 text-sm">
+													<span class="text-secondary bg-secondary-clear rounded-full border-2 px-3 py-1 text-sm">
 														{skill}
 													</span>
 												))}
 											</div>
 										)}
 										{points.progs && (
-											<div class="flex gap-2">
+											<div class="flex flex-wrap gap-2">
 												{points.progs.map((prog) => (
-													<Icon icon={`prog-${prog}`} class="text-text h-10 w-10" />
+													<Icon icon={`prog-${prog}`} class="text-text h-8 sm:h-10" />
 												))}
 											</div>
 										)}
@@ -164,7 +164,7 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 										<Picture
 											client:load
 											src={imgSrc}
-											wrapperClass="snap-center min-w-full w-full px-[1px]"
+											wrapperClass="snap-center min-w-full w-full px-[1px] flex justify-center"
 										/>
 									))}
 								</Carousel>
@@ -195,7 +195,7 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 					<div class="bg-secondary mt-[-3px] h-2 w-[5px]"></div>
 				</div>
 				<h2 class="text-xl font-bold">
-					{i18n(() => lang.pages.timeline.end)}
+					{i18n(() => lang.pages.timeline.end.text)}
 					{
 						new Date()
 							.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
@@ -205,8 +205,15 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 			</div>
 			<Picture
 				client:load
-				src="https://placehold.co/800x400/gray/white"
-				wrapperClass="max-h-120 w-full max-w-240 mx-auto"
+				src={lang.pages.timeline.end.imglg
+					? lang.pages.timeline.end.imglg
+					: 'https://placehold.co/800x500/gray/white'}
+				wrapperClass="w-full max-w-240 mx-auto"
+				additionalBreakPoints={[
+					{ breakpoint: 1024, src: lang.pages.timeline.end.imglg },
+					{ breakpoint: 768, src: lang.pages.timeline.end.imgmd },
+					{ breakpoint: 640, src: lang.pages.timeline.end.imgsm }
+				]}
 				imgClasses="w-full h-full"
 			/>
 		</div>

@@ -19,7 +19,7 @@ const LanguageSettingsModal: React.FC<LanguageSettingsModalProps> = ({ data }) =
 	return (
 		<div
 			id="settings-modal-content"
-			className="flex min-h-60 cursor-auto flex-col items-center justify-center gap-6 px-6 py-10 md:w-100 md:px-12"
+			className="flex min-h-60 cursor-auto flex-col items-center justify-center gap-6 px-10 py-10 md:w-100 md:px-12"
 			role="dialog"
 			aria-modal={true}
 		>
