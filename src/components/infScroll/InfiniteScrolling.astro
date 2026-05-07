@@ -8,16 +8,18 @@ import './InfiniteScrolling.css';
 const { i18n, lang } = Astro.locals;
 ---
 
-<div id="inf-scroll-base" class="relative pt-20 pb-40 gap-6 overflow-hidden flex w-full flex-col">
+<div id="inf-scroll-base" class="relative flex w-full flex-col gap-6 overflow-hidden pt-20 pb-40">
 	<div
-		class="bg-neutral shadow-shadow mx-auto flex flex-col sm:flex-row w-full max-w-250 min-w-80 sm:gap-8 justify-around rounded-md p-5 px-10 shadow-lg z-[2]"
+		class="bg-neutral shadow-shadow z-[2] mx-auto flex w-full max-w-250 min-w-80 flex-col justify-around rounded-md p-5 px-10 shadow-lg sm:flex-row sm:gap-8"
 	>
 		<Checkbox displayName={i18n(() => lang.components.infscroll.settings.overflow)} id="overflow" />
-		<div class="inf-s-speed flex w-full sm:w-3/5 items-center p-2">
+		<div class="inf-s-speed flex w-full items-center p-2 sm:w-3/5">
 			<label for="speed">{i18n(() => lang.components.infscroll.settings.speed)}</label>
-			{Array.from({length: 20}).map((_,i)=>
-				<input type="radio" name="speed" id={`speed-${i+1}`} checked={i === 10}/>
-			)}
+			{
+				Array.from({ length: 20 }).map((_, i) => (
+					<input type="radio" name="speed" id={`speed-${i + 1}`} checked={i === 10} />
+				))
+			}
 		</div>
 	</div>
 	<article
@@ -32,26 +34,31 @@ const { i18n, lang } = Astro.locals;
 			<ul
 				class="inf-scroll-grid relative mt-[-5rem] grid w-full grid-flow-col grid-rows-[1fr_1fr_1fr_1fr_1fr] gap-[2rem_3rem] px-8"
 			>
-				{lang.components.infscroll.items.map(
-					(item: { icon: string; text: string; imgUrl: string }, index: number) => (
-						<InfiniteScrollingItem
-							icon={item.icon}
-							text={item.text}
-							imgUrl={item.imgUrl}
-							index={index}
-						/>
+				{
+					lang.components.infscroll.items.map(
+						(item: { icon: string; text: string; imgUrl: string }, index: number) => (
+							<InfiniteScrollingItem
+								icon={item.icon}
+								text={item.text}
+								imgUrl={item.imgUrl}
+								index={index}
+							/>
+						)
 					)
-				)}
+				}
 			</ul>
 		</div>
 	</article>
 	<div
 		class="bg-neutral shadow-shadow mx-auto flex w-full max-w-250 min-w-80 flex-col justify-around rounded-md p-5 px-10 shadow-lg"
 	>
-		{lang.components.infscroll.refs.map((ref: { text: string; url: string }) => (
-			<a class="hover:text-secondary underline flex gap-1" href={ref.url}>
-				{i18n(() => ref.text)}<Icon icon="open" class="h-5 w-5"/>
-			</a>
-		))}
+		{
+			lang.components.infscroll.refs.map((ref: { text: string; url: string }) => (
+				<a class="hover:text-secondary flex gap-1 underline" href={ref.url}>
+					{i18n(() => ref.text)}
+					<Icon icon="open" class="h-5 w-5" />
+				</a>
+			))
+		}
 	</div>
 </div>

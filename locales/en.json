@@ -367,41 +367,73 @@
 			}
 		},
 		"infscroll": {
-			"title": ["Infinite", "Scrolling"],
+			"title": ["CSS Only", "Infinite Scrolling"],
 			"settings": {
 				"speed": "Speed",
 				"overflow": "Overflow"
 			},
 			"items": [
-				{ "icon": "sailboat", "text": "one", "imgUrl": "" },
-				{ "icon": "gecko", "text": "two", "imgUrl": "" },
-				{ "icon": "burger", "text": "three", "imgUrl": "" },
-				{ "icon": "cat", "text": "four", "imgUrl": "" },
-				{ "icon": "hotpot", "text": "five", "imgUrl": "" },
-				{ "icon": "coconut-drink", "text": "six!", "imgUrl": "" },
+				{ "icon": "sailboat", "text": "boat", "imgUrl": "" },
+				{ "icon": "gecko", "text": "Lizard Lizard Lizard", "imgUrl": "" },
+				{ "icon": "burger", "text": "B O R G O R", "imgUrl": "" },
+				{ "icon": "cat", "text": "cat", "imgUrl": "" },
+				{ "icon": "hotpot", "text": "hotpot", "imgUrl": "" },
+				{ "icon": "coconut-drink", "text": "cocomilk", "imgUrl": "" },
 				{
 					"icon": "egg",
 					"text": "Egg",
 					"imgUrl": "https://t4.ftcdn.net/jpg/15/80/14/51/360_F_1580145164_8ah9QTcr7ey5YrODzjb5cIv9tSCYUaBf.jpg"
 				},
-				{ "icon": "sushi", "text": "eight", "imgUrl": "" },
-				{ "icon": "pizza", "text": "nine", "imgUrl": "" },
-				{ "icon": "food-truck", "text": "ten", "imgUrl": "" },
-				{ "icon": "food-chain", "text": "eleven", "imgUrl": "" },
-				{ "icon": "grain", "text": "twelve", "imgUrl": "" },
-				{ "icon": "food-cart", "text": "thirteen", "imgUrl": "" },
+				{ "icon": "sushi", "text": "sushi :D", "imgUrl": "" },
+				{ "icon": "pizza", "text": "pizza!", "imgUrl": "" },
+				{ "icon": "food-truck", "text": "food truck!", "imgUrl": "" },
+				{ "icon": "food-chain", "text": "food chain :(", "imgUrl": "" },
+				{ "icon": "grain", "text": "wheat", "imgUrl": "" },
+				{ "icon": "food-cart", "text": "food cart", "imgUrl": "" },
 				{
 					"icon": "dumpling",
 					"text": "Potstickers",
 					"imgUrl": "https://png.pngtree.com/thumb_back/fw800/background/20251117/pngtree-delicious-pan-fried-dumplings-served-on-a-white-plate-with-soy-image_20390057.webp"
 				},
-				{ "icon": "meteor", "text": "fifteen", "imgUrl": "" }
+				{ "icon": "meteor", "text": "eotw", "imgUrl": "" }
 			],
 			"refs": [
 				{ "text": "View on Codepen", "url": "https://codepen.io/AnnieSzeto/pen/yyJZzQO" },
 				{
 					"text": "Inspiration: jh3y's infinite scroll",
 					"url": "https://codepen.io/jh3y/pen/RwdPvvz"
+				}
+			]
+		},
+		"proxglow": {
+			"title": ["Proximity", "Glow"],
+			"hint": "move your cursor near a card",
+			"hintMobile": "tilt your phone to roll the glow around",
+			"enableTilt": "Enable tilt",
+			"cards": [
+				{
+					"icon": "meteor",
+					"badge": "Pointer tracking",
+					"title": "Wherever you go,\nit follows",
+					"learnMore": "Learn more"
+				},
+				{
+					"icon": "gecko",
+					"badge": "hoppers",
+					"title": "Lizard Lizard Lizard",
+					"learnMore": "Learn more"
+				},
+				{
+					"icon": "globe",
+					"badge": "Conic gradients",
+					"title": "Lit edges,\nfrom one source",
+					"learnMore": "Learn more"
+				}
+			],
+			"refs": [
+				{
+					"text": "Inspiration: jh3y's proximity glow",
+					"url": "https://codepen.io/jh3y/pen/QWYPaax"
 				}
 			]
 		},

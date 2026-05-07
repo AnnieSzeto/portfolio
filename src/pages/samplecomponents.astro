@@ -1,4 +1,5 @@
 ---
+import ProximityGlow from '@components/proximityglow/ProximityGlow.astro';
 import InfiniteScrolling from '../components/infScroll/InfiniteScrolling.astro';
 import Layout from '../layouts/Layout.astro';
 
@@ -12,5 +13,8 @@ const { i18n, lang } = Astro.locals;
 	</div>
 	<section class="flex w-full flex-col">
 		<InfiniteScrolling />
+	</section>
+	<section class="flex w-full flex-col">
+		<ProximityGlow />
 	</section>
 </Layout>

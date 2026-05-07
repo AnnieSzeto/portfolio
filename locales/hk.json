@@ -384,6 +384,35 @@
 				}
 			]
 		},
+		"proxglow": {
+			"title": ["近距離", "發光"],
+			"hint": "將個cursor移到卡片附近",
+			"hintMobile": "傾斜部電話，個光就會跟住郁",
+			"enableTilt": "開啟傾斜感應",
+			"cards": [
+				{
+					"icon": "meteor",
+					"badge": "追蹤cursor",
+					"title": "你去邊\n佢都跟住你",
+					"learnMore": "了解更多"
+				},
+				{
+					"icon": "circle",
+					"badge": "感應距離",
+					"title": "行近啲\n就會着燈",
+					"learnMore": "了解更多"
+				},
+				{
+					"icon": "globe",
+					"badge": "圓錐漸變",
+					"title": "邊緣會光\n一個光源照住",
+					"learnMore": "了解更多"
+				}
+			],
+			"refs": [
+				{ "text": "靈感嚟自：jh3y 嘅 proximity glow", "url": "https://codepen.io/jh3y/pen/QWYPaax" }
+			]
+		},
 		"wordle": {
 			"title": "Mini-Wordle :D",
 			"reset": "重設詞語",

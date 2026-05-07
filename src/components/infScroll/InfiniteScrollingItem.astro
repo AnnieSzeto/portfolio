@@ -17,16 +17,19 @@ const { icon, text, imgUrl, index } = Astro.props as InfScrollItemProps;
 	>
 		{
 			imgUrl && (
-				<Picture src={imgUrl} wrapperClass="absolute w-full h-full" imgClasses="w-full h-full" crop={true}/>
+				<Picture
+					src={imgUrl}
+					wrapperClass="absolute w-full h-full"
+					imgClasses="w-full h-full"
+					crop={true}
+				/>
 			)
 		}
 		<div class="inf-scroll-item-icon text-blue z-2 w-6 px-4">
 			<Icon icon={icon} class="svgglow h-7 w-7" id={icon} title={text} />
 		</div>
-		<div
-			class="text-blue inf-scroll-item-text z-2 flex-1 text-center text-xl font-bold uppercase"
-		>
-			{index}: {text}
+		<div class="text-blue inf-scroll-item-text z-2 flex-1 text-center text-xl font-bold uppercase">
+			{text}
 		</div>
 	</a>
 </li>

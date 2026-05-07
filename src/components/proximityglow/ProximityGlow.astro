@@ -1,0 +1,161 @@
+---
+import Icon from '@utils/Icon.astro';
+import './ProximityGlow.css';
+
+const { i18n, lang } = Astro.locals;
+
+type Card = { icon: string; badge: string; title: string; learnMore: string };
+---
+
+<div id="prox-glow" class="relative flex w-full flex-col gap-6 overflow-hidden pt-20 pb-40">
+	<article
+		class="bg-neutral shadow-shadow mx-auto w-full max-w-250 min-w-80 overflow-visible rounded-md p-10 shadow-lg md:p-20 lg:p-30 lg:pt-20"
+	>
+		<div class="mb-6">
+			<h2 class="flex gap-1 text-4xl">
+				{lang.components.proxglow.title.map((t: string) => <span>{i18n(() => t)}</span>)}
+			</h2>
+			<p class="text-secondary mt-2 text-sm pg-hint-desktop">
+				{i18n(() => lang.components.proxglow.hint)}
+			</p>
+			<p class="text-secondary mt-2 text-sm pg-hint-mobile">
+				{i18n(() => lang.components.proxglow.hintMobile)}
+			</p>
+			<button
+				type="button"
+				class="pg-tilt-btn border-secondary text-secondary hover:bg-secondary hover:text-neutral mt-3 hidden cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors"
+			>
+				{i18n(() => lang.components.proxglow.enableTilt)}
+			</button>
+		</div>
+		<div class="pg-grid grid touch-none grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-8">
+			{
+				lang.components.proxglow.cards.map((card: Card) => (
+					<div class="pg-card text-text bg-neutral-opposite shadow-shadow relative flex aspect-[370/400] flex-col gap-2 rounded-xl p-7 shadow-lg">
+						<div class="pg-glows" />
+						<div class="text-blue relative z-1 flex flex-1 items-center justify-start">
+							<Icon icon={card.icon} class="pg-icon h-10 w-10" id={card.icon} title={card.badge} />
+						</div>
+						<span class="border-faded-transparent text-text bg-neutral z-1 self-start rounded-full border px-3 py-1.5 text-xs font-medium">
+							{i18n(() => card.badge)}
+						</span>
+						<h3 class="text-text z-1 m-0 pt-2 text-2xl leading-tight font-normal whitespace-pre-line">
+							{i18n(() => card.title)}
+						</h3>
+					</div>
+				))
+			}
+		</div>
+	</article>
+	<div
+		class="bg-neutral shadow-shadow mx-auto flex w-full max-w-250 min-w-80 flex-col justify-around rounded-md p-5 px-10 shadow-lg"
+	>
+		{
+			lang.components.proxglow.refs.map((ref: { text: string; url: string }) => (
+				<a class="hover:text-secondary flex gap-1 underline" href={ref.url}>
+					{i18n(() => ref.text)}
+					<Icon icon="open" class="h-5 w-5" />
+				</a>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	const PROXIMITY = 300;
+	const IDLE_DELAY = 600;
+	const TILT_RANGE = 25;
+	const SMOOTHING = 0.18;
+
+	const root = document.querySelector<HTMLElement>('#prox-glow');
+	const grid = document.querySelector<HTMLElement>('#prox-glow .pg-grid');
+	const cards = document.querySelectorAll<HTMLElement>('#prox-glow .pg-card');
+	const tiltBtn = document.querySelector<HTMLButtonElement>('#prox-glow .pg-tilt-btn');
+
+	let idleTimer: ReturnType<typeof setTimeout> | null = null;
+
+	const update = (x: number, y: number) => {
+		let maxActive = 0;
+
+		for (const card of cards) {
+			const b = card.getBoundingClientRect();
+			const dx = Math.max(b.left - x, 0, x - b.right);
+			const dy = Math.max(b.top - y, 0, y - b.bottom);
+			const dist = Math.hypot(dx, dy);
+			const active = Math.max(0, Math.min(1, (PROXIMITY - dist) / PROXIMITY));
+
+			if (active > 0) {
+				card.style.setProperty('--active', String(active));
+				const cx = b.left + b.width * 0.5;
+				const cy = b.top + b.height * 0.5;
+				let angle = (Math.atan2(y - cy, x - cx) * 180) / Math.PI;
+				if (angle < 0) angle += 360;
+				card.style.setProperty('--start', String(angle + 90));
+			} else {
+				card.style.removeProperty('--active');
+				card.style.removeProperty('--start');
+			}
+			if (active > maxActive) maxActive = active;
+		}
+
+		root?.removeAttribute('data-idle');
+		if (idleTimer) clearTimeout(idleTimer);
+		if (maxActive < 0.05) {
+			idleTimer = setTimeout(() => root?.setAttribute('data-idle', 'true'), IDLE_DELAY);
+		}
+	};
+
+	document.body.addEventListener('pointermove', (e) => update(e.x, e.y));
+
+	idleTimer = setTimeout(() => root?.setAttribute('data-idle', 'true'), IDLE_DELAY);
+
+	// --- mobile tilt ---
+	let smoothX = 0;
+	let smoothY = 0;
+	let tiltActive = false;
+
+	const onOrientation = (e: DeviceOrientationEvent) => {
+		if (!grid) return;
+		const gamma = e.gamma ?? 0; // left-right tilt (-90..90)
+		const beta = e.beta ?? 0; // front-back tilt (-180..180)
+
+		const nx = Math.max(-1, Math.min(1, gamma / TILT_RANGE));
+		const ny = Math.max(-1, Math.min(1, (beta - 45) / TILT_RANGE));
+
+		smoothX = smoothX * (1 - SMOOTHING) + nx * SMOOTHING;
+		smoothY = smoothY * (1 - SMOOTHING) + ny * SMOOTHING;
+
+		const b = grid.getBoundingClientRect();
+		const x = b.left + b.width * 0.5 + smoothX * (b.width * 0.6);
+		const y = b.top + b.height * 0.5 + smoothY * (b.height * 0.6);
+		update(x, y);
+	};
+
+	const startTilt = () => {
+		if (tiltActive) return;
+		tiltActive = true;
+		window.addEventListener('deviceorientation', onOrientation);
+		tiltBtn?.classList.add('hidden');
+	};
+
+	const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+	if (isTouchDevice && 'DeviceOrientationEvent' in window) {
+		const requestPerm = (DeviceOrientationEvent as unknown as {
+			requestPermission?: () => Promise<'granted' | 'denied'>;
+		}).requestPermission;
+
+		if (typeof requestPerm === 'function') {
+			tiltBtn?.classList.remove('hidden');
+			tiltBtn?.addEventListener('click', async () => {
+				try {
+					const result = await requestPerm();
+					if (result === 'granted') startTilt();
+				} catch {
+					/* user dismissed */
+				}
+			});
+		} else {
+			startTilt();
+		}
+	}
+</script>

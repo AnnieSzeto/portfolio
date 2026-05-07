@@ -384,6 +384,35 @@
 				}
 			]
 		},
+		"proxglow": {
+			"title": ["近距", "发光"],
+			"hint": "把鼠标移到卡片附近",
+			"hintMobile": "倾斜手机，光就会跟着动",
+			"enableTilt": "开启倾斜感应",
+			"cards": [
+				{
+					"icon": "meteor",
+					"badge": "鼠标追踪",
+					"title": "你走到哪\n它就跟到哪",
+					"learnMore": "了解更多"
+				},
+				{
+					"icon": "circle",
+					"badge": "距离感应",
+					"title": "靠近一点\n就会亮起",
+					"learnMore": "了解更多"
+				},
+				{
+					"icon": "globe",
+					"badge": "圆锥渐变",
+					"title": "边缘发光\n一个光源照亮",
+					"learnMore": "了解更多"
+				}
+			],
+			"refs": [
+				{ "text": "灵感来自：jh3y 的 proximity glow", "url": "https://codepen.io/jh3y/pen/QWYPaax" }
+			]
+		},
 		"wordle": {
 			"title": "Mini-Wordle :D",
 			"reset": "重置词语",
