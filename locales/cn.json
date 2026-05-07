@@ -50,7 +50,10 @@
 				"source": { "icon": "github", "text": "Github" }
 			},
 			"bloxorz": {
-				"description": ["只用了 JS 来做键盘事件监听（例如电脑用户），其他全部都是纯 CSS。"],
+				"description": [
+					"只用了 JS 来做键盘事件监听（例如电脑用户），其他全部都是纯 CSS。",
+					"玩法：用方向键把长方体滚到有绿点的洞里！如果你手边有键盘的话，可以用键盘上的方向键来玩。"
+				],
 				"source": {
 					"icon": "codepen",
 					"text": "CodePen"
@@ -113,7 +116,7 @@
 						"就是在这里开始正式接触编程的。",
 						"从基础开始：MATLAB 课业、Conway's Game of Life、Python 写 DNA 编码，还有一个小小的井字棋。",
 						"也用代码来解工程问题，比如建模血流速度分布、重建 3D 动作捕捉的位置。",
-						"我一直都喜欢解谜游戏，所以编程上手得挺快。感觉就像多了几步的解题过程，那种好的多。"
+						"我一直都喜欢解谜游戏，所以编程上手得挺快。感觉就像多了几步的解题过程，是那种很有意思的多。"
 					],
 					"demo": "conways",
 					"skills": ["算法设计", "解题思维", "数值建模"],
@@ -161,7 +164,7 @@
 						"我聚焦在 DISORDER 上——这是 2020 年提出的一种重建方法，用来在扫描后校正刚体运动。",
 						"项目探讨了 DISORDER 在 bSSFP 序列上的表现，以及这个组合在哪些情况下会开始出问题。"
 					],
-					"skills": ["傅立叶空间", "医学影像", "MRI", "动作校正", "技术写作"],
+					"skills": ["傅立叶空间", "医学影像", "MRI", "动作校正"],
 					"progs": ["matlab", "latex"],
 					"img": ["/images/timeline/fyp4.png", "/images/timeline/fyp1.gif"]
 				},
@@ -300,6 +303,7 @@
 			],
 			"end": {
 				"text": "现在",
+				"blurb": "接下来就跟着风走啦，看看会被吹去哪里。挺期待的。",
 				"imglg": "/images/timeline/travel-lg.jpg",
 				"imgmd": "",
 				"imgsm": "/images/timeline/travel-sm.jpg"

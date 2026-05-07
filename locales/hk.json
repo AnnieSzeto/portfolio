@@ -50,7 +50,10 @@
 				"source": { "icon": "github", "text": "Github" }
 			},
 			"bloxorz": {
-				"description": ["只用咗 JS 嚟做鍵盤事件監聽（例如電腦用戶），其他全部都係純 CSS。"],
+				"description": [
+					"只用咗 JS 嚟做鍵盤事件監聽（例如電腦用戶），其他全部都係純 CSS。",
+					"玩法：用方向鍵將個長方體碌入綠點嗰個窿度！如果你手邊有鍵盤，可以用鍵盤上面嘅方向鍵嚟玩。"
+				],
 				"source": {
 					"icon": "codepen",
 					"text": "CodePen"
@@ -71,7 +74,7 @@
 		},
 		"timeline": {
 			"title": "我去過邊？",
-			"scroll": "碌落去，睇下多啲关于我嘅嘢～",
+			"scroll": "碌落去，睇下多啲關於我嘅嘢～",
 			"start": {
 				"title": "起點: 香港",
 				"imgs": [
@@ -113,7 +116,7 @@
 						"就係喺呢度開始正式接觸編程。",
 						"由基礎開始：MATLAB 課業、Conway's Game of Life、用 Python 寫 DNA encoding，仲有一個細細嘅井字過三關。",
 						"亦都用 code 嚟解工程問題，例如建模血流速度分佈、重建 3D 動作捕捉嘅位置。",
-						"我一直都鍾意解謎遊戲，所以編程上手都幾快。感覺好似多咗幾步嘅解題過程，係嗰種好嘅多。"
+						"我一直都鍾意解謎遊戲，所以編程上手都幾快。感覺好似多咗幾步嘅解題過程，係嗰種幾過癮嘅多。"
 					],
 					"demo": "conways",
 					"skills": ["演算法設計", "解題思維", "數值建模"],
@@ -161,7 +164,7 @@
 						"我集中研究 DISORDER——一個 2020 年提出嘅重建方法，用嚟喺掃描完之後校正剛體運動。",
 						"個項目探討 DISORDER 同 bSSFP 序列嘅組合幾掂，同埋呢個組合喺邊啲情況開始出問題。"
 					],
-					"skills": ["傅立葉空間", "醫學影像", "MRI", "動作校正", "技術寫作"],
+					"skills": ["傅立葉空間", "醫學影像", "MRI", "動作校正"],
 					"progs": ["matlab", "latex"],
 					"img": ["/images/timeline/fyp4.png", "/images/timeline/fyp1.gif"]
 				},
@@ -300,6 +303,7 @@
 			],
 			"end": {
 				"text": "而家",
+				"blurb": "之後就跟住風去邊就邊啦，期待下會去到邊。",
 				"imglg": "/images/timeline/travel-lg.jpg",
 				"imgmd": "",
 				"imgsm": "/images/timeline/travel-sm.jpg"
