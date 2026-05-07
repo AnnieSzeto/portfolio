@@ -15,10 +15,10 @@ type Card = { icon: string; badge: string; title: string; learnMore: string };
 			<h2 class="flex gap-1 text-4xl">
 				{lang.components.proxglow.title.map((t: string) => <span>{i18n(() => t)}</span>)}
 			</h2>
-			<p class="text-secondary mt-2 text-sm pg-hint-desktop">
+			<p class="text-secondary pg-hint-desktop mt-2 text-sm">
 				{i18n(() => lang.components.proxglow.hint)}
 			</p>
-			<p class="text-secondary mt-2 text-sm pg-hint-mobile">
+			<p class="text-secondary pg-hint-mobile mt-2 text-sm">
 				{i18n(() => lang.components.proxglow.hintMobile)}
 			</p>
 			<button
@@ -28,18 +28,25 @@ type Card = { icon: string; badge: string; title: string; learnMore: string };
 				{i18n(() => lang.components.proxglow.enableTilt)}
 			</button>
 		</div>
-		<div class="pg-grid grid touch-none grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-8">
+		<div
+			class="pg-grid grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] sm:gap-8"
+		>
 			{
 				lang.components.proxglow.cards.map((card: Card) => (
-					<div class="pg-card text-text bg-neutral-opposite shadow-shadow relative flex aspect-[370/400] flex-col gap-2 rounded-xl p-7 shadow-lg">
+					<div class="pg-card text-text bg-neutral-opposite shadow-shadow relative flex aspect-[300/360] flex-col gap-1 rounded-xl p-3 shadow-lg sm:aspect-[370/400] sm:gap-2 sm:p-7">
 						<div class="pg-glows" />
 						<div class="text-blue relative z-1 flex flex-1 items-center justify-start">
-							<Icon icon={card.icon} class="pg-icon h-10 w-10" id={card.icon} title={card.badge} />
+							<Icon
+								icon={card.icon}
+								class="pg-icon h-6 w-6 sm:h-10 sm:w-10"
+								id={card.icon}
+								title={card.badge}
+							/>
 						</div>
-						<span class="border-faded-transparent text-text bg-neutral z-1 self-start rounded-full border px-3 py-1.5 text-xs font-medium">
+						<span class="border-faded-transparent text-text bg-neutral z-1 self-start rounded-full border px-2 py-1 text-[0.6rem] font-medium sm:px-3 sm:py-1.5 sm:text-xs">
 							{i18n(() => card.badge)}
 						</span>
-						<h3 class="text-text z-1 m-0 pt-2 text-2xl leading-tight font-normal whitespace-pre-line">
+						<h3 class="text-text z-1 m-0 pt-1 text-sm leading-tight font-normal whitespace-pre-line sm:pt-2 sm:text-2xl">
 							{i18n(() => card.title)}
 						</h3>
 					</div>
@@ -62,15 +69,18 @@ type Card = { icon: string; badge: string; title: string; learnMore: string };
 </div>
 
 <script>
-	const PROXIMITY = 300;
 	const IDLE_DELAY = 600;
 	const TILT_RANGE = 25;
-	const SMOOTHING = 0.18;
+	const TILT_DEADZONE = 1.5;
+	const SMOOTHING = 0.08;
 
 	const root = document.querySelector<HTMLElement>('#prox-glow');
 	const grid = document.querySelector<HTMLElement>('#prox-glow .pg-grid');
 	const cards = document.querySelectorAll<HTMLElement>('#prox-glow .pg-card');
 	const tiltBtn = document.querySelector<HTMLButtonElement>('#prox-glow .pg-tilt-btn');
+
+	const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+	const PROXIMITY = isTouchDevice ? 200 : 300;
 
 	let idleTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -105,30 +115,47 @@ type Card = { icon: string; badge: string; title: string; learnMore: string };
 		}
 	};
 
-	document.body.addEventListener('pointermove', (e) => update(e.x, e.y));
-
 	idleTimer = setTimeout(() => root?.setAttribute('data-idle', 'true'), IDLE_DELAY);
+
+	if (!isTouchDevice) {
+		document.body.addEventListener('pointermove', (e) => update(e.x, e.y));
+	}
 
 	// --- mobile tilt ---
 	let smoothX = 0;
 	let smoothY = 0;
+	let pendingX: number | null = null;
+	let pendingY: number | null = null;
+	let rafScheduled = false;
 	let tiltActive = false;
 
-	const onOrientation = (e: DeviceOrientationEvent) => {
-		if (!grid) return;
-		const gamma = e.gamma ?? 0; // left-right tilt (-90..90)
-		const beta = e.beta ?? 0; // front-back tilt (-180..180)
+	const flush = () => {
+		rafScheduled = false;
+		if (pendingX === null || pendingY === null || !grid) return;
 
-		const nx = Math.max(-1, Math.min(1, gamma / TILT_RANGE));
-		const ny = Math.max(-1, Math.min(1, (beta - 45) / TILT_RANGE));
-
-		smoothX = smoothX * (1 - SMOOTHING) + nx * SMOOTHING;
-		smoothY = smoothY * (1 - SMOOTHING) + ny * SMOOTHING;
+		smoothX = smoothX * (1 - SMOOTHING) + pendingX * SMOOTHING;
+		smoothY = smoothY * (1 - SMOOTHING) + pendingY * SMOOTHING;
 
 		const b = grid.getBoundingClientRect();
 		const x = b.left + b.width * 0.5 + smoothX * (b.width * 0.6);
 		const y = b.top + b.height * 0.5 + smoothY * (b.height * 0.6);
 		update(x, y);
+	};
+
+	const onOrientation = (e: DeviceOrientationEvent) => {
+		const gamma = e.gamma ?? 0;
+		const beta = e.beta ?? 0;
+
+		const gammaAdj = Math.abs(gamma) < TILT_DEADZONE ? 0 : gamma;
+		const betaAdj = Math.abs(beta - 45) < TILT_DEADZONE ? 0 : beta - 45;
+
+		pendingX = Math.max(-1, Math.min(1, gammaAdj / TILT_RANGE));
+		pendingY = Math.max(-1, Math.min(1, betaAdj / TILT_RANGE));
+
+		if (!rafScheduled) {
+			rafScheduled = true;
+			requestAnimationFrame(flush);
+		}
 	};
 
 	const startTilt = () => {
@@ -138,11 +165,12 @@ type Card = { icon: string; badge: string; title: string; learnMore: string };
 		tiltBtn?.classList.add('hidden');
 	};
 
-	const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
 	if (isTouchDevice && 'DeviceOrientationEvent' in window) {
-		const requestPerm = (DeviceOrientationEvent as unknown as {
-			requestPermission?: () => Promise<'granted' | 'denied'>;
-		}).requestPermission;
+		const requestPerm = (
+			DeviceOrientationEvent as unknown as {
+				requestPermission?: () => Promise<'granted' | 'denied'>;
+			}
+		).requestPermission;
 
 		if (typeof requestPerm === 'function') {
 			tiltBtn?.classList.remove('hidden');
