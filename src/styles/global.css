@@ -23,6 +23,7 @@
 	--color-secondary-clear: oklch(63.961% 0.19086 253.168 / 0.15);
 	--color-secondary-alt: oklch(65.646% 0.13335 260.91);
 	--color-highlight: oklch(78.9% 0.154 211.53);
+	--color-highlight-clear: oklch(78.9% 0.154 211.53 / 0.5);
 
 	--color-blue: var(--color-secondary);
 
@@ -58,6 +59,7 @@
 	--color-secondary-clear: oklch(68.031% 0.15473 244.269 / 0.15);
 	--color-secondary-alt: oklch(56.616% 0.10465 252.511);
 	--color-highlight: oklch(83.343% 0.1434 212.572);
+	--color-highlight-clear: oklch(83.343% 0.1434 212.572 / 0.5);
 
 	--color-blue: oklch(76.124% 0.13932 237.985);
 

@@ -7,9 +7,9 @@
 	--pg-blur: 26;
 	--pg-gradient: conic-gradient(
 		from 180deg at 50% 70%,
-		var(--color-secondary),
-		var(--color-highlight) 90deg,
-		var(--color-glow) 180deg,
+		var(--color-secondary-clear),
+		var(--color-blue) 90deg,
+		var(--color-highlight) 180deg,
 		var(--color-secondary-alt) 270deg,
 		var(--color-secondary)
 	);
@@ -24,6 +24,34 @@
 #prox-glow .pg-card {
 	--active: 0;
 	--start: 0;
+}
+
+#prox-glow .pg-card-title {
+	letter-spacing: 0.04em;
+	position: relative;
+}
+
+/*
+ * Gradient overlay of the title text using a viewport-fixed conic-gradient.
+ * Opacity fades in with --active; the gradient itself does not rotate.
+ */
+#prox-glow .pg-card-title::after {
+	content: attr(data-text);
+	position: absolute;
+	inset: 0;
+	padding: inherit;
+	white-space: pre-line;
+	letter-spacing: inherit;
+	font: inherit;
+	pointer-events: none;
+	background: var(--pg-gradient);
+	background-attachment: fixed;
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	-webkit-text-fill-color: transparent;
+	opacity: var(--active);
+	transition: opacity 0.4s;
 }
 
 /* idle drift: glow rotates slowly + low baseline activity when no pointer is near */
@@ -131,9 +159,8 @@
 }
 
 #prox-glow .pg-icon {
-	filter: drop-shadow(0 0 6px var(--color-glow));
-	transition: transform 0.3s;
-	transform: scale(calc(1 + var(--active) * 0.15));
+	filter: drop-shadow(0 0 calc(var(--active) * 6px) var(--color-highlight-clear));
+	transition: filter 0.2s;
 }
 
 /* swap hint copy by input type */

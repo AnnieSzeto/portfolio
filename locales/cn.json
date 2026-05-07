@@ -386,27 +386,34 @@
 		},
 		"proxglow": {
 			"title": ["近距", "发光"],
-			"hint": "把鼠标移到卡片附近",
-			"hintMobile": "倾斜手机，光就会跟着动",
+			"hint": "提示：把鼠标移到卡片附近",
+			"hintMobile": "提示：倾斜手机，光就会跟着动",
 			"enableTilt": "开启倾斜感应",
 			"cards": [
 				{
-					"icon": "meteor",
-					"badge": "鼠标追踪",
-					"title": "你走到哪\n它就跟到哪",
+					"icon": "sailboat",
+					"badge": "静止漂移~",
+					"title": "动一下你的\n鼠标吧",
 					"learnMore": "了解更多"
 				},
 				{
-					"icon": "circle",
-					"badge": "距离感应",
-					"title": "靠近一点\n就会亮起",
+					"icon": "gecko",
+					"badge": "亮度随距离",
+					"title": "蜥蜴 蜥蜴 蜥蜴",
 					"learnMore": "了解更多"
 				},
 				{
-					"icon": "globe",
+					"icon": "coconut-drink",
 					"badge": "圆锥渐变",
-					"title": "边缘发光\n一个光源照亮",
+					"title": "酷不酷？",
 					"learnMore": "了解更多"
+				},
+				{
+					"icon": "rotate-phone",
+					"badge": "仅手机！",
+					"title": "倾斜手机\n摇一摇这道光",
+					"learnMore": "了解更多",
+					"mobileOnly": true
 				}
 			],
 			"refs": [

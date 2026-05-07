@@ -386,27 +386,34 @@
 		},
 		"proxglow": {
 			"title": ["近距離", "發光"],
-			"hint": "將個cursor移到卡片附近",
-			"hintMobile": "傾斜部電話，個光就會跟住郁",
+			"hint": "提示：將個cursor移到卡片附近",
+			"hintMobile": "提示：傾斜部電話，個光就會跟住郁",
 			"enableTilt": "開啟傾斜感應",
 			"cards": [
 				{
-					"icon": "meteor",
-					"badge": "追蹤cursor",
-					"title": "你去邊\n佢都跟住你",
+					"icon": "sailboat",
+					"badge": "靜止漂移~",
+					"title": "郁下你個\ncursor啦",
 					"learnMore": "了解更多"
 				},
 				{
-					"icon": "circle",
-					"badge": "感應距離",
-					"title": "行近啲\n就會着燈",
+					"icon": "gecko",
+					"badge": "光度按距離",
+					"title": "蜥蜴 蜥蜴 蜥蜴",
 					"learnMore": "了解更多"
 				},
 				{
-					"icon": "globe",
+					"icon": "coconut-drink",
 					"badge": "圓錐漸變",
-					"title": "邊緣會光\n一個光源照住",
+					"title": "型唔型先？",
 					"learnMore": "了解更多"
+				},
+				{
+					"icon": "rotate-phone",
+					"badge": "淨係手機！",
+					"title": "傾斜部電話\n搖下個光",
+					"learnMore": "了解更多",
+					"mobileOnly": true
 				}
 			],
 			"refs": [

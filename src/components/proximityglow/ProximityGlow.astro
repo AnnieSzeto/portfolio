@@ -4,7 +4,13 @@ import './ProximityGlow.css';
 
 const { i18n, lang } = Astro.locals;
 
-type Card = { icon: string; badge: string; title: string; learnMore: string };
+type Card = {
+	icon: string;
+	badge: string;
+	title: string;
+	learnMore: string;
+	mobileOnly?: boolean;
+};
 ---
 
 <div id="prox-glow" class="relative flex w-full flex-col gap-6 overflow-hidden pt-20 pb-40">
@@ -33,22 +39,32 @@ type Card = { icon: string; badge: string; title: string; learnMore: string };
 		>
 			{
 				lang.components.proxglow.cards.map((card: Card) => (
-					<div class="pg-card text-text bg-neutral-opposite shadow-shadow relative flex aspect-[300/360] flex-col gap-1 rounded-xl p-3 shadow-lg sm:aspect-[370/400] sm:gap-2 sm:p-7">
+					<div
+						class:list={[
+							'pg-card bg-neutral-opposite shadow-shadow relative flex aspect-[300/360] flex-col gap-1 rounded-xl p-3 shadow-lg sm:aspect-[370/400] sm:gap-2 sm:p-7',
+							card.mobileOnly && 'sm:hidden'
+						]}
+					>
 						<div class="pg-glows" />
 						<div class="text-blue relative z-1 flex flex-1 items-center justify-start">
 							<Icon
 								icon={card.icon}
-								class="pg-icon h-6 w-6 sm:h-10 sm:w-10"
+								class="pg-icon h-1/2 max-h-20 min-h-8 w-1/2"
 								id={card.icon}
 								title={card.badge}
 							/>
 						</div>
-						<span class="border-faded-transparent text-text bg-neutral z-1 self-start rounded-full border px-2 py-1 text-[0.6rem] font-medium sm:px-3 sm:py-1.5 sm:text-xs">
-							{i18n(() => card.badge)}
-						</span>
-						<h3 class="text-text z-1 m-0 pt-1 text-sm leading-tight font-normal whitespace-pre-line sm:pt-2 sm:text-2xl">
-							{i18n(() => card.title)}
-						</h3>
+						<div class="flex flex-1 flex-col justify-between">
+							<h3
+								class="pg-card-title text-secondary relative z-1 m-0 pt-1 text-lg leading-tight font-bold whitespace-pre-line sm:pt-2 sm:text-xl"
+								data-text={i18n(() => card.title)}
+							>
+								{i18n(() => card.title)}
+							</h3>
+							<div class="border-secondary-clear bg-neutral z-1 rounded-full border px-2 py-1 text-center text-xs font-bold uppercase sm:px-3 sm:py-1.5 sm:text-sm">
+								{i18n(() => card.badge)}
+							</div>
+						</div>
 					</div>
 				))
 			}
@@ -89,6 +105,7 @@ type Card = { icon: string; badge: string; title: string; learnMore: string };
 
 		for (const card of cards) {
 			const b = card.getBoundingClientRect();
+			if (b.width === 0 || b.height === 0) continue;
 			const dx = Math.max(b.left - x, 0, x - b.right);
 			const dy = Math.max(b.top - y, 0, y - b.bottom);
 			const dist = Math.hypot(dx, dy);

@@ -407,27 +407,34 @@
 		},
 		"proxglow": {
 			"title": ["Proximity", "Glow"],
-			"hint": "move your cursor near a card",
-			"hintMobile": "tilt your phone to roll the glow around",
+			"hint": "Hint: move your cursor near a card",
+			"hintMobile": "Hint: tilt your phone to roll the glow around",
 			"enableTilt": "Enable tilt",
 			"cards": [
 				{
-					"icon": "meteor",
-					"badge": "Pointer tracking",
-					"title": "Wherever you go,\nit follows",
+					"icon": "sailboat",
+					"badge": "idle drift~",
+					"title": "Move your\ncursor around",
 					"learnMore": "Learn more"
 				},
 				{
 					"icon": "gecko",
-					"badge": "hoppers",
+					"badge": "distance-based intensity",
 					"title": "Lizard Lizard Lizard",
 					"learnMore": "Learn more"
 				},
 				{
-					"icon": "globe",
+					"icon": "coconut-drink",
 					"badge": "Conic gradients",
-					"title": "Lit edges,\nfrom one source",
+					"title": "Cool innit?",
 					"learnMore": "Learn more"
+				},
+				{
+					"icon": "rotate-phone",
+					"badge": "Mobile only!",
+					"title": "Tilt your phone\nto roll the glow",
+					"learnMore": "Learn more",
+					"mobileOnly": true
 				}
 			],
 			"refs": [

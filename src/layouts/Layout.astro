@@ -15,8 +15,6 @@ const { wrapperClass } = Astro.props;
 
 const { i18n, lang, currentLang } = Astro.locals;
 
-console.log('current', currentLang);
-
 const links: { src: string; text: string }[] = lang.header.nav.links || [];
 ---
 
