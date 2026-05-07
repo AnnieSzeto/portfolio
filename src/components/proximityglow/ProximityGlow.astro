@@ -13,76 +13,63 @@ type Card = {
 };
 ---
 
-<div id="prox-glow" class="relative flex w-full flex-col gap-6 overflow-hidden pt-20 pb-40">
-	<article
-		class="bg-neutral shadow-shadow mx-auto w-full max-w-250 min-w-80 overflow-visible rounded-md p-10 shadow-lg md:p-20 lg:p-30 lg:pt-20"
-	>
-		<div class="mb-6">
-			<h2 class="flex gap-1 text-4xl">
-				{lang.components.proxglow.title.map((t: string) => <span>{i18n(() => t)}</span>)}
-			</h2>
-			<p class="text-secondary pg-hint-desktop mt-2 text-sm">
-				{i18n(() => lang.components.proxglow.hint)}
-			</p>
-			<p class="text-secondary pg-hint-mobile mt-2 text-sm">
-				{i18n(() => lang.components.proxglow.hintMobile)}
-			</p>
-			<button
-				type="button"
-				class="pg-tilt-btn border-secondary text-secondary hover:bg-secondary hover:text-neutral mt-3 hidden cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors"
-			>
-				{i18n(() => lang.components.proxglow.enableTilt)}
-			</button>
-		</div>
-		<div
-			class="pg-grid grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] sm:gap-8"
+<article
+	id="prox-glow"
+	class="bg-neutral shadow-shadow relative mx-auto flex w-full max-w-250 min-w-80 flex-col gap-6 overflow-visible rounded-t-md p-10 shadow-lg md:p-20 lg:p-30 lg:pt-20"
+>
+	<div class="mb-6">
+		<h2 class="flex gap-1 text-4xl">
+			{lang.components.proxglow.title.map((t: string) => <span>{i18n(() => t)}</span>)}
+		</h2>
+		<p class="text-secondary pg-hint-desktop mt-2 text-sm">
+			{i18n(() => lang.components.proxglow.hint)}
+		</p>
+		<p class="text-secondary pg-hint-mobile mt-2 text-sm">
+			{i18n(() => lang.components.proxglow.hintMobile)}
+		</p>
+		<button
+			type="button"
+			class="pg-tilt-btn border-secondary text-secondary hover:bg-secondary hover:text-neutral mt-3 hidden cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors"
 		>
-			{
-				lang.components.proxglow.cards.map((card: Card) => (
-					<div
-						class:list={[
-							'pg-card bg-neutral-opposite shadow-shadow relative flex aspect-[300/360] flex-col gap-1 rounded-xl p-3 shadow-lg sm:aspect-[370/400] sm:gap-2 sm:p-7',
-							card.mobileOnly && 'sm:hidden'
-						]}
-					>
-						<div class="pg-glows" />
-						<div class="text-blue relative z-1 flex flex-1 items-center justify-start">
-							<Icon
-								icon={card.icon}
-								class="pg-icon h-1/2 max-h-20 min-h-8 w-1/2"
-								id={card.icon}
-								title={card.badge}
-							/>
-						</div>
-						<div class="flex flex-1 flex-col justify-between">
-							<h3
-								class="pg-card-title text-secondary relative z-1 m-0 pt-1 text-lg leading-tight font-bold whitespace-pre-line sm:pt-2 sm:text-xl"
-								data-text={i18n(() => card.title)}
-							>
-								{i18n(() => card.title)}
-							</h3>
-							<div class="border-secondary-clear bg-neutral z-1 rounded-full border px-2 py-1 text-center text-xs font-bold uppercase sm:px-3 sm:py-1.5 sm:text-sm">
-								{i18n(() => card.badge)}
-							</div>
-						</div>
-					</div>
-				))
-			}
-		</div>
-	</article>
+			{i18n(() => lang.components.proxglow.enableTilt)}
+		</button>
+	</div>
 	<div
-		class="bg-neutral shadow-shadow mx-auto flex w-full max-w-250 min-w-80 flex-col justify-around rounded-md p-5 px-10 shadow-lg"
+		class="pg-grid grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] sm:gap-8"
 	>
 		{
-			lang.components.proxglow.refs.map((ref: { text: string; url: string }) => (
-				<a class="hover:text-secondary flex gap-1 underline" href={ref.url}>
-					{i18n(() => ref.text)}
-					<Icon icon="open" class="h-5 w-5" />
-				</a>
+			lang.components.proxglow.cards.map((card: Card) => (
+				<div
+					class:list={[
+						'pg-card bg-neutral-opposite shadow-shadow relative flex aspect-[300/380] flex-col gap-1 rounded-xl p-3 shadow-lg sm:aspect-[370/400] sm:gap-2 sm:p-7',
+						card.mobileOnly && 'sm:hidden'
+					]}
+				>
+					<div class="pg-glows" />
+					<div class="text-blue relative z-1 flex flex-1 items-center justify-start">
+						<Icon
+							icon={card.icon}
+							class="pg-icon h-1/2 max-h-20 min-h-8 w-1/2"
+							id={card.icon}
+							title={card.badge}
+						/>
+					</div>
+					<div class="flex flex-1 flex-col justify-between">
+						<h3
+							class="pg-card-title text-secondary relative z-1 m-0 pt-1 text-lg leading-tight font-bold whitespace-pre-line sm:pt-2 sm:text-xl"
+							data-text={i18n(() => card.title)}
+						>
+							{i18n(() => card.title)}
+						</h3>
+						<div class="border-secondary-clear bg-neutral z-1 rounded-full border px-2 py-1 text-center text-xs font-bold uppercase sm:px-3 sm:py-1.5 sm:text-sm">
+							{i18n(() => card.badge)}
+						</div>
+					</div>
+				</div>
 			))
 		}
 	</div>
-</div>
+</article>
 
 <script>
 	const IDLE_DELAY = 600;

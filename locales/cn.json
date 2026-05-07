@@ -47,20 +47,35 @@
 			"summary": "这里有一些我觉得比较有趣的大项目。",
 			"view": "查看",
 			"wordle": {
-				"source": { "icon": "github", "text": "Github" }
+				"sources": [
+					{
+						"icon": "github",
+						"text": "Github",
+						"link": "https://github.com/AnnieSzeto/portfolio/tree/main/src/components/wordle"
+					}
+				]
 			},
 			"bloxorz": {
 				"description": [
 					"只用了 JS 来做键盘事件监听（例如电脑用户），其他全部都是纯 CSS。",
 					"玩法：用方向键把长方体滚到有绿点的洞里！如果你手边有键盘的话，可以用键盘上的方向键来玩。"
 				],
-				"source": {
-					"icon": "codepen",
-					"text": "CodePen"
-				}
+				"sources": [
+					{
+						"icon": "codepen",
+						"text": "CodePen",
+						"link": "https://codepen.io/AnnieSzeto/pen/xbOmJmN"
+					}
+				]
 			},
 			"connectfour": {
-				"source": { "icon": "github", "text": "Github" },
+				"sources": [
+					{
+						"icon": "github",
+						"text": "Github",
+						"link": "https://github.com/AnnieSzeto/portfolio/tree/main/src/components/connectfour"
+					}
+				],
 				"description": [
 					"这是我之前用 minimax 算法加上 Alpha-Beta 剪枝和迭代加深搜索做的四子棋机器人项目。机器人会评估棋盘位置，看看有没有潜在的连线、中心控制权和威胁。",
 					"它还在 Web Worker 里运行，确保搜索时游戏依然流畅。我设了 6 秒的时间限制，不会等太久。"
@@ -70,7 +85,24 @@
 		"samplecomponents": {
 			"title": "组件样本",
 			"summary": "这里有一些我遇到过的有趣组件，试过重新做过，有纯 CSS 挑战，也有一些我工作上没机会试的漂亮 UI 设计 xD",
-			"view": "查看"
+			"view": "查看",
+			"infscroll": {
+				"sources": [
+					{ "text": "查看 Codepen", "link": "https://codepen.io/AnnieSzeto/pen/yyJZzQO" },
+					{
+						"text": "灵感来自：jh3y 的 infinite scroll",
+						"link": "https://codepen.io/jh3y/pen/RwdPvvz"
+					}
+				]
+			},
+			"proxglow": {
+				"sources": [
+					{
+						"text": "灵感来自：jh3y 的 proximity glow",
+						"link": "https://codepen.io/jh3y/pen/QWYPaax"
+					}
+				]
+			}
 		},
 		"timeline": {
 			"title": "我去过哪里？",
@@ -375,13 +407,6 @@
 					"imgUrl": "https://png.pngtree.com/thumb_back/fw800/background/20251117/pngtree-delicious-pan-fried-dumplings-served-on-a-white-plate-with-soy-image_20390057.webp"
 				},
 				{ "icon": "meteor", "text": "十五", "imgUrl": "" }
-			],
-			"refs": [
-				{ "text": "查看 Codepen", "url": "https://codepen.io/AnnieSzeto/pen/yyJZzQO" },
-				{
-					"text": "灵感来自：jh3y 的 infinite scroll",
-					"url": "https://codepen.io/jh3y/pen/RwdPvvz"
-				}
 			]
 		},
 		"proxglow": {
@@ -415,9 +440,6 @@
 					"learnMore": "了解更多",
 					"mobileOnly": true
 				}
-			],
-			"refs": [
-				{ "text": "灵感来自：jh3y 的 proximity glow", "url": "https://codepen.io/jh3y/pen/QWYPaax" }
 			]
 		},
 		"wordle": {

@@ -2,6 +2,7 @@
 import ProximityGlow from '@components/proximityglow/ProximityGlow.astro';
 import InfiniteScrolling from '../components/infScroll/InfiniteScrolling.astro';
 import Layout from '../layouts/Layout.astro';
+import Sauce from '@elements/Sauce.astro';
 
 const { i18n, lang } = Astro.locals;
 ---
@@ -11,10 +12,14 @@ const { i18n, lang } = Astro.locals;
 		<h1 class="text-xl font-bold">{i18n(() => lang.pages.samplecomponents.title)}</h1>
 		<p>{i18n(() => lang.pages.samplecomponents.summary)}</p>
 	</div>
-	<section class="flex w-full flex-col">
+
+	<section class="project-card">
 		<InfiniteScrolling />
+		<Sauce shadow={true} sources={lang.pages.samplecomponents.infscroll.sources} />
 	</section>
-	<section class="flex w-full flex-col">
+
+	<section class="project-card">
 		<ProximityGlow />
+		<Sauce shadow={true} sources={lang.pages.samplecomponents.proxglow.sources} />
 	</section>
 </Layout>

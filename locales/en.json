@@ -50,20 +50,35 @@
 			"summary": "This page contains some of the larger projects that I've done in the past that i've found interesting.",
 			"view": "View on",
 			"wordle": {
-				"source": { "icon": "github", "text": "Github" }
+				"sources": [
+					{
+						"icon": "github",
+						"text": "Github",
+						"link": "https://github.com/AnnieSzeto/portfolio/tree/main/src/components/wordle"
+					}
+				]
 			},
 			"bloxorz": {
 				"description": [
 					"Only JS used is to allow for keyboard event listeners if you have one (e.g. for desktop), otherwise pure CSS only.",
 					"How to play: try to get the cuboid into the the hole with the green dot by rolling it around with the arrow keys! You can use your keyboard arrow keys if you have one with you."
 				],
-				"source": {
-					"icon": "codepen",
-					"text": "CodePen"
-				}
+				"sources": [
+					{
+						"icon": "codepen",
+						"text": "CodePen",
+						"link": "https://codepen.io/AnnieSzeto/pen/xbOmJmN"
+					}
+				]
 			},
 			"connectfour": {
-				"source": { "icon": "github", "text": "Github" },
+				"sources": [
+					{
+						"icon": "github",
+						"text": "Github",
+						"link": "https://github.com/AnnieSzeto/portfolio/tree/main/src/components/connectfour"
+					}
+				],
 				"description": [
 					"This was an old Connect Four bot project I made using minimax with Alpha-Beta pruning and iterative deepening search. The bot evaluates board positions by scoring potential winning sequences, center control, and threat detection.",
 					"It also runs in a Web Worker to keep gameplay smooth while searching. I've set a limit of 6 seconds so the wait won't be too long."
@@ -73,7 +88,24 @@
 		"samplecomponents": {
 			"title": "Fun Components",
 			"summary": "This page contains interesting components that I've come across and tried to recreate, be it css only challenges or cool UI designs that i didn't get the chance to explore for work xD",
-			"view": "View on"
+			"view": "View on",
+			"infscroll": {
+				"sources": [
+					{ "text": "View on Codepen", "link": "https://codepen.io/AnnieSzeto/pen/yyJZzQO" },
+					{
+						"text": "Inspiration: jh3y's infinite scroll",
+						"link": "https://codepen.io/jh3y/pen/RwdPvvz"
+					}
+				]
+			},
+			"proxglow": {
+				"sources": [
+					{
+						"text": "Inspiration: jh3y's proximity glow",
+						"link": "https://codepen.io/jh3y/pen/QWYPaax"
+					}
+				]
+			}
 		},
 		"timeline": {
 			"title": "Where was I?",
@@ -396,13 +428,6 @@
 					"imgUrl": "https://png.pngtree.com/thumb_back/fw800/background/20251117/pngtree-delicious-pan-fried-dumplings-served-on-a-white-plate-with-soy-image_20390057.webp"
 				},
 				{ "icon": "meteor", "text": "eotw", "imgUrl": "" }
-			],
-			"refs": [
-				{ "text": "View on Codepen", "url": "https://codepen.io/AnnieSzeto/pen/yyJZzQO" },
-				{
-					"text": "Inspiration: jh3y's infinite scroll",
-					"url": "https://codepen.io/jh3y/pen/RwdPvvz"
-				}
 			]
 		},
 		"proxglow": {
@@ -432,15 +457,9 @@
 				{
 					"icon": "rotate-phone",
 					"badge": "Mobile only!",
-					"title": "Tilt your phone\nto roll the glow",
+					"title": "Tilt your phone",
 					"learnMore": "Learn more",
 					"mobileOnly": true
-				}
-			],
-			"refs": [
-				{
-					"text": "Inspiration: jh3y's proximity glow",
-					"url": "https://codepen.io/jh3y/pen/QWYPaax"
 				}
 			]
 		},

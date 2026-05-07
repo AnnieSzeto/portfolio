@@ -47,20 +47,35 @@
 			"summary": "呢度有啲我覺得幾有趣嘅大啲嘅項目。",
 			"view": "睇睇",
 			"wordle": {
-				"source": { "icon": "github", "text": "Github" }
+				"sources": [
+					{
+						"icon": "github",
+						"text": "Github",
+						"link": "https://github.com/AnnieSzeto/portfolio/tree/main/src/components/wordle"
+					}
+				]
 			},
 			"bloxorz": {
 				"description": [
 					"只用咗 JS 嚟做鍵盤事件監聽（例如電腦用戶），其他全部都係純 CSS。",
 					"玩法：用方向鍵將個長方體碌入綠點嗰個窿度！如果你手邊有鍵盤，可以用鍵盤上面嘅方向鍵嚟玩。"
 				],
-				"source": {
-					"icon": "codepen",
-					"text": "CodePen"
-				}
+				"sources": [
+					{
+						"icon": "codepen",
+						"text": "CodePen",
+						"link": "https://codepen.io/AnnieSzeto/pen/xbOmJmN"
+					}
+				]
 			},
 			"connectfour": {
-				"source": { "icon": "github", "text": "Github" },
+				"sources": [
+					{
+						"icon": "github",
+						"text": "Github",
+						"link": "https://github.com/AnnieSzeto/portfolio/tree/main/src/components/connectfour"
+					}
+				],
 				"description": [
 					"呢個係我之前用 minimax 演算法加上 Alpha-Beta 剪枝同埋迭代深化搜索整嘅四子棋機械人項目。個機械人會評估棋盤位置，睇吓有冇潛在嘅連線、中間控制權同埋威脅。",
 					"佢仲喺 Web Worker 入面運行，確保搜索嗰陣遊戲都順暢。我設咗 6 秒嘅時間限制，唔會等太耐。"
@@ -70,7 +85,24 @@
 		"samplecomponents": {
 			"title": "組件樣本",
 			"summary": "呢度有啲我遇到過嘅有趣組件，試過重新整過，有純 CSS 挑戰，亦都有啲我工作上冇機會試嘅靚 UI 設計 xD",
-			"view": "睇睇"
+			"view": "睇睇",
+			"infscroll": {
+				"sources": [
+					{ "text": "睇 Codepen", "link": "https://codepen.io/AnnieSzeto/pen/yyJZzQO" },
+					{
+						"text": "靈感嚟自：jh3y 嘅 infinite scroll",
+						"link": "https://codepen.io/jh3y/pen/RwdPvvz"
+					}
+				]
+			},
+			"proxglow": {
+				"sources": [
+					{
+						"text": "靈感嚟自：jh3y 嘅 proximity glow",
+						"link": "https://codepen.io/jh3y/pen/QWYPaax"
+					}
+				]
+			}
 		},
 		"timeline": {
 			"title": "我去過邊？",
@@ -375,13 +407,6 @@
 					"imgUrl": "https://png.pngtree.com/thumb_back/fw800/background/20251117/pngtree-delicious-pan-fried-dumplings-served-on-a-white-plate-with-soy-image_20390057.webp"
 				},
 				{ "icon": "meteor", "text": "十五", "imgUrl": "" }
-			],
-			"refs": [
-				{ "text": "睇 Codepen", "url": "https://codepen.io/AnnieSzeto/pen/yyJZzQO" },
-				{
-					"text": "靈感嚟自：jh3y 嘅 infinite scroll",
-					"url": "https://codepen.io/jh3y/pen/RwdPvvz"
-				}
 			]
 		},
 		"proxglow": {
@@ -415,9 +440,6 @@
 					"learnMore": "了解更多",
 					"mobileOnly": true
 				}
-			],
-			"refs": [
-				{ "text": "靈感嚟自：jh3y 嘅 proximity glow", "url": "https://codepen.io/jh3y/pen/QWYPaax" }
 			]
 		},
 		"wordle": {

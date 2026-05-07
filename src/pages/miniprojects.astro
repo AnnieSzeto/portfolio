@@ -2,8 +2,8 @@
 import Bloxorz from '@components/bloxorz/Bloxorz.astro';
 import ConnectFourUI from '@components/connectfour/connectfourUI';
 import Wordle from '@components/wordle/Wordle';
+import Sauce from '@elements/Sauce.astro';
 import Layout from '@layout/Layout.astro';
-import Icon from '@utils/Icon.astro';
 
 const { i18n, lang } = Astro.locals;
 ---
@@ -18,16 +18,7 @@ const { i18n, lang } = Astro.locals;
 
 	<section class="project-card">
 		<Wordle i18n={i18n} lang={lang} client:load />
-		<div class="project-links">
-			<a
-				class="flex cursor-pointer items-center gap-1 hover:underline"
-				href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/wordle"
-				>{i18n(() => lang.pages.miniprojects.view)}
-				<Icon icon={i18n(() => lang.pages.miniprojects.wordle.source.icon)} class="ml-3 h-6 w-6" />
-				{i18n(() => lang.pages.miniprojects.wordle.source.text)}
-				<Icon icon="open" class="h-5 w-5 self-start" />
-			</a>
-		</div>
+		<Sauce method={lang.pages.miniprojects.view} sources={lang.pages.miniprojects.wordle.sources} />
 	</section>
 
 	<section class="project-card">
@@ -36,19 +27,10 @@ const { i18n, lang } = Astro.locals;
 				{lang.pages.miniprojects.connectfour.description.map((p: string) => <p>{i18n(() => p)}</p>)}
 			</div>
 		</ConnectFourUI>
-		<div class="project-links">
-			<a
-				class="flex cursor-pointer items-center gap-1 hover:underline"
-				href="https://github.com/AnnieSzeto/portfolio/tree/main/src/components/connectfour"
-				>{i18n(() => lang.pages.miniprojects.view)}
-				<Icon
-					icon={i18n(() => lang.pages.miniprojects.connectfour.source.icon)}
-					class="ml-3 h-6 w-6"
-				/>
-				{i18n(() => lang.pages.miniprojects.connectfour.source.text)}
-				<Icon icon="open" class="h-5 w-5 self-start" />
-			</a>
-		</div>
+		<Sauce
+			method={lang.pages.miniprojects.view}
+			sources={lang.pages.miniprojects.connectfour.sources}
+		/>
 	</section>
 
 	<section class="project-card">
@@ -57,17 +39,9 @@ const { i18n, lang } = Astro.locals;
 				{lang.pages.miniprojects.bloxorz.description.map((p: string) => <p>{i18n(() => p)}</p>)}
 			</div>
 		</Bloxorz>
-		<div class="project-links">
-			<a
-				class="flex cursor-pointer items-center gap-1 hover:underline"
-				href="https://codepen.io/AnnieSzeto/pen/xbOmJmN"
-				>{i18n(() => lang.pages.miniprojects.view)}
-				<Icon icon={i18n(() => lang.pages.miniprojects.bloxorz.source.icon)} class="ml-3 h-6 w-6" />
-				{i18n(() => lang.pages.miniprojects.bloxorz.source.text)}
-				<Icon icon="open" class="h-5 w-5 self-start" />
-			</a>
-		</div>
+		<Sauce
+			method={lang.pages.miniprojects.view}
+			sources={lang.pages.miniprojects.bloxorz.sources}
+		/>
 	</section>
-
-	<div class="opacity-0">f</div>
 </Layout>

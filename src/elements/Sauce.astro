@@ -1,0 +1,30 @@
+---
+import Icon from '@utils/Icon.astro';
+
+const { i18n } = Astro.locals;
+
+interface Props {
+	method?: string;
+	sources: {
+		link: string;
+		icon?: string;
+		text: string;
+	}[];
+	shadow?: boolean;
+}
+
+const { method, sources, shadow } = Astro.props;
+---
+
+<div class={`project-links ${shadow && 'shadow-shadow shadow-lg mt-3'}`}>
+	{
+		sources?.map((source) => (
+			<a class="flex cursor-pointer items-center gap-1 hover:underline" href={source.link}>
+				{method && i18n(() => method)}
+				{source.icon && <Icon icon={i18n(() => source.icon!)} class="ml-3 h-6 w-6" />}
+				{i18n(() => source.text)}
+				<Icon icon="open" class="h-5 w-5 self-start" />
+			</a>
+		))
+	}
+</div>
