@@ -21,7 +21,7 @@ export const LangSwitcher: React.FC<LangSwitcherProps> = ({
 	return (
 		<button
 			id="language-switch"
-			className="header-link flex h-full cursor-pointer items-center gap-2 px-2 text-sm md:text-base"
+			className="header-link flex h-full cursor-pointer items-center gap-2 px-2 text-base"
 			onClick={openLangSettings}
 		>
 			<Icon icon={`flag-${currentLangugage}`} className="h-6 w-6 md:h-7 md:w-7" />

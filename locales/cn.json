@@ -71,8 +71,9 @@
 		},
 		"timeline": {
 			"title": "我去过哪里？",
+			"scroll": "往下滑，了解多一点关于我的事～",
 			"start": {
-				"title": "起点 —— 香港",
+				"title": "起点: 香港",
 				"imgs": [
 					{ "url": "/images/timeline/hk1-lg.JPG", "aspect": 1.33 },
 					{ "url": "/images/timeline/hk2-sm.JPG", "aspect": 1.33 },

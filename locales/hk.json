@@ -71,8 +71,9 @@
 		},
 		"timeline": {
 			"title": "我去過邊？",
+			"scroll": "碌落去，睇下多啲关于我嘅嘢～",
 			"start": {
-				"title": "起點 —— 香港",
+				"title": "起點: 香港",
 				"imgs": [
 					{ "url": "/images/timeline/hk1-lg.JPG", "aspect": 1.33 },
 					{ "url": "/images/timeline/hk2-sm.JPG", "aspect": 1.33 },

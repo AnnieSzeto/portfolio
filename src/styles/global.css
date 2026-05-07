@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP&display=swap');
 @import 'tailwindcss';
-@custom-variant cn (&:where([lang="cn"] *, [lang="cn"]));
-@custom-variant hk (&:where([lang="hk"] *, [lang="hk"]));
+/* @custom-variant cn (&:where([lang="cn"] *, [lang="cn"]));
+@custom-variant hk (&:where([lang="hk"] *, [lang="hk"])); */
 
 @theme {
 	--color-main: white;
@@ -37,7 +37,6 @@
 	--color-error: oklch(58.283% 0.21487 27.117);
 	--color-warning: oklch(81.169% 0.1415 93.66);
 }
-
 .dark {
 	color: oklch(63.961% 0.19086 253.168 / 0.15);
 	--color-main: black;
@@ -72,6 +71,31 @@
 	--color-success: oklch(55.999% 0.14402 146.791);
 	--color-error: oklch(61.674% 0.18128 24.11);
 	--color-warning: oklch(67.793% 0.10724 93.393);
+}
+
+@media (max-width: 599px) {
+	:root {
+		--text-4xl: 28px;
+		--text-4xl--line-height: calc(2.2 / 1.8);
+		--text-4xl--letter-spacing: -1px;
+		--text-3xl: 24px;
+		--text-3xl--line-height: calc(2 / 1.5);
+		--text-3xl--letter-spacing: -0.7px;
+		--text-2xl: 20px;
+		--text-2xl--line-height: calc(1.75 / 1.25);
+		--text-2xl--letter-spacing: -0.5px;
+		--text-xl: 18px;
+		--text-xl--line-height: calc(1.75 / 1.125);
+		--text-xl--letter-spacing: -0.5px;
+		--text-lg: 16px;
+		--text-lg--line-height: calc(1.5 / 1);
+		--text-base: 14px;
+		--text-base--line-height: calc(1.25 / 0.875);
+		--text-sm: 12px;
+		--text-sm--line-height: 14px;
+		--text-xs: 10px;
+		--text-xs--line-height: 12px;
+	}
 }
 
 * {
@@ -253,7 +277,7 @@ h2 span:last-of-type {
 }
 
 .project-links {
-	@apply bg-neutral w-full rounded-b-md px-5 py-3;
+	@apply bg-neutral w-full rounded-b-md px-5 py-3 text-base;
 }
 
 @media (min-width: 768px) {

@@ -32,7 +32,7 @@ const { i18n, lang } = Astro.locals;
 
 	<section class="project-card">
 		<ConnectFourUI i18n={i18n} lang={lang} client:load>
-			<div class="my-8 flex flex-col gap-3 px-5">
+			<div class="my-8 flex flex-col gap-3 px-5 text-justify text-base">
 				{lang.pages.miniprojects.connectfour.description.map((p: string) => <p>{i18n(() => p)}</p>)}
 			</div>
 		</ConnectFourUI>
@@ -53,7 +53,7 @@ const { i18n, lang } = Astro.locals;
 
 	<section class="project-card">
 		<Bloxorz i18n={i18n} lang={lang}>
-			<div class="my-8 flex flex-col gap-3 px-5">
+			<div class="my-8 flex flex-col gap-3 px-5 text-justify text-base">
 				{lang.pages.miniprojects.bloxorz.description.map((p: string) => <p>{i18n(() => p)}</p>)}
 			</div>
 		</Bloxorz>

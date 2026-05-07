@@ -55,7 +55,7 @@ const WordleKeyboard: React.FC<WordleKeyboardProps> = ({
 		<div
 			ref={keyboardRef}
 			id="wordle-keyboard"
-			className="bg-neutral fixed bottom-0 z-10 flex w-full flex-col items-center justify-center gap-1 rounded-t-xl pb-8 sm:w-min sm:min-w-100 sm:gap-2 sm:p-2 md:p-4 md:pb-12"
+			className="bg-neutral fixed bottom-0 z-10 flex w-full flex-col items-center justify-center gap-1 rounded-t-xl p-2 pb-8 sm:w-min sm:min-w-100 sm:gap-2 md:p-4 md:pb-12"
 		>
 			<button
 				className="mx-2 flex cursor-pointer items-center gap-2 self-end"
@@ -71,7 +71,7 @@ const WordleKeyboard: React.FC<WordleKeyboardProps> = ({
 							key={key}
 							onClick={() => handleType(key)}
 							disabled={disableInputs === 'true'}
-							className={`${wordleColours[keyState[key]] || 'bg-lighter'} min-w-6 cursor-pointer rounded-md p-2 text-sm font-bold text-white duration-300 sm:min-w-7 sm:text-base md:min-w-8 md:text-lg`}
+							className={`${wordleColours[keyState[key]] || 'bg-lighter'} min-w-6 cursor-pointer rounded-md p-2 text-base font-bold text-white duration-300 sm:min-w-7 md:min-w-8 md:text-lg`}
 						>
 							{key}
 						</button>

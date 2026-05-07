@@ -179,7 +179,7 @@ export const ConnectFourUI: React.FC<ConnectFourUIProps> = ({
 			<div className="bg-neutral-opposite grid w-full max-w-120 grid-cols-[auto_auto_auto] rounded-xl p-5 sm:grid-cols-3">
 				<p className="ml-auto grid grid-cols-[auto_1fr] gap-2">
 					<Icon icon="counter" class="text-success h-6 w-6 self-center" />
-					<span className="self-center text-center text-base sm:text-lg">
+					<span className="self-center text-center text-lg">
 						{i18n(() => lang.components.connectfour.p1)}
 					</span>
 					<span suppressHydrationWarning className="col-span-2 text-center text-3xl">
@@ -190,7 +190,7 @@ export const ConnectFourUI: React.FC<ConnectFourUIProps> = ({
 
 				<p className="mr-auto grid grid-cols-[auto_1fr] gap-2">
 					<Icon icon="counter" class="text-highlight h-6 w-6 self-center" />
-					<span className="self-center text-center text-base sm:text-lg">
+					<span className="self-center text-center text-lg">
 						{i18n(() => lang.components.connectfour.p2)}
 					</span>
 					<span suppressHydrationWarning className="col-span-2 text-center text-3xl">
@@ -199,7 +199,7 @@ export const ConnectFourUI: React.FC<ConnectFourUIProps> = ({
 				</p>
 			</div>
 
-			<div className="connectfour-container relative m-5 mb-10 flex max-w-full justify-center gap-2 pt-20">
+			<div className="connectfour-container relative m-5 mb-4 flex max-w-full justify-center gap-2 pt-20 md:mb-10">
 				{isAIThinking && (
 					<span className="text-secondary absolute top-0 flex items-center gap-2">
 						<Icon icon="spinner" class="h-12 w-12 animate-spin" />

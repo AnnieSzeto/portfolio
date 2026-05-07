@@ -77,8 +77,9 @@
 		},
 		"timeline": {
 			"title": "Where was I?",
+			"scroll": "scroll down to learn more about me!",
 			"start": {
-				"title": "starting point -- HONG KONG",
+				"title": "Starting Point — HONG KONG",
 				"imgs": [
 					{ "url": "/images/timeline/hk1-lg.JPG", "aspect": 1.33 },
 					{ "url": "/images/timeline/hk2-sm.JPG", "aspect": 1.33 },
