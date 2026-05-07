@@ -89,7 +89,7 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 				class="z-1 -mb-2 flex w-full items-center gap-6 px-2 md:flex-col-reverse md:justify-center md:gap-2"
 			>
 				<Icon icon="circle" class="text-highlight h-4 w-4 flex-shrink-0" />
-				<h2 class="text-xl font-bold">{i18n(() => lang.pages.timeline.start.title)}</h2>
+				<h2 class="text-xl font-bold lg:text-2xl">{i18n(() => lang.pages.timeline.start.title)}</h2>
 			</div>
 		</div>
 		<ul class="timeline relative flex w-full flex-col items-start md:items-center">
@@ -102,16 +102,16 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 						<div class="point-content flex gap-6">
 							<Icon icon="circle" class="timelinedot text-secondary mt-2 h-4 w-4 flex-shrink-0" />
 							<div class="flex flex-col gap-2 2xl:max-w-200">
-								<h2 class="text-xl font-bold">
+								<h2 class="text-xl font-bold lg:text-2xl">
 									{points.date && i18n(() => points.date!)} {i18n(() => points.title)}
 								</h2>
 								{points.subtitle && (
-									<h3 class="text-md text-secondary-alt font-bold uppercase">
+									<h3 class="text-secondary-alt -mt-2 text-lg font-bold uppercase">
 										{i18n(() => points.subtitle!)}
 									</h3>
 								)}
 								{points.text?.map((line: string) => (
-									<span class="text-justify">{i18n(() => line)}</span>
+									<span class="text-justify text-base">{i18n(() => line)}</span>
 								))}
 								{points.inlineimg && (
 									<img
@@ -189,19 +189,24 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 			}
 		</ul>
 		<div class="z-1 -mt-2 flex w-full flex-col gap-10">
-			<div class="flex w-full items-center gap-6 px-[13px] md:flex-col md:justify-center md:gap-2">
+			<div
+				class="flex w-full items-start gap-6 px-[13px] md:flex-col md:items-center md:justify-center md:gap-2"
+			>
 				<div class="flex flex-col gap-2">
 					<div class="from-highlight to-secondary mt-4 h-4 w-[5px] bg-linear-to-b"></div>
 					<div class="bg-secondary mt-[-3px] h-2 w-[5px]"></div>
 				</div>
-				<h2 class="text-xl font-bold">
-					{i18n(() => lang.pages.timeline.end.text)}
-					{
-						new Date()
-							.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-							.replace(',', '')
-					}
-				</h2>
+				<div class="md:text-center">
+					<h2 class="text-xl font-bold lg:text-2xl">
+						{i18n(() => lang.pages.timeline.end.text)}
+						{
+							new Date()
+								.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+								.replace(',', '')
+						}
+					</h2>
+					<p class="text-base">{i18n(() => lang.pages.timeline.end.blurb)}</p>
+				</div>
 			</div>
 			<Picture
 				client:load

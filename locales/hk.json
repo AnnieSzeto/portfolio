@@ -5,7 +5,9 @@
 				{ "src": "/", "text": "回家 :)" },
 				{ "src": "/samplecomponents", "text": "組件樣本" },
 				{ "src": "/miniprojects", "text": "迷你項目" }
-			]
+			],
+			"explore": "睇吓其他頁：",
+			"findme": "可以喺呢度搵到我:"
 		},
 		"settings": {
 			"text": "網站設定",
@@ -66,13 +68,246 @@
 			"title": "組件樣本",
 			"summary": "呢度有啲我遇到過嘅有趣組件，試過重新整過，有純 CSS 挑戰，亦都有啲我工作上冇機會試嘅靚 UI 設計 xD",
 			"view": "睇睇"
+		},
+		"timeline": {
+			"title": "我去過邊？",
+			"start": {
+				"title": "起點 —— 香港",
+				"imgs": [
+					{ "url": "/images/timeline/hk1-lg.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk2-sm.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk3-sm.JPG", "aspect": 1.66 },
+					{ "url": "/images/timeline/hk4-sm.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk9-md.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk5-sm.JPG", "aspect": 1.6 },
+					{ "url": "/images/timeline/hk6-sm.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk10-md.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk7-sm.JPG", "aspect": 0.75 },
+					{ "url": "/images/timeline/hk8-md.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk11-md.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk12-sm.jpg", "aspect": 0.75 }
+				]
+			},
+			"pts": [
+				{
+					"title": "中學：哈羅香港國際學校",
+					"date": "約 2020 年夏",
+					"text": [
+						"喺哈羅香港國際學校讀完 IGCSE 同國際 A-Level。",
+						"集中喺數學同理科嗰邊——A-Level 揀咗數學、進階數學、物理、化學——大概都係嗰陣覺得讀工程係好順理成章嘅下一步。",
+						"IGCSE 都有揀 Fine Arts——藝術同設計一直都係我長期嘅興趣，課堂以外都繼續玩，最近主要係搞下數位藝術。"
+					],
+					"img": ["/images/timeline/harrow-4.JPG", "/images/timeline/harrow-3.JPG"]
+				},
+				{ "title": "倫敦", "subtitle": "英國" },
+				{
+					"title": "大學：倫敦帝國學院",
+					"date": "2020 年秋",
+					"subtitle": "生物醫學工程學生",
+					"img": ["/images/timeline/imperial1-lg.jpg"]
+				},
+				{
+					"title": "第一次正式接觸編程",
+					"text": [
+						"就係喺呢度開始正式接觸編程。",
+						"由基礎開始：MATLAB 課業、Conway's Game of Life、用 Python 寫 DNA encoding，仲有一個細細嘅井字過三關。",
+						"亦都用 code 嚟解工程問題，例如建模血流速度分佈、重建 3D 動作捕捉嘅位置。",
+						"我一直都鍾意解謎遊戲，所以編程上手都幾快。感覺好似多咗幾步嘅解題過程，係嗰種好嘅多。"
+					],
+					"demo": "conways",
+					"skills": ["演算法設計", "解題思維", "數值建模"],
+					"progs": ["python", "java", "matlab", "html"]
+				},
+				{
+					"title": "UROP 研究項目",
+					"subtitle": "本科生研究機會計劃",
+					"text": [
+						"做咗一個 UROP 項目，協助研究生研究超聲波介導嘅腦部藥物輸送。",
+						"個 idea 係用聚焦超聲波短暫打開血腦屏障，畀注射嘅藥物入到腦組織。",
+						"我幫手做 1MHz 同 300kHz 超聲波嘅實驗，仲有組織切片、顯微鏡觀察同 MATLAB 數據分析。"
+					],
+					"skills": ["低溫切片", "顯微鏡技術", "濕實驗室", "超聲波實驗", "數據分析"],
+					"progs": ["solidworks", "matlab"],
+					"img": [
+						"/images/timeline/urop4.png",
+						"/images/timeline/urop1.png",
+						"/images/timeline/urop2.png",
+						"/images/timeline/urop3.png"
+					]
+				},
+				{
+					"title": "物理治療遊戲（用 Unity 遊戲引擎）",
+					"text": [
+						"同十人團隊一齊做咗 Worm Up，一個 Unity RPG，目的係令在家做物理治療冇咁悶。",
+						"遊戲用咗運動小遊戲、動物角色同英國地標，整得親切兒童啲，又多啲樂趣。",
+						"遊戲入面所有 sprite 同 pixel art 都係我自己設計嘅，啱啱好畀我有機會將數位藝術嗰一面用喺實際項目度。",
+						"我哋用咗 Astra S 3D 鏡頭配 Nuitrack SDK 喺做運動嗰陣追蹤動作。",
+						"玩家進度同物理治療數據會儲存到 Firebase，自動處理之後再透過一個 Wix 網站畀物理治療師睇。"
+					],
+					"skills": ["遊戲開發", "Sprite 同 Pixel Art", "3D 動作追蹤", "雲端數據儲存", "團隊合作"],
+					"progs": ["procreate", "unity", "c-sharp", "nuitrack", "firebase"],
+					"inlineimg": "/images/timeline/dapp2.gif",
+					"img": [
+						"/images/timeline/dapp.png",
+						"/images/timeline/dapp4.png",
+						"/images/timeline/dapp3.gif"
+					]
+				},
+				{
+					"title": "畢業論文：MRI 動作校正——DISORDER 嘅局限",
+					"text": [
+						"我嘅論文研究 MRI 入面嘅動作校正——因為採集時間好長，病人就算只係細微郁動都會令掃描變模糊。",
+						"我集中研究 DISORDER——一個 2020 年提出嘅重建方法，用嚟喺掃描完之後校正剛體運動。",
+						"個項目探討 DISORDER 同 bSSFP 序列嘅組合幾掂，同埋呢個組合喺邊啲情況開始出問題。"
+					],
+					"skills": ["傅立葉空間", "醫學影像", "MRI", "動作校正", "技術寫作"],
+					"progs": ["matlab", "latex"],
+					"img": ["/images/timeline/fyp4.png", "/images/timeline/fyp1.gif"]
+				},
+				{
+					"title": "以一級榮譽畢業，攞到生物工程 MEng 學位",
+					"subtitle": "生物醫學工程：計算方向",
+					"date": "2024 年秋",
+					"img": ["/images/timeline/grad-2.JPG"]
+				},
+				{ "title": "曼徹斯特", "subtitle": "英國" },
+				{
+					"title": "加入 THG Ingenuity 嘅 Accelerator 計劃——畢業軟件工程師",
+					"date": "2024 年秋",
+					"text": [
+						"加入咗 THG 嘅 Technology and Innovation Accelerator，一個為期六個月嘅畢業生培訓計劃，混合教學課同實際項目工作。",
+						"喺 Python、Java、資料庫、網頁開發、數據科學、操作系統同軟件工程實踐嗰邊打好咗更紮實嘅基礎。",
+						"透過團隊項目、工作坊、技術分享同匯報，多咗接觸敏捷開發、CI、測試、重構，同埋大型電子商務系統係點樣砌埋一齊。",
+						"項目工作涵蓋 React/Vite 前端、Astro、Spring Boot REST API、PostgreSQL/JPA、Docker Compose、Gradle/Maven 構建，仲有少少 Kubernetes/kind。",
+						"對我嚟講係由大學項目過渡到生產工程嘅一條好橋，特別係學識點同其他工程師合作處理真實嘅商業問題。"
+					],
+					"skills": [
+						"全端開發",
+						"REST API 設計",
+						"資料庫建模",
+						"API 調用",
+						"容器化",
+						"敏捷方法",
+						"CI/CD",
+						"測試同重構",
+						"技術匯報"
+					],
+					"progs": [
+						"html",
+						"css",
+						"ts",
+						"react",
+						"astro",
+						"tailwind",
+						"python",
+						"java",
+						"spring",
+						"postgres",
+						"gradle",
+						"kubernetes",
+						"docker"
+					]
+				},
+				{
+					"title": "黑色星期五實時儀表板",
+					"text": [
+						"同另外兩位同事一齊做咗一個響應式實時儀表板，展示嚟自世界各地嘅黑色星期五購物活動。"
+					],
+					"video": ["/bf-data-stream.mp4"],
+					"skills": ["實時數據流", "數據可視化", "響應式設計"],
+					"progs": ["html", "css", "ts", "react"]
+				},
+				{
+					"title": "迷你項目：Flatmatch 網頁應用",
+					"text": [
+						"同另外三位同事一齊做咗一個全端嘅合租配對網頁應用。",
+						"功能包括用 Google Maps 同 Places 做地圖搜尋、用 cookie 管理登入 session，仲有由租屋網站抓返嚟嘅房源資料。",
+						"我哋亦都加咗即時聊天功能，畀用戶喺應用入面同潛在嘅合租夥伴傾偈。"
+					],
+					"img": [
+						"/images/timeline/flatmatch.png",
+						"/images/timeline/flatmatch5.png",
+						"/images/timeline/flatmatch8.png",
+						"/images/timeline/flatmatch6.png",
+						"/images/timeline/flatmatch7.png",
+						"/images/timeline/flatmatch1.png",
+						"/images/timeline/flatmatch2.png",
+						"/images/timeline/flatmatch3.png",
+						"/images/timeline/flatmatch4.png"
+					],
+					"skills": ["全端開發", "地理位置搜尋", "身份驗證同 Session", "網頁爬蟲", "即時聊天"],
+					"progs": ["html", "css", "ts", "react", "java", "spring", "postgres", "tailwind"]
+				},
+				{
+					"title": "THG Ingenuity 畢業軟件工程師——前端開發",
+					"date": "2025 年 4 月",
+					"text": [
+						"參與大型電子商務前端平台嘅工作，包括 React 同 Next.js 服務、共享 package、widget 同設計系統 library。",
+						"貢獻咗由 GraphQL 支援嘅前端功能，對接獨立嘅商務 API，處理產品、購物車、帳戶、內容同客戶資料。",
+						"亦都做過內部工具，用嚟管理品牌指引同主題，涵蓋主題、字體、頁眉、頁腳、widget、地區、角色同預覽流程。",
+						"之後轉去做 Astro + React 嘅店面工作，針對多租戶嘅電子商務網站，用 API 配置同共享店面組件。",
+						"接觸到一啲正經嘅店面功能，例如 PDP/PLP、購物車、禮品包裝、禮品留言、評論、心願單、推薦、店舖定位、結構化資料，仲有 Playwright/Cypress 測試覆蓋。"
+					],
+					"skills": [
+						"電子商務前端",
+						"設計系統",
+						"GraphQL 整合",
+						"多租戶店面",
+						"內部工具",
+						"SEO / 結構化資料",
+						"Feature Flag",
+						"無障礙",
+						"E2E 測試",
+						"代碼審查"
+					],
+					"progs": ["html", "css", "ts", "react", "nextjs", "astro", "tailwind", "gql"]
+				},
+				{
+					"title": "THG Ingenuity 軟件工程師",
+					"date": "2026 年 2 月",
+					"text": [
+						"轉去做更偏向 agentic 商務嘅工作，主要圍繞 AI 輔助購物體驗同超個人化工具。",
+						"幫手砌咗一個客戶分群嘅 audience builder，用 Next.js、PostgreSQL 同分析數據去定義受眾、預覽實時數量，仲對外提供畀其他系統用嘅收件人檢查介面。",
+						"參與咗購物助手後端嘅開發，包括串流式聊天回覆、產品搜尋工具、session 管理、用戶反饋、可觀測性，同生產部署流程。",
+						"亦都參與咗用 Lit web component 整嘅店面 SDK，包含產品推薦輪播、launcher/sidebar 模式、分析 hook、用戶反饋、Vitest 覆蓋同 Playwright E2E 測試。"
+					],
+					"skills": [
+						"AI 輔助購物",
+						"LLM 工具調用",
+						"客戶分群",
+						"串流式介面",
+						"產品推薦",
+						"SDK 開發",
+						"Web Components",
+						"可觀測性",
+						"E2E 測試",
+						"生產部署"
+					],
+					"progs": [
+						"html",
+						"ts",
+						"nextjs",
+						"lit",
+						"python",
+						"fastapi",
+						"fastify",
+						"react",
+						"terraform",
+						"looker"
+					]
+				}
+			],
+			"end": {
+				"text": "而家",
+				"imglg": "/images/timeline/travel-lg.jpg",
+				"imgmd": "",
+				"imgsm": "/images/timeline/travel-sm.jpg"
+			}
 		}
 	},
 	"components": {
 		"bloxorz": {
-			"title": [
-				"純 CSS", "方塊滾滾"
-			]
+			"title": ["純 CSS", "方塊滾滾"]
 		},
 		"connectfour": {
 			"title": "四子棋 :)",
@@ -95,6 +330,14 @@
 				"firstplayer": "玩家先行",
 				"columns": "欄數",
 				"rows": "行數"
+			}
+		},
+		"conways": {
+			"instructions": "可以喺下面隨便畫圖案！",
+			"source": {
+				"text": "圖案嚟自",
+				"anchortext": "Simpsons contributor，公有領域，嚟自 Wikimedia Commons。",
+				"url": "https://commons.wikimedia.org/wiki/File:Stable_puffer_animation.gif"
 			}
 		},
 		"infscroll": {
@@ -141,6 +384,6 @@
 			"reset": "重設詞語",
 			"keyboard": "切換鍵盤",
 			"close": "關閉"
-	}
+		}
 	}
 }

@@ -9,7 +9,6 @@ const LanguageSettingsModal: React.FC<LanguageSettingsModalProps> = ({ data }) =
 	const { i18n, lang, currentLang } = window;
 
 	const changeLanguage = (e: string) => {
-		console.log(e);
 		const newLang = e;
 		document.cookie = `lang=${newLang}; path=/; max-age=31536000`;
 		window.location.reload();

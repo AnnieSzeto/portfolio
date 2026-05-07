@@ -15,7 +15,7 @@ function diskLookup(icon: string): string {
 	return files?.[filepath] as string;
 }
 
-const svgString = diskLookup(icon); //localsLookup(icon) ||
+const svgString = diskLookup(icon);
 
 let attributes;
 let innerHtml;
@@ -36,10 +36,10 @@ try {
 		attributes = svg?.attributes;
 		innerHtml = svg?.innerHTML;
 	} else {
-		console.log('No svg found:', icon);
+		console.warn('No svg found:', icon);
 	}
 } catch {
-	console.log('Error parsing svg', svgString);
+	console.warn('Error parsing svg', svgString);
 }
 
 const fallbackInnerHtml =

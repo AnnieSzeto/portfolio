@@ -8,7 +8,10 @@ import ModalContent from './ModalContent';
 	class="bg-neutral mt-auto min-h-100 min-w-full cursor-pointer overflow-y-auto rounded-t-2xl sm:m-auto sm:min-h-50 sm:max-w-4/5 sm:min-w-60 sm:rounded-lg"
 	aria-modal="false"
 >
-	<button type="button" class="modal-close-button absolute top-3 right-3 z-20 flex cursor-pointer items-end">
+	<button
+		type="button"
+		class="modal-close-button absolute top-3 right-3 z-20 flex cursor-pointer items-end"
+	>
 		<Icon icon="cross" class="h-6 w-6" />
 	</button>
 	<div class="min-h-100 sm:min-h-50">
@@ -23,9 +26,13 @@ import ModalContent from './ModalContent';
 	function closeWithTransition() {
 		if (window.innerWidth < 640) {
 			modal.style.translate = '';
-			modal.addEventListener('transitionend', () => {
-				modal.close();
-			}, { once: true });
+			modal.addEventListener(
+				'transitionend',
+				() => {
+					modal.close();
+				},
+				{ once: true }
+			);
 		} else {
 			modal.close();
 		}
@@ -41,7 +48,6 @@ import ModalContent from './ModalContent';
 		key: '',
 		data: {},
 		open: (key: string, data = {}) => {
-			console.log('open seseme!');
 			if (!key) return;
 			window.components.modal.key = key;
 			window.components.modal.data = data;

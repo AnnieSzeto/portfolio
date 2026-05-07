@@ -5,7 +5,9 @@
 				{ "src": "/", "text": "回到主页 :)" },
 				{ "src": "/samplecomponents", "text": "组件样本" },
 				{ "src": "/miniprojects", "text": "迷你项目" }
-			]
+			],
+			"explore": "浏览其他页面：",
+			"findme": "在以下平台找到我:"
 		},
 		"settings": {
 			"text": "网站设置",
@@ -68,9 +70,9 @@
 			"view": "查看"
 		},
 		"timeline": {
-			"title": "Where was I?",
+			"title": "我去过哪里？",
 			"start": {
-				"title": "starting point -- HONG KONG",
+				"title": "起点 —— 香港",
 				"imgs": [
 					{ "url": "/images/timeline/hk1-lg.JPG", "aspect": 1.33 },
 					{ "url": "/images/timeline/hk2-sm.JPG", "aspect": 1.33 },
@@ -88,85 +90,219 @@
 			},
 			"pts": [
 				{
-					"title": "Secondary Education: Harrow International School Hong Kong",
-					"date": "~Summer 2020",
+					"title": "中学：哈罗香港国际学校",
+					"date": "约 2020 年夏",
 					"text": [
-						"Completed IGCSEs and International A-Levels at Harrow International School Hong Kong.",
-						"International A-Levels: Maths (A*), Further Maths (A*), Physics (A*), Chemistry (A)",
-						"IGCSEs: 11 subjects—8 at grade A* (Further Pure Mathematics, Mathematics, Biology, Chemistry, Physics, Geography, Religious Studies, Chinese); English Literature & Language (9), Fine Arts (8) under the updated 9-1 grading."
+						"在哈罗香港国际学校完成了 IGCSE 和国际 A-Level 课程。",
+						"很专注地修读了数学和理科——A-Level 选了数学、进阶数学、物理和化学——大概也是从那时开始觉得工程是个理所当然的下一步。",
+						"IGCSE 也修了 Fine Arts——艺术和设计一直都是我长期的兴趣，课业以外也持续在玩，最近主要是在弄数位艺术。"
 					],
-					"img": ["/images/timeline/harrow-4.JPG"]
+					"img": ["/images/timeline/harrow-4.JPG", "/images/timeline/harrow-3.JPG"]
 				},
-				{ "title": "LONDON" },
+				{ "title": "伦敦", "subtitle": "英国" },
 				{
-					"title": "University: Imperial College London",
-					"date": "Fall 2020",
-					"subtitle": "Biomedical Engineering student",
+					"title": "大学：伦敦帝国理工学院",
+					"date": "2020 年秋",
+					"subtitle": "生物医学工程学生",
 					"img": ["/images/timeline/imperial1-lg.jpg"]
 				},
 				{
-					"title": "First interaction with programming",
-					"text": ["Conways game of life", "DNA encoding"],
-					"demo": "conways"
+					"title": "第一次正式接触编程",
+					"text": [
+						"就是在这里开始正式接触编程的。",
+						"从基础开始：MATLAB 课业、Conway's Game of Life、Python 写 DNA 编码，还有一个小小的井字棋。",
+						"也用代码来解工程问题，比如建模血流速度分布、重建 3D 动作捕捉的位置。",
+						"我一直都喜欢解谜游戏，所以编程上手得挺快。感觉就像多了几步的解题过程，那种好的多。"
+					],
+					"demo": "conways",
+					"skills": ["算法设计", "解题思维", "数值建模"],
+					"progs": ["python", "java", "matlab", "html"]
 				},
 				{
-					"title": "UROP Research Project",
-					"date": "Summer 2022",
+					"title": "UROP 研究项目",
+					"subtitle": "本科生研究机会计划",
 					"text": [
-						"Participated in an Undergraduate Research Opportunity Project assisting postgraduates researching ultrasound-mediated drug delivery to the brain.",
-						"The blood-brain barrier normally prevents most drugs from entering brain tissue. The technique used focuses ultrasound bursts towards the targeted area of the blood brain barrier, causing the barrier to vibrate and flex, creating gaps between the cells large enough for the injected drugs to pass through it.",
-						"The ultrasound signal used in this uses amplitude modulation with specific 1-2-1 pulse ratios that helps isolate the barrier's response signal by cancelling the returning echoes after reflecting from the surrounding tissue.",
-						"Experiments were conducted using mice with 1MHz and 300kHz ultrasound frequencies."
+						"做了一个 UROP 项目，协助研究生进行超声波介导的脑部药物输送研究。",
+						"想法是用聚焦超声波短暂打开血脑屏障，让注射的药物能够进入脑组织。",
+						"我帮忙做 1MHz 和 300kHz 超声波的实验，还有组织切片、显微镜观察和 MATLAB 数据分析。"
 					],
-					"skills": ["solidworks", "cryostat sectioning", "matlab", "microscopy", "wet labs"],
+					"skills": ["低温切片", "显微镜技术", "湿实验室", "超声波实验", "数据分析"],
+					"progs": ["solidworks", "matlab"],
 					"img": [
+						"/images/timeline/urop4.png",
 						"/images/timeline/urop1.png",
 						"/images/timeline/urop2.png",
-						"/images/timeline/urop1.png",
-						"/images/timeline/urop2.png"
+						"/images/timeline/urop3.png"
 					]
 				},
 				{
-					"title": "Physiotherapy game (with Unity Game Engine)",
-					"text": ["show sprites!! (gifs?)"],
-					"skills": ["procreate", "unity"],
-					"img": ["/images/timeline/dapp.png", "/images/timeline/dapp4.png"]
-				},
-				{
-					"title": "Thesis: MRI motion correction—Limitations of DISORDER",
+					"title": "物理治疗游戏（用 Unity 游戏引擎）",
 					"text": [
-						"MRI provides detailed 3D images without radiation, but scans take minutes—making patient motion a significant challenge. Even small movements cause blurring and artifacts.",
-						"DISORDER (2020) is an algorithm that retrospectively corrects for rigid-body motion by [brief explanation of mechanism]. My thesis investigated its limitations when applied to bSSFP sequences, which [explain why bSSFP is relevant].",
-						"Key findings: [your conclusions]"
+						"和十人团队一起做了 Worm Up，一个 Unity RPG，目的是让在家做物理治疗不那么重复无聊。",
+						"游戏用了运动小游戏、动物角色和英国地标等元素，做得比较亲切儿童，也多一点乐趣。",
+						"游戏里所有的 sprite 和像素艺术都是我自己设计的，正好给我一个机会把数位艺术那一面用在实际项目上。",
+						"我们用了 Astra S 3D 摄像机配合 Nuitrack SDK 在做运动时追踪动作。",
+						"玩家进度和物理治疗数据会储存到 Firebase，自动处理之后再透过一个 Wix 网站展示给物理治疗师看。"
 					],
-					"skills": ["matlab"],
-					"img": ["https://placehold.co/600x400/gray/white"]
+					"skills": ["游戏开发", "Sprite 与像素艺术", "3D 动作追踪", "云端数据储存", "团队协作"],
+					"progs": ["procreate", "unity", "c-sharp", "nuitrack", "firebase"],
+					"inlineimg": "/images/timeline/dapp2.gif",
+					"img": [
+						"/images/timeline/dapp.png",
+						"/images/timeline/dapp4.png",
+						"/images/timeline/dapp3.gif"
+					]
 				},
 				{
-					"title": "Graduate with MEng first in BioEngineering",
-					"subtitle": "Biomedical Engineering: Computational Stream",
-					"date": "Fall 2024",
+					"title": "毕业论文：MRI 动作校正——DISORDER 的局限性",
+					"text": [
+						"我的论文研究的是 MRI 中的动作校正，因为采集时间很长，病人即使有很小的动作也会让扫描变模糊。",
+						"我聚焦在 DISORDER 上——这是 2020 年提出的一种重建方法，用来在扫描后校正刚体运动。",
+						"项目探讨了 DISORDER 在 bSSFP 序列上的表现，以及这个组合在哪些情况下会开始出问题。"
+					],
+					"skills": ["傅立叶空间", "医学影像", "MRI", "动作校正", "技术写作"],
+					"progs": ["matlab", "latex"],
+					"img": ["/images/timeline/fyp4.png", "/images/timeline/fyp1.gif"]
+				},
+				{
+					"title": "以一等荣誉毕业，获得生物工程 MEng 学位",
+					"subtitle": "生物医学工程：计算方向",
+					"date": "2024 年秋",
 					"img": ["/images/timeline/grad-2.JPG"]
 				},
-				{ "title": "MANCHESTER" },
+				{ "title": "曼彻斯特", "subtitle": "英国" },
 				{
-					"title": "Joins THG Ingenuity as Accelerator - Graduate Software Engineer",
-					"date": "Fall 2024",
-					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
-					"img": ["https://placehold.co/600x400/gray/white"]
+					"title": "加入 THG Ingenuity 的 Accelerator 计划——毕业软件工程师",
+					"date": "2024 年秋",
+					"text": [
+						"加入了 THG 的 Technology and Innovation Accelerator，一个为期六个月的毕业生培训计划，结合教学课程和实际项目工作。",
+						"在 Python、Java、数据库、网页开发、数据科学、操作系统和软件工程实践方面打下了更扎实的基础。",
+						"通过团队项目、工作坊、技术分享和报告，更多接触到敏捷开发、CI、测试、重构，以及大型电子商务系统是怎么组合起来的。",
+						"项目工作涵盖了 React/Vite 前端、Astro、Spring Boot REST API、PostgreSQL/JPA、Docker Compose、Gradle/Maven 构建，还有一点 Kubernetes/kind。",
+						"对我来说是从大学项目过渡到生产工程的一座好桥梁，特别是学习怎么和其他工程师合作处理真实的业务问题。"
+					],
+					"skills": [
+						"全栈开发",
+						"REST API 设计",
+						"数据库建模",
+						"API 调用",
+						"容器化",
+						"敏捷方法",
+						"CI/CD",
+						"测试与重构",
+						"技术汇报"
+					],
+					"progs": [
+						"html",
+						"css",
+						"ts",
+						"react",
+						"astro",
+						"tailwind",
+						"python",
+						"java",
+						"spring",
+						"postgres",
+						"gradle",
+						"kubernetes",
+						"docker"
+					]
 				},
 				{
-					"title": "Mini proejcts: Black friday data stream, flatmatch webapp",
-					"text": ["tesdflakssakjd sadlfjalksd asdkjf alskdjflasjdflkasdj lkdafj lsa"],
-					"img": ["https://placehold.co/600x400/gray/white"]
+					"title": "黑色星期五实时仪表板",
+					"text": [
+						"和另外两位同事一起做了一个响应式实时仪表板，展示来自世界各地的黑色星期五购物活动。"
+					],
+					"video": ["/bf-data-stream.mp4"],
+					"skills": ["实时数据流", "数据可视化", "响应式设计"],
+					"progs": ["html", "css", "ts", "react"]
 				},
 				{
-					"title": "Graduate Software Engineer as Front End developer",
-					"date": "April 2025",
-					"img": ["https://placehold.co/600x400/gray/white"]
+					"title": "迷你项目：Flatmatch 网页应用",
+					"text": [
+						"和另外三位同事一起做了一个全栈的合租配对网页应用。",
+						"功能包括用 Google Maps 和 Places 做地图搜索、用 cookie 管理登录会话，还有从租屋网站抓取的房源数据。",
+						"我们也加了即时聊天功能，让用户可以在应用内和潜在的合租伙伴沟通。"
+					],
+					"img": [
+						"/images/timeline/flatmatch.png",
+						"/images/timeline/flatmatch5.png",
+						"/images/timeline/flatmatch8.png",
+						"/images/timeline/flatmatch6.png",
+						"/images/timeline/flatmatch7.png",
+						"/images/timeline/flatmatch1.png",
+						"/images/timeline/flatmatch2.png",
+						"/images/timeline/flatmatch3.png",
+						"/images/timeline/flatmatch4.png"
+					],
+					"skills": ["全栈开发", "地理位置搜索", "身份验证与会话", "网页爬虫", "即时聊天"],
+					"progs": ["html", "css", "ts", "react", "java", "spring", "postgres", "tailwind"]
+				},
+				{
+					"title": "THG Ingenuity 毕业软件工程师——前端开发",
+					"date": "2025 年 4 月",
+					"text": [
+						"参与大型电子商务前端平台的工作，包括 React 和 Next.js 服务、共享套件、widget 和设计系统库。",
+						"贡献了由 GraphQL 支援的前端功能，对接独立的商务 API，处理产品、购物车、账户、内容和客户数据。",
+						"也做过内部工具，用于品牌指南和主题管理，涵盖主题、字体、页眉、页脚、widget、地区、角色和预览流程。",
+						"后来转去做 Astro + React 的店面工作，针对多租户电子商务网站，使用 API 配置和共享店面组件。",
+						"接触到一些正经的店面功能，例如 PDP/PLP、购物车、礼品包装、礼品留言、评论、心愿单、推荐、店铺定位、结构化数据，以及 Playwright/Cypress 测试覆盖。"
+					],
+					"skills": [
+						"电子商务前端",
+						"设计系统",
+						"GraphQL 整合",
+						"多租户店面",
+						"内部工具",
+						"SEO / 结构化数据",
+						"功能开关",
+						"无障碍",
+						"E2E 测试",
+						"代码审查"
+					],
+					"progs": ["html", "css", "ts", "react", "nextjs", "astro", "tailwind", "gql"]
+				},
+				{
+					"title": "THG Ingenuity 软件工程师",
+					"date": "2026 年 2 月",
+					"text": [
+						"转向更偏向 agentic 商务的工作，主要围绕 AI 辅助购物体验和超个性化工具。",
+						"协助打造了一个客户分群的 audience builder，使用 Next.js、PostgreSQL 和分析数据来定义受众、预览实时计数，并对外提供收件人检查接口给其他系统用。",
+						"参与了购物助手后端的开发，包括串流式聊天回复、产品搜索工具、会话管理、用户反馈、可观测性，以及生产部署流程。",
+						"也参与了用 Lit web component 实现的店面 SDK，包含产品推荐轮播、launcher/sidebar 模式、分析钩子、用户反馈、Vitest 覆盖和 Playwright E2E 测试。"
+					],
+					"skills": [
+						"AI 辅助购物",
+						"LLM 工具调用",
+						"客户分群",
+						"串流式介面",
+						"产品推荐",
+						"SDK 开发",
+						"Web Components",
+						"可观测性",
+						"E2E 测试",
+						"生产部署"
+					],
+					"progs": [
+						"html",
+						"ts",
+						"nextjs",
+						"lit",
+						"python",
+						"fastapi",
+						"fastify",
+						"react",
+						"terraform",
+						"looker"
+					]
 				}
 			],
-			"end": "Now"
+			"end": {
+				"text": "现在",
+				"imglg": "/images/timeline/travel-lg.jpg",
+				"imgmd": "",
+				"imgsm": "/images/timeline/travel-sm.jpg"
+			}
 		}
 	},
 	"components": {
@@ -197,10 +333,10 @@
 			}
 		},
 		"conways": {
-			"instructions": "Feel free to draw a pattern below!",
+			"instructions": "可以在下面随便画图案！",
 			"source": {
-				"text": "Pattern taken from",
-				"anchortext": "Simpsons contributor, Public domain, via Wikimedia Commons.",
+				"text": "图案取自",
+				"anchortext": "Simpsons contributor，公有领域，来自 Wikimedia Commons。",
 				"url": "https://commons.wikimedia.org/wiki/File:Stable_puffer_animation.gif"
 			}
 		},

@@ -7,7 +7,7 @@
 				{ "src": "/miniprojects", "text": "Mini Projects" }
 			],
 			"explore": "Explore other pages:",
-			"findme": "Find me on"
+			"findme": "Find me on:"
 		},
 		"settings": {
 			"text": "Site Settings",
@@ -99,9 +99,9 @@
 					"title": "Secondary Education: Harrow International School Hong Kong",
 					"date": "~Summer 2020",
 					"text": [
-						"Completed IGCSEs and International A-Levels at Harrow International School Hong Kong.",
-						"International A-Levels: Maths (A*), Further Maths (A*), Physics (A*), Chemistry (A)",
-						"IGCSEs: 11 subjects—8 at grade A* (Further Pure Mathematics, Mathematics, Biology, Chemistry, Physics, Geography, Religious Studies, Chinese); English Literature & Language (9), Fine Arts (8) under the updated 9-1 grading."
+						"Did my IGCSEs and International A-Levels at Harrow International School Hong Kong.",
+						"Leaned hard into the maths and sciences—Maths, Further Maths, Physics, and Chemistry at A-Level—which is roughly when engineering started looking like the obvious next step.",
+						"Took Fine Arts at IGCSE too—art and design has been a long-running interest of mine, and one I've kept up outside of academics, mostly dabbling in digital art these days."
 					],
 					"img": ["/images/timeline/harrow-4.JPG", "/images/timeline/harrow-3.JPG"]
 				},
@@ -115,29 +115,30 @@
 				{
 					"title": "First contact with programming",
 					"text": [
-						"first introduced to coding here, where i (rephrase: fell in love)",
-						"coursework using matlab",
-						"fluid mechanics: modelling blood velocity profile using Power law and Casson models, )",
-						"solid mechanics: reconstructing 3D positions of optical mocap (motion capture) tracking system ",
-						"Conways game of life",
-						"simple DNA encoding with python",
-						"tic tac toe",
-						"p much the 101 basics and i found it real fun",
-						"background with puzzle games, programming is basically problem solving?"
+						"This was where i first properly got into coding.",
+						"Started with the basics: MATLAB coursework, Conway's Game of Life, DNA encoding in Python, and a tiny tic-tac-toe game.",
+						"Also used code for engineering problems, like modelling blood velocity profiles and reconstructing 3D motion capture positions.",
+						"I've always liked puzzle games, so programming clicked pretty quickly. It felt like problem solving with extra steps, in a good way."
 					],
 					"demo": "conways",
+					"skills": ["Algorithm Design", "Problem Solving", "Numerical Modelling"],
 					"progs": ["python", "java", "matlab", "html"]
 				},
 				{
 					"title": "UROP Research Project",
 					"subtitle": "Undergraduate Research Opportunities Programme",
 					"text": [
-						"Participated in a UROP Project assisting postgraduates researching ultrasound-mediated drug delivery to the brain.",
-						"The blood-brain barrier normally prevents most drugs from entering brain tissue. The technique used focuses ultrasound bursts towards the targeted area of the blood brain barrier, causing the barrier to vibrate and flex, creating gaps between the cells large enough for the injected drugs to pass through it.",
-						"The ultrasound signal used in this uses amplitude modulation with specific 1-2-1 pulse ratios that helps isolate the barrier's response signal by cancelling the returning echoes after reflecting from the surrounding tissue.",
-						"Experiments were conducted using mice with 1MHz and 300kHz ultrasound frequencies."
+						"Worked on a UROP project supporting postgraduate research into ultrasound-mediated drug delivery to the brain.",
+						"The idea was to use focused ultrasound to temporarily open the blood-brain barrier, letting injected drugs reach brain tissue.",
+						"I helped with experiments using 1MHz and 300kHz ultrasound, plus tissue sectioning, microscopy, and MATLAB analysis."
 					],
-					"skills": ["Cryostat Sectioning", "Microscopy", "Wet Labs"],
+					"skills": [
+						"Cryostat Sectioning",
+						"Microscopy",
+						"Wet Labs",
+						"Ultrasound Experimentation",
+						"Data Analysis"
+					],
 					"progs": ["solidworks", "matlab"],
 					"img": [
 						"/images/timeline/urop4.png",
@@ -147,20 +148,20 @@
 					]
 				},
 				{
-					"title": "Ant scale?? do i even want this here"
-				},
-				{
 					"title": "Physiotherapy game (with Unity Game Engine)",
 					"text": [
-						"Collaborated with nine other students and designed a 2D RPG with 3D minigames using Unity to encourage home physiotherapy",
-						"Used infrared camera paired with Nuitrack SDK to track user movements",
-						"",
-						"Patients suffering long-term disabilities are prone to disinterest in completing home-based physiotherapy due to its monotonous nature, despite it being a vital supplement to in-clinic sessions. A survey conducted revealed that only 27% of youths regularly completed their prescribed home-based therapy. Our aim was thus to create an exergaming solution to incentivise home-based therapy, while simultaneously collecting and processing movement data that may aid in tracking patients’ progress",
-						"",
-						"Evaluating existing game engines, motion capture models and demographic preferences, we selected Unity as a platform to create an RPG-based game, Worm Up, that included exercise-based minigames and utilised the Nuitrack SDK and 3D camera Astra S for skeletal tracking.",
-						"Features, including animal avatars and familiar UK landmarks in gameplay, make it suitable for children, while maintaining interest in the storyline.",
-						"Measures of the player’s progress, such as character level, in-game location, and avatar, as well as physiotherapeutic data are logged automatically into a Google Firebase database at the end of each session.",
-						"Data is exported from Firebase at fixed intervals by the application Flatly, after which it is automatically processed and uploaded for the physiotherapist to log in and access on our Wix website."
+						"Worked with a team of ten to build Worm Up, a Unity RPG designed to make home physiotherapy feel less repetitive.",
+						"The game used exercise-based minigames, animal avatars, and UK landmarks to keep it child-friendly and a bit more fun.",
+						"I designed all the sprites and pixel art in the game myself, which was a nice excuse to put the digital art side of things to use on an actual project.",
+						"We used an Astra S 3D camera with the Nuitrack SDK to track movement during exercises.",
+						"Player progress and physiotherapy data were saved to Firebase, processed automatically, and surfaced through a Wix site for physiotherapists."
+					],
+					"skills": [
+						"Game Development",
+						"Sprite & Pixel Art",
+						"3D Motion Tracking",
+						"Cloud Data Storage",
+						"Team Collaboration"
 					],
 					"progs": ["procreate", "unity", "c-sharp", "nuitrack", "firebase"],
 					"inlineimg": "/images/timeline/dapp2.gif",
@@ -173,19 +174,16 @@
 				{
 					"title": "Thesis: MRI motion correction—Limitations of DISORDER",
 					"text": [
-						"MRI provides detailed 3D images without radiation, but scans take minutes—making patient motion a significant challenge. Even small movements cause blurring and artifacts.",
-						"DISORDER (2020) is an algorithm that retrospectively corrects for rigid-body motion by [brief explanation of mechanism]. My thesis investigated its limitations when applied to bSSFP sequences, which [explain why bSSFP is relevant].",
-						"",
-						"MRI is a non-invasive imaging technology mainly used in medicine that allows detailed insight into the composition of tissue.",
-						"MRI imaging has always been sensitive to subject motion, primarily due to the long period required for MRI acquisition. Many motion correction methods have been produced in the last few decades, such as DISORDER (Distributed and Incoherent Sample Orders for Reconstruction Deblurring using Encoding Redundancy), introduced in 2020.",
-						"This project aims to optimise using the DISORDER framework in tandem with the bSSFP pulse sequence for MRI imaging to correct for rigid body motion."
+						"My thesis looked at motion correction in MRI, where even small patient movements can blur a scan because acquisition takes so long.",
+						"I focused on DISORDER, a 2020 reconstruction method for correcting rigid-body motion after the scan.",
+						"The project explored how well DISORDER works with bSSFP sequences, and where that combination starts to struggle."
 					],
 					"skills": ["Fourier Space", "Medical Imaging", "MRI", "Motion Correction"],
 					"progs": ["matlab", "latex"],
 					"img": ["/images/timeline/fyp4.png", "/images/timeline/fyp1.gif"]
 				},
 				{
-					"title": "Graduate with MEng first in BioEngineering",
+					"title": "Graduated with MEng First Class Honours in BioEngineering",
 					"subtitle": "Biomedical Engineering: Computational Stream",
 					"date": "Fall 2024",
 					"img": ["/images/timeline/grad-2.JPG"]
@@ -194,25 +192,55 @@
 				{
 					"title": "Joins THG Ingenuity as Accelerator - Graduate Software Engineer",
 					"date": "Fall 2024",
-					"progs": ["html", "css", "ts", "react", "astro", "tailwind", "python", "java", "spring"]
+					"text": [
+						"Joined THG's Technology and Innovation Accelerator, a six-month graduate programme mixing taught modules with practical project work.",
+						"Built stronger foundations across Python, Java, databases, web development, data science, operating systems, and software engineering practices.",
+						"Worked through team projects, workshops, tech talks, and presentations, with more exposure to agile working, CI, testing, refactoring, and how large e-commerce systems fit together.",
+						"Project work covered React/Vite frontends, Astro, Spring Boot REST APIs, PostgreSQL/JPA, Docker Compose, Gradle/Maven builds, and a bit of Kubernetes/kind.",
+						"It was a good bridge from university projects into production engineering, especially learning how to work with other engineers on real business problems."
+					],
+					"skills": [
+						"Full-Stack Development",
+						"REST API Design",
+						"Database Modelling",
+						"API Consumption",
+						"Containerisation",
+						"Agile Methods",
+						"CI/CD",
+						"Testing & Refactoring",
+						"Technical Presentations"
+					],
+					"progs": [
+						"html",
+						"css",
+						"ts",
+						"react",
+						"astro",
+						"tailwind",
+						"python",
+						"java",
+						"spring",
+						"postgres",
+						"gradle",
+						"kubernetes",
+						"docker"
+					]
 				},
 				{
 					"title": "Black Friday Live Dashboard",
 					"text": [
-						"Collaborated with two others to create a webapp for both mobile and desktop browsers that would display live data stream from purchases around the world"
+						"Worked with two others on a responsive live dashboard showing Black Friday purchase activity from around the world."
 					],
 					"video": ["/bf-data-stream.mp4"],
-					"skills": ["Live data stream handling"],
+					"skills": ["Live Data Streaming", "Data Visualisation", "Responsive Design"],
 					"progs": ["html", "css", "ts", "react"]
 				},
 				{
 					"title": "Mini project: Flatmatch Webapp",
 					"text": [
-						"Created a fullstack webapp with three others",
-						"app has live chat feature using (??)",
-						"uses Google maps API as well as places for search and location",
-						"has login authentication using encoded(?) password and cookies",
-						"webscraped from rightmove(?)"
+						"Built a full-stack flatmate-matching webapp with three others.",
+						"It had map-based search using Google Maps and Places, login sessions with cookies, and listing data scraped from property sites.",
+						"We also added live chat so users could message potential flatmates in the app."
 					],
 					"img": [
 						"/images/timeline/flatmatch.png",
@@ -225,19 +253,36 @@
 						"/images/timeline/flatmatch3.png",
 						"/images/timeline/flatmatch4.png"
 					],
-					"skills": ["Google Maps API"],
+					"skills": [
+						"Full-Stack Development",
+						"Geolocation Search",
+						"Authentication & Sessions",
+						"Web Scraping",
+						"Real-Time Chat"
+					],
 					"progs": ["html", "css", "ts", "react", "java", "spring", "postgres", "tailwind"]
 				},
 				{
 					"title": "Graduate Software Engineer as Front End developer at THG Ingenuity",
 					"date": "April 2025",
 					"text": [
-						"E-Commerce website ???mono? repo?? with nextjs",
-						"kubernetes and argo control?",
-						"fastly cdn",
-						"migration to Astro proj",
-						"graphql backend api calls",
-						"example features??? gift wrapping???revieve?3rd party integrations like hullabalook?"
+						"Worked across large-scale e-commerce frontend platforms, including React and Next.js services, shared packages, widgets, and design-system libraries.",
+						"Contributed to GraphQL-backed frontend features that integrated with separate commerce APIs for product, basket, account, content, and customer data.",
+						"Worked on internal tooling for brand guidelines and theme management, covering themes, fonts, headers, footers, widgets, locales, roles, and preview flows.",
+						"Moved into Astro + React storefront work for multi-tenant e-commerce sites, using API-backed configuration and shared storefront components.",
+						"Touched proper storefront features like PDP/PLP, basket, gift wrapping, gift messages, reviews, wishlist, referrals, store locator, structured data, and Playwright/Cypress coverage."
+					],
+					"skills": [
+						"E-commerce Frontend",
+						"Design Systems",
+						"GraphQL Integration",
+						"Multi-tenant Storefronts",
+						"Internal Tooling",
+						"SEO / Structured Data",
+						"Feature Flags",
+						"Accessibility",
+						"E2E Testing",
+						"Code Review"
 					],
 					"progs": ["html", "css", "ts", "react", "nextjs", "astro", "tailwind", "gql"]
 				},
@@ -245,8 +290,22 @@
 					"title": "Software Engineer at THG Ingenuity",
 					"date": "Feb 2026",
 					"text": [
-						"Dive into AI with building new ai shopping assistant",
-						"using looker to build user audience? (not even me tho)"
+						"Moved into more agentic commerce work, mainly around AI-assisted shopping experiences and hyper-personalisation tooling.",
+						"Helped build an audience builder for customer segmentation, using Next.js, PostgreSQL, and analytics data to define audiences, preview live counts, and expose recipient checks for other systems.",
+						"Worked on the shopping assistant backend, including streaming chat responses, product search tools, session handling, feedback, observability, and production deployment flows.",
+						"Also contributed to the storefront SDK as a Lit web component, with product recommendation carousels, launcher/sidebar modes, analytics hooks, feedback, Vitest coverage, and Playwright E2E tests."
+					],
+					"skills": [
+						"AI-assisted Shopping",
+						"LLM Tool Use",
+						"Customer Segmentation",
+						"Streaming Interfaces",
+						"Product Recommendations",
+						"SDK Development",
+						"Web Components",
+						"Observability",
+						"E2E Testing",
+						"Production Deployment"
 					],
 					"progs": [
 						"html",
@@ -264,6 +323,7 @@
 			],
 			"end": {
 				"text": "Now",
+				"blurb": "Going wherever the wind takes me from here. Excited to find out where that is.",
 				"imglg": "/images/timeline/travel-lg.jpg",
 				"imgmd": "",
 				"imgsm": "/images/timeline/travel-sm.jpg"
