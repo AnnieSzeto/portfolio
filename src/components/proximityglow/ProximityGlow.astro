@@ -75,7 +75,7 @@ type Card = {
 	const IDLE_DELAY = 600;
 	const TILT_RANGE = 25;
 	const TILT_DEADZONE = 1.5;
-	const SMOOTHING = 0.08;
+	const SMOOTHING = 0.1;
 
 	const root = document.querySelector<HTMLElement>('#prox-glow');
 	const grid = document.querySelector<HTMLElement>('#prox-glow .pg-grid');
@@ -83,7 +83,7 @@ type Card = {
 	const tiltBtn = document.querySelector<HTMLButtonElement>('#prox-glow .pg-tilt-btn');
 
 	const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
-	const PROXIMITY = isTouchDevice ? 200 : 300;
+	const PROXIMITY = isTouchDevice ? 250 : 400;
 
 	let idleTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -107,7 +107,6 @@ type Card = {
 				card.style.setProperty('--start', String(angle + 90));
 			} else {
 				card.style.removeProperty('--active');
-				card.style.removeProperty('--start');
 			}
 			if (active > maxActive) maxActive = active;
 		}
@@ -169,18 +168,17 @@ type Card = {
 		tiltBtn?.classList.add('hidden');
 	};
 
-	if (isTouchDevice && 'DeviceOrientationEvent' in window) {
-		const requestPerm = (
-			DeviceOrientationEvent as unknown as {
-				requestPermission?: () => Promise<'granted' | 'denied'>;
-			}
-		).requestPermission;
+	if (isTouchDevice && typeof window.DeviceOrientationEvent !== 'undefined') {
+		const DOE = window.DeviceOrientationEvent as unknown as {
+			requestPermission?: () => Promise<'granted' | 'denied'>;
+		};
+		const requestPerm = DOE.requestPermission;
 
 		if (typeof requestPerm === 'function') {
 			tiltBtn?.classList.remove('hidden');
 			tiltBtn?.addEventListener('click', async () => {
 				try {
-					const result = await requestPerm();
+					const result = await requestPerm.call(DOE);
 					if (result === 'granted') startTilt();
 				} catch {
 					/* user dismissed */

@@ -31,146 +31,257 @@ const { row: startRow, col: startCol } = getCoord(grid, 2);
 const { row: endRow, col: endCol } = getCoord(grid, 3);
 ---
 
-<div class="bloxorz bg-main-clear rounded-t-lg relative overflow-hidden flex flex-col items-center justify-center outline-none " tabindex="0">
-  <div class="flex flex-col relative justify-self-start top-0 text-center">
-    <div class="flex flex-col sm:flex-row justify-center sm:gap-10 md:gap-20 items-center h-30 mt-10">
-      <h2 class="text-4xl flex gap-2 justify-center items-center font-bold">
-        {lang.components.bloxorz.title.map((t:string) => <span>{i18n(()=> t )}</span>)}
-      </h2>
-      <div id="bloxorz-title-cube" class="scale-60 sm:scale-80 md:scale-100">
-        <div class="face top"/>
-        <div class="face bottom"/>
-        <div class="face left"/>
-        <div class="face right"/>
-        <div class="face front"/>
-        <div class="face back"/>
-      </div>
-    </div>
-    <slot/>
-  </div>
-  <div class="bloxorz-scene scale-77 translate-x-2 md:translate-x-6 mt-10 md:mt-20 origin-top sm:scale-120 md:scale-150 lg:scale-170 xl:scale-190 h-80 sm:h-135 md:h-150 lg:h-170 xl:h-190">
-		<div class="bloxorz-grid mt-[-100px] pb-20 w-100 grid grid-cols-10 gap-0">
-			<div class="bloxorz-cuboid-pos h-fit w-fit" >
+<div
+	class="bloxorz bg-main-clear relative flex flex-col items-center justify-center overflow-hidden rounded-t-lg outline-none"
+	tabindex="0"
+>
+	<div class="relative top-0 flex flex-col justify-self-start text-center">
+		<div
+			class="mt-10 flex h-30 flex-col items-center justify-center sm:flex-row sm:gap-10 md:gap-20"
+		>
+			<h2 class="flex items-center justify-center gap-2 text-4xl font-bold">
+				{lang.components.bloxorz.title.map((t: string) => <span>{i18n(() => t)}</span>)}
+			</h2>
+			<div id="bloxorz-title-cube" class="scale-60 sm:scale-80 md:scale-100">
+				<div class="face top"></div>
+				<div class="face bottom"></div>
+				<div class="face left"></div>
+				<div class="face right"></div>
+				<div class="face front"></div>
+				<div class="face back"></div>
+			</div>
+		</div>
+		<slot />
+	</div>
+	<div
+		class="bloxorz-scene mt-10 h-80 origin-top translate-x-2 scale-77 sm:h-135 sm:scale-120 md:mt-20 md:h-150 md:translate-x-6 md:scale-150 lg:h-170 lg:scale-170 xl:h-190 xl:scale-190"
+	>
+		<div class="bloxorz-grid mt-[-100px] grid w-100 grid-cols-10 gap-0 pb-20">
+			<div class="bloxorz-cuboid-pos h-fit w-fit">
 				<div id="bloxorz-cuboid">
-					<div class="face top"/>
-					<div class="face bottom"/>
-					<div class="face left"/>
-					<div class="face right"/>
-					<div class="face front"/>
-					<div class="face back"/>
+					<div class="face top"></div>
+					<div class="face bottom"></div>
+					<div class="face left"></div>
+					<div class="face right"></div>
+					<div class="face front"></div>
+					<div class="face back"></div>
 				</div>
 			</div>
-			{grid.map((row, i) => row.map((block, j) => (
-        <div class="box h-10">
-          <input
-            type="radio"
-            name="position"
-            id={`pos-${i}-${j}-v`}
-            class={`${i === endRow && j === endCol && 'goal'}`}
-            checked={i === startRow && j === startCol}
-            disabled={block === 0}
-          />
-          <input
-            type="radio"
-            name="position"
-            id={`pos-${i}-${j}-hx`}
-            disabled={block === 0 || !grid[i]?.[j+1] || grid[i][j+1] === 0}
-          />
-          <input
-            type="radio"
-            name="position"
-            id={`pos-${i}-${j}-hy`}
-            disabled={block === 0 || !grid[i+1]?.[j] || grid[i+1][j] === 0}
-          />
-          {block === 1 || block === 2 ? (
-            <div class="bloxorz-tile"/>
-          ) : null}
-          
-        </div>
-			)))}
-			{grid.map((row, i) => row.map((_, j) => (
-        <div class="arrow-wrapper">
-          <div class="arrows" data-from={`pos-${i}-${j}-v`}>
-            <div class="opacity-10">{i}-{j}</div>
-            <label for={`pos-${i-2}-${j}-hy`} data-dir="up" class="bloxorz-arrow">↑</label>
-            <div class=""/>
-            <label for={`pos-${i}-${j-2}-hx`} data-dir="left" class="bloxorz-arrow">←</label>
-            <label for={`pos-${i+1}-${j}-hy`} data-dir="down" class="bloxorz-arrow">↓</label>
-            <label for={`pos-${i}-${j+1}-hx`} data-dir="right" class="bloxorz-arrow">→</label>
-          </div>
-          <div class="arrows" data-from={`pos-${i}-${j}-hx`}>
-            <div class="opacity-10">{i}-{j}</div>
-            <label for={`pos-${i-1}-${j}-hx`} data-dir="up" class="bloxorz-arrow">↑</label>
-            <div class=""/>
-            <label for={`pos-${i}-${j-1}-v`} data-dir="left" class="bloxorz-arrow">←</label>
-            <label for={`pos-${i+1}-${j}-hx`} data-dir="down" class="bloxorz-arrow">↓</label>
-            <label for={`pos-${i}-${j+2}-v`} data-dir="right" class="bloxorz-arrow">→</label>
-          </div>
-          <div class="arrows" data-from={`pos-${i}-${j}-hy`}>
-            <div class="opacity-10">{i}-{j}</div>
-            <label for={`pos-${i-1}-${j}-v`} data-dir="up" class="bloxorz-arrow">↑</label>
-            <div class=""/>
-            <label for={`pos-${i}-${j-1}-hy`} data-dir="left" class="bloxorz-arrow">←</label>
-            <label for={`pos-${i+2}-${j}-v`} data-dir="down" class="bloxorz-arrow">↓</label>
-            <label for={`pos-${i}-${j+1}-hy`} data-dir="right" class="bloxorz-arrow">→</label>
-          </div>
-        </div>
-      )))}
+			{
+				grid.map((row, i) =>
+					row.map((block, j) => (
+						<div class="box h-10">
+							<input
+								type="radio"
+								name="position"
+								id={`pos-${i}-${j}-v`}
+								class={`${i === endRow && j === endCol && 'goal'}`}
+								checked={i === startRow && j === startCol}
+								disabled={block === 0}
+							/>
+							<input
+								type="radio"
+								name="position"
+								id={`pos-${i}-${j}-hx`}
+								disabled={block === 0 || !grid[i]?.[j + 1] || grid[i][j + 1] === 0}
+							/>
+							<input
+								type="radio"
+								name="position"
+								id={`pos-${i}-${j}-hy`}
+								disabled={block === 0 || !grid[i + 1]?.[j] || grid[i + 1][j] === 0}
+							/>
+							{block === 1 || block === 2 ? <div class="bloxorz-tile" /> : null}
+						</div>
+					))
+				)
+			}
+			{
+				grid.map((row, i) =>
+					row.map((_, j) => (
+						<div class="arrow-wrapper">
+							<div class="arrows" data-from={`pos-${i}-${j}-v`}>
+								<div class="opacity-10">
+									{i}-{j}
+								</div>
+								<label
+									ontouchstart=""
+									for={`pos-${i - 2}-${j}-hy`}
+									data-dir="up"
+									class="bloxorz-arrow"
+								>
+									↑
+								</label>
+								<div class="" />
+								<label
+									ontouchstart=""
+									for={`pos-${i}-${j - 2}-hx`}
+									data-dir="left"
+									class="bloxorz-arrow"
+								>
+									←
+								</label>
+								<label
+									ontouchstart=""
+									for={`pos-${i + 1}-${j}-hy`}
+									data-dir="down"
+									class="bloxorz-arrow"
+								>
+									↓
+								</label>
+								<label
+									ontouchstart=""
+									for={`pos-${i}-${j + 1}-hx`}
+									data-dir="right"
+									class="bloxorz-arrow"
+								>
+									→
+								</label>
+							</div>
+							<div class="arrows" data-from={`pos-${i}-${j}-hx`}>
+								<div class="opacity-10">
+									{i}-{j}
+								</div>
+								<label
+									ontouchstart=""
+									for={`pos-${i - 1}-${j}-hx`}
+									data-dir="up"
+									class="bloxorz-arrow"
+								>
+									↑
+								</label>
+								<div class="" />
+								<label
+									ontouchstart=""
+									for={`pos-${i}-${j - 1}-v`}
+									data-dir="left"
+									class="bloxorz-arrow"
+								>
+									←
+								</label>
+								<label
+									ontouchstart=""
+									for={`pos-${i + 1}-${j}-hx`}
+									data-dir="down"
+									class="bloxorz-arrow"
+								>
+									↓
+								</label>
+								<label
+									ontouchstart=""
+									for={`pos-${i}-${j + 2}-v`}
+									data-dir="right"
+									class="bloxorz-arrow"
+								>
+									→
+								</label>
+							</div>
+							<div class="arrows" data-from={`pos-${i}-${j}-hy`}>
+								<div class="opacity-10">
+									{i}-{j}
+								</div>
+								<label
+									ontouchstart=""
+									for={`pos-${i - 1}-${j}-v`}
+									data-dir="up"
+									class="bloxorz-arrow"
+								>
+									↑
+								</label>
+								<div class="" />
+								<label
+									ontouchstart=""
+									for={`pos-${i}-${j - 1}-hy`}
+									data-dir="left"
+									class="bloxorz-arrow"
+								>
+									←
+								</label>
+								<label
+									ontouchstart=""
+									for={`pos-${i + 2}-${j}-v`}
+									data-dir="down"
+									class="bloxorz-arrow"
+								>
+									↓
+								</label>
+								<label
+									ontouchstart=""
+									for={`pos-${i}-${j + 1}-hy`}
+									data-dir="right"
+									class="bloxorz-arrow"
+								>
+									→
+								</label>
+							</div>
+						</div>
+					))
+				)
+			}
 		</div>
 	</div>
 </div>
 
-
 <script>
-  //JS only for keyboard
-  const keyMap: Record<string, string> = {
-    'ArrowUp': 'up',
-    'ArrowDown': 'down',
-    'ArrowLeft': 'left',
-    'ArrowRight': 'right'
-  };
-  
-  const bloxorzContainer = document.querySelector('.bloxorz');
-  if (bloxorzContainer) {
-    bloxorzContainer.addEventListener('keydown', (e: Event) => {
-      const keyboardEvent = e as KeyboardEvent;
+	//JS only for keyboard
+	const keyMap: Record<string, string> = {
+		ArrowUp: 'up',
+		ArrowDown: 'down',
+		ArrowLeft: 'left',
+		ArrowRight: 'right'
+	};
 
-      const direction = keyMap[keyboardEvent.key];
-      const checkedInput = document.querySelector<HTMLInputElement>('input[name="position"]:checked');
-      if (!direction || !checkedInput) return;
+	const bloxorzContainer = document.querySelector('.bloxorz');
+	if (bloxorzContainer) {
+		bloxorzContainer.addEventListener('keydown', (e: Event) => {
+			const keyboardEvent = e as KeyboardEvent;
 
-      const targetLabel = document.querySelector<HTMLLabelElement>(`.arrows[data-from="${checkedInput.id}"] label[data-dir="${direction}"]`);
-      const dirLabels = bloxorzContainer.querySelectorAll<HTMLLabelElement>(`label[data-dir="${direction}"]`);
-      if (!targetLabel || !dirLabels) return;
-      
-      dirLabels?.forEach((label)=>label.classList.add('activated'));
-      const targetInputId = targetLabel.getAttribute('for');
-      if (targetInputId) {
-        const targetInput = document.getElementById(targetInputId) as HTMLInputElement;
-        if (targetInput && !targetInput.disabled) {
-          e.preventDefault();
-          targetInput.click();
-        }
-      }
-    });
+			const direction = keyMap[keyboardEvent.key];
+			const checkedInput = document.querySelector<HTMLInputElement>(
+				'input[name="position"]:checked'
+			);
+			if (!direction || !checkedInput) return;
 
-    bloxorzContainer.addEventListener('keyup', (e: Event) => {
-      const keyboardEvent = e as KeyboardEvent;
-      const direction = keyMap[keyboardEvent.key];
-      if (!direction) return;
-      const dirLabels = bloxorzContainer.querySelectorAll<HTMLLabelElement>(`label[data-dir="${direction}"]`);
-      if (!dirLabels) return;
-      dirLabels?.forEach((label)=>label.classList.remove('activated'));
-    })
-  }
+			const targetLabel = document.querySelector<HTMLLabelElement>(
+				`.arrows[data-from="${checkedInput.id}"] label[data-dir="${direction}"]`
+			);
+			const dirLabels = bloxorzContainer.querySelectorAll<HTMLLabelElement>(
+				`label[data-dir="${direction}"]`
+			);
+			if (!targetLabel || !dirLabels) return;
+
+			dirLabels?.forEach((label) => label.classList.add('activated'));
+			const targetInputId = targetLabel.getAttribute('for');
+			if (targetInputId) {
+				const targetInput = document.getElementById(targetInputId) as HTMLInputElement;
+				if (targetInput && !targetInput.disabled) {
+					e.preventDefault();
+					targetInput.click();
+				}
+			}
+		});
+
+		bloxorzContainer.addEventListener('keyup', (e: Event) => {
+			const keyboardEvent = e as KeyboardEvent;
+			const direction = keyMap[keyboardEvent.key];
+			if (!direction) return;
+			const dirLabels = bloxorzContainer.querySelectorAll<HTMLLabelElement>(
+				`label[data-dir="${direction}"]`
+			);
+			if (!dirLabels) return;
+			dirLabels?.forEach((label) => label.classList.remove('activated'));
+		});
+	}
 </script>
 
-
-<style is:inline set:html={`
+<style
+	is:inline
+	set:html={`
   .bloxorz:has(#pos-${endRow}-${endCol}-v:checked) #bloxorz-cuboid {
     animation: slide-through 800ms cubic-bezier(0.60,0.00,0.60,0.25) forwards;
   }
   .bloxorz:has(#pos-${endRow}-${endCol}-v:checked) #bloxorz-cuboid .face {
     animation: fade 800ms ease-in forwards;
   }
-`} />
+`}
+></style>

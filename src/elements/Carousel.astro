@@ -25,20 +25,22 @@ const {
 		<button
 			id={`carousel-prev-${id}`}
 			type="button"
-			class="from-faded-translucent absolute left-0 h-full cursor-pointer bg-linear-to-r to-transparent opacity-50 hover:opacity-100 active:opacity-100 sm:w-15 sm:opacity-0"
+			class="from-faded-translucent absolute left-0 z-1 h-full cursor-pointer bg-linear-to-r to-transparent opacity-50 hover:opacity-100 active:opacity-100 sm:w-15 sm:opacity-0"
 			aria-label={prevButtonAriaLabel}
+			ontouchstart=""
 		>
 			<Icon icon="caret-left" class="pointer-events-none mr-3 inline h-6 w-6 stroke-2 text-white" />
 		</button>
 
-		<div id={`carousel-track-${id}`} class={`carousel-track flex overflow-x-auto items-center`}>
+		<ul id={`carousel-track-${id}`} class={`carousel-track flex overflow-x-auto items-center`}>
 			<slot />
-		</div>
+		</ul>
 		<button
 			id={`carousel-next-${id}`}
 			type="button"
-			class="from-faded-translucent absolute right-0 h-full cursor-pointer bg-linear-to-l to-transparent opacity-50 hover:opacity-100 active:opacity-100 sm:w-15 sm:opacity-0"
+			class="from-faded-translucent absolute right-0 z-1 h-full cursor-pointer bg-linear-to-l to-transparent opacity-50 hover:opacity-100 active:opacity-100 sm:w-15 sm:opacity-0"
 			aria-label={nextButtonAriaLabel}
+			ontouchstart=""
 		>
 			<Icon
 				icon="caret-right"
@@ -64,10 +66,18 @@ const {
 		const pipsContainer = showPips ? document.getElementById(`carousel-pips-${id}`) : null;
 		if (!track || !prevBtn || !nextBtn) return;
 
-		const items = Array.from(track.children).map((item) => item.children[0]);
+		const items = Array.from(track.children);
 		if (items.length === 0) return;
 
-		// Pips
+		let pips = [];
+
+		const goTo = (i) => {
+			const w = track.clientWidth;
+			const max = track.scrollWidth - w;
+			const target = Math.min(Math.max(i * w, 0), max);
+			track.scrollTo({ left: target, behavior: 'smooth' });
+		};
+
 		if (pipsContainer) {
 			const frag = document.createDocumentFragment();
 			items.forEach((_, i) => {
@@ -75,47 +85,43 @@ const {
 				pip.type = 'button';
 				pip.className = `carousel-pip h-1 w-5 cursor-pointer ${i === 0 ? 'bg-light' : 'bg-shade'}`;
 				pip.setAttribute('aria-label', `Go to slide ${i + 1} of ${items.length}`);
-				pip.addEventListener('click', () => {
-					items[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-				});
+				pip.addEventListener('click', () => goTo(i));
 				frag.appendChild(pip);
 			});
 			pipsContainer.appendChild(frag);
-
-			const pips = Array.from(pipsContainer.children);
-
-			const observer = new IntersectionObserver(
-				(entries) => {
-					entries.forEach((entry) => {
-						const i = items.indexOf(entry.target);
-						if (i === -1) return;
-						pips[i].classList.toggle('bg-light', entry.isIntersecting);
-						pips[i].classList.toggle('bg-shade', !entry.isIntersecting);
-					});
-				},
-				{ root: track, threshold: 0.7 }
-			);
-			items.forEach((item) => observer.observe(item));
+			pips = Array.from(pipsContainer.children);
 		}
 
-		const pageStep = () => Math.max(track.clientWidth * 0.9, 1);
-		prevBtn.addEventListener('click', () => {
-			const max = track.scrollWidth - track.clientWidth;
-			if (track.scrollLeft <= 1) {
-				track.scrollTo({ left: infinite ? max : max, behavior: 'smooth' });
-			} else {
-				track.scrollBy({ left: -pageStep(), behavior: 'smooth' });
-			}
-		});
+		const currentIndex = () => {
+			const w = track.clientWidth;
+			if (!w) return 0;
+			return Math.max(0, Math.min(items.length - 1, Math.round(track.scrollLeft / w)));
+		};
 
-		nextBtn.addEventListener('click', () => {
-			const max = track.scrollWidth - track.clientWidth;
-			if (track.scrollLeft >= max - 1) {
-				track.scrollTo({ left: 0, behavior: 'smooth' });
-			} else {
-				track.scrollBy({ left: pageStep(), behavior: 'smooth' });
-			}
-		});
+		const updateActivePip = () => {
+			if (!pips.length) return;
+			const idx = currentIndex();
+			pips.forEach((pip, i) => {
+				pip.classList.toggle('bg-light', i === idx);
+				pip.classList.toggle('bg-shade', i !== idx);
+			});
+		};
+
+		const prevSlide = () => {
+			const i = currentIndex();
+			if (i <= 0) goTo(infinite ? items.length - 1 : 0);
+			else goTo(i - 1);
+		};
+		const nextSlide = () => {
+			const i = currentIndex();
+			if (i >= items.length - 1) goTo(infinite ? 0 : items.length - 1);
+			else goTo(i + 1);
+		};
+
+		prevBtn.addEventListener('click', prevSlide);
+		nextBtn.addEventListener('click', nextSlide);
+
+		track.addEventListener('scroll', updateActivePip, { passive: true });
 	});
 </script>
 
@@ -125,9 +131,11 @@ const {
 		scrollbar-width: none;
 		-webkit-overflow-scrolling: touch;
 		overscroll-behavior-x: contain;
-		scroll-behavior: smooth;
 	}
 	.carousel-track::-webkit-scrollbar {
 		display: none;
+	}
+	.carousel-track > * {
+		scroll-snap-align: center;
 	}
 </style>

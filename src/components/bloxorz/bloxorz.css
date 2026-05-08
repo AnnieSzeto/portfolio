@@ -1,924 +1,4239 @@
+@import 'tailwindcss';
 
 .bloxorz {
-  --rot-x: 1;
-  --rot-y: 1;
-  --tx: 20px;
-  --ty: 0px;
-  --tz: 20px;
-  --angle: 0deg;
-  --startRow: 6;
-  --startCol: 2;
+	--rot-x: 1;
+	--rot-y: 1;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+	--angle: 0deg;
+	--startRow: 6;
+	--startCol: 2;
 
-  * {
-    animation-duration: 0ms;
-    transition-duration: 0ms;
-  }
+	* {
+		animation-duration: 0ms;
+		transition-duration: 0ms;
+	}
 }
 
 .bloxorz-scene {
-  perspective: 1100px;
+	perspective: 1100px;
 }
 
 .bloxorz-grid {
-  position: relative;
-  transform-style: preserve-3d;
-  transform: rotateX(45deg) rotateZ(25deg);
+	position: relative;
+	transform-style: preserve-3d;
+	transform: rotateX(45deg) rotateZ(25deg);
 
-  > .box {
-    transform-style: preserve-3d;
-    display: flex;
-    justify-content: center;
-    align-items:center;
-  }
+	> .box {
+		transform-style: preserve-3d;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
 }
 
 .bloxorz-tile {
-  transform-style: preserve-3d;
-  background-color: var(--color-neutral);
-  transform: translateZ(-1px);
-  height: 100%;
-  width: 100%;
+	transform-style: preserve-3d;
+	background-color: var(--color-neutral);
+	transform: translateZ(-1px);
+	height: 100%;
+	width: 100%;
 }
 .bloxorz-tile::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-faded);
-  box-shadow: 0 0 10px 0px var(--color-faded);
-  transform: translateZ(-10px);
-  pointer-events: none;
-  display: block;
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-color: var(--color-faded);
+	box-shadow: 0 0 10px 0px var(--color-faded);
+	transform: translateZ(-10px);
+	pointer-events: none;
+	display: block;
 }
 
 /* Radio button styling by orientation */
-.bloxorz input[type="radio"][name="position"] {
-  position: absolute;
-  z-index: 0;
+.bloxorz input[type='radio'][name='position'] {
+	position: absolute;
+	z-index: 0;
 
-  appearance: none;
-  cursor: pointer;
-  background: var(--color-lighter);
-  width: 5px;
-  height: 5px;
-  opacity: 60%;
+	appearance: none;
+	cursor: pointer;
+	background: var(--color-lighter);
+	width: 5px;
+	height: 5px;
+	opacity: 60%;
 
-  &:disabled {
-    opacity: 60%;
-  }
+	&:disabled {
+		opacity: 60%;
+	}
 }
-.bloxorz input[type="radio"][name="position"]:checked {
-  background: transparent;
-  z-index: 1;
-}
-
-.bloxorz input[type="radio"][name="position"][id*="-v"].goal {
-  height: 4px;
-  width: 4px;
-  background-color: var(--color-success); 
-  opacity: 100%;
+.bloxorz input[type='radio'][name='position']:checked {
+	background: transparent;
+	z-index: 1;
 }
 
+.bloxorz input[type='radio'][name='position'][id*='-v'].goal {
+	height: 4px;
+	width: 4px;
+	background-color: var(--color-success);
+	opacity: 100%;
+}
 
-.bloxorz input[type="radio"][name="position"][id*="-v"] {
-  transform: translateZ(-10px);
-  height: 2px;
-  width: 2px;
+.bloxorz input[type='radio'][name='position'][id*='-v'] {
+	transform: translateZ(-10px);
+	height: 2px;
+	width: 2px;
 }
-.bloxorz input[type="radio"][name="position"][id*="-hx"] {
-  transform: translateX(20px) translateZ(-10px);
-  height: 2px;
-  width: 8px;
+.bloxorz input[type='radio'][name='position'][id*='-hx'] {
+	transform: translateX(20px) translateZ(-10px);
+	height: 2px;
+	width: 8px;
 }
-.bloxorz input[type="radio"][name="position"][id*="-hy"] {
-  transform: translateY(20px) translateZ(-10px);
-  width: 2px;
-  height: 8px;
+.bloxorz input[type='radio'][name='position'][id*='-hy'] {
+	transform: translateY(20px) translateZ(-10px);
+	width: 2px;
+	height: 8px;
 }
 
 /* cuboid styling */
 .bloxorz .bloxorz-cuboid-pos {
-  position: absolute;
-  transform-style: preserve-3d;
-  transform: translateY(calc(var(--startRow) * 40px - 20px)) translateX(calc(var(--startCol) * 40px)) translateZ(40px);
+	position: absolute;
+	transform-style: preserve-3d;
+	transform: translateY(calc(var(--startRow) * 40px - 20px))
+		translateX(calc(var(--startCol) * 40px)) translateZ(40px);
 }
 
 .bloxorz #bloxorz-cuboid {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 40px;
-  height: 80px;
-  transform-style: preserve-3d;
-  transform-origin: center center;
-  transform: rotate3d(var(--rot-x), var(--rot-y), 0, var(--angle)) translate3d(var(--tx), var(--ty), var(--tz));
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 40px;
+	height: 80px;
+	transform-style: preserve-3d;
+	transform-origin: center center;
+	transform: rotate3d(var(--rot-x), var(--rot-y), 0, var(--angle))
+		translate3d(var(--tx), var(--ty), var(--tz));
 }
 
 .bloxorz #bloxorz-title-cube {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 40px;
-  height: 80px;
-  transform-style: preserve-3d;
-  transform-origin: center center;
-  animation: tsss 5s linear infinite;
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 40px;
+	height: 80px;
+	transform-style: preserve-3d;
+	transform-origin: center center;
+	animation: tsss 5s linear infinite;
 }
 
 @keyframes tsss {
-  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
-  100% { transform: rotateX(2160deg) rotateY(1080deg) rotateZ(90deg); }
+	0% {
+		transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+	}
+	100% {
+		transform: rotateX(2160deg) rotateY(1080deg) rotateZ(90deg);
+	}
 }
 
 .bloxorz .face {
-  width: 40px;
-  height: 80px;
-  background: var(--color-faded-translucent);
-  border: 1px solid var(--color-blue);
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: xx-small;
+	width: 40px;
+	height: 80px;
+	background: var(--color-faded-translucent);
+	border: 1px solid var(--color-blue);
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: xx-small;
 }
 
-.bloxorz .front { transform: translateY(20px) rotateX(-90deg); }
-.bloxorz .back { transform: translateY(-20px) rotateX(-90deg); }
-.bloxorz .left { transform: translateX(-20px) rotateX(-90deg) rotateY(-90deg); }
-.bloxorz .right { transform: translateX(20px) rotateX(-90deg) rotateY(90deg); }
+.bloxorz .front {
+	transform: translateY(20px) rotateX(-90deg);
+}
+.bloxorz .back {
+	transform: translateY(-20px) rotateX(-90deg);
+}
+.bloxorz .left {
+	transform: translateX(-20px) rotateX(-90deg) rotateY(-90deg);
+}
+.bloxorz .right {
+	transform: translateX(20px) rotateX(-90deg) rotateY(90deg);
+}
 .bloxorz .top {
-  height: 40px;
-  transform: translateZ(40px);
+	height: 40px;
+	transform: translateZ(40px);
 }
 .bloxorz .bottom {
-  height: 40px;
-  transform: translateZ(-40px);
+	height: 40px;
+	transform: translateZ(-40px);
 }
 
 /* arrow interface styling */
 .bloxorz .arrow-wrapper {
-  transform-style: preserve-3d;
-  position: absolute;
-  bottom: -15px;
-  right: -15px;
+	transform-style: preserve-3d;
+	position: absolute;
+	z-index: 1;
+	bottom: -15px;
+	right: -15px;
 }
 
 .bloxorz .arrows {
-  transform-style: preserve-3d;
-  position: absolute;
+	transform-style: preserve-3d;
+	position: absolute;
 
-  bottom: 0;
-  right: 0;
-  width: fit-content;
-  height: fit-content;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 4px;
+	bottom: 0;
+	right: 0;
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 4px;
 }
 .bloxorz-arrow {
-  background-color: var(--color-neutral);
-  border-radius:5px;
-  padding: 8px 20px;
-  transform-style: preserve-3d;
-  transform: translateZ(10px);
-  border: 1px solid var(--color-lighter2);
+	background-color: var(--color-neutral);
+	border-radius: 5px;
+	padding: 8px 20px;
+	transform-style: preserve-3d;
+	transform: translateZ(10px);
+	border: 1px solid var(--color-lighter2);
 
-  &:hover {
-    background-color: var(--color-glow);
-  }
-  &:active {
-    transform: translateZ(5px);
+	&:hover {
+		background-color: var(--color-glow);
+	}
+	&:active {
+		transform: translateZ(5px);
 
-    &::before{
-      transform: translateZ(-5px);
-    box-shadow: 0 0 1px 1px var(--color-faded);
-    }
-  }
+		&::before {
+			transform: translateZ(-5px);
+			box-shadow: 0 0 1px 1px var(--color-faded);
+		}
+	}
 }
 
-.bloxorz-arrow.activated{
-  background-color: var(--color-glow);
-  transform: translateZ(5px);
+.bloxorz-arrow.activated {
+	background-color: var(--color-glow);
+	transform: translateZ(5px);
 
-  &::before{
-    transform: translateZ(-5px);
-  box-shadow: 0 0 1px 1px var(--color-faded);
-  }
+	&::before {
+		transform: translateZ(-5px);
+		box-shadow: 0 0 1px 1px var(--color-faded);
+	}
 }
 
 .bloxorz-arrow::before {
-  content: '';
-  position: absolute;
-  border-radius:5px;
-  inset: 1px;
-  background-color: var(--color-faded);
-  box-shadow: 0 0 3px 1px var(--color-faded);
-  transform: translateZ(-10px);
-  pointer-events: none;
-  display: block;
+	content: '';
+	position: absolute;
+	border-radius: 5px;
+	inset: 1px;
+	background-color: var(--color-faded);
+	box-shadow: 0 0 3px 1px var(--color-faded);
+	transform: translateZ(-10px);
+	pointer-events: none;
+	display: block;
 }
 
-
 @keyframes slide-through {
-  0% {
-    transform: rotate3d(var(--rot-x), var(--rot-y), 0, var(--angle)) translate3d(var(--tx), var(--ty), var(--tz));
-  }
-  100% {
-    transform: rotate3d(var(--rot-x), var(--rot-y), 0, var(--angle)) translate3d(var(--tx), var(--ty), calc(var(--tz) - 300px));
-  }
+	0% {
+		transform: rotate3d(var(--rot-x), var(--rot-y), 0, var(--angle))
+			translate3d(var(--tx), var(--ty), var(--tz));
+	}
+	100% {
+		transform: rotate3d(var(--rot-x), var(--rot-y), 0, var(--angle))
+			translate3d(var(--tx), var(--ty), calc(var(--tz) - 300px));
+	}
 }
 
 @keyframes fade {
-  70% {
-    opacity: 1;
-  }
-  100% { opacity: 0;  }
+	70% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
 }
 
 /* Position rules for all 100 tiles (0-9 rows, 0-9 cols) */
 
 /* Row 0 */
-.bloxorz:has(#pos-0-0-v:checked) { --startRow: 0; --startCol: 0; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-0-1-v:checked) { --startRow: 0; --startCol: 1; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-0-2-v:checked) { --startRow: 0; --startCol: 2; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-0-3-v:checked) { --startRow: 0; --startCol: 3; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-0-4-v:checked) { --startRow: 0; --startCol: 4; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-0-5-v:checked) { --startRow: 0; --startCol: 5; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-0-6-v:checked) { --startRow: 0; --startCol: 6; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-0-7-v:checked) { --startRow: 0; --startCol: 7; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-0-8-v:checked) { --startRow: 0; --startCol: 8; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-0-9-v:checked) { --startRow: 0; --startCol: 9; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
+.bloxorz:has(#pos-0-0-v:checked) {
+	--startRow: 0;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-0-1-v:checked) {
+	--startRow: 0;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-0-2-v:checked) {
+	--startRow: 0;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-0-3-v:checked) {
+	--startRow: 0;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-0-4-v:checked) {
+	--startRow: 0;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-0-5-v:checked) {
+	--startRow: 0;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-0-6-v:checked) {
+	--startRow: 0;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-0-7-v:checked) {
+	--startRow: 0;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-0-8-v:checked) {
+	--startRow: 0;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-0-9-v:checked) {
+	--startRow: 0;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
 
-.bloxorz:has(#pos-0-0-hx:checked) { --startRow: 0; --startCol: 0; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-0-1-hx:checked) { --startRow: 0; --startCol: 1; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-0-2-hx:checked) { --startRow: 0; --startCol: 2; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-0-3-hx:checked) { --startRow: 0; --startCol: 3; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-0-4-hx:checked) { --startRow: 0; --startCol: 4; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-0-5-hx:checked) { --startRow: 0; --startCol: 5; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-0-6-hx:checked) { --startRow: 0; --startCol: 6; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-0-7-hx:checked) { --startRow: 0; --startCol: 7; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-0-8-hx:checked) { --startRow: 0; --startCol: 8; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-0-9-hx:checked) { --startRow: 0; --startCol: 9; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
+.bloxorz:has(#pos-0-0-hx:checked) {
+	--startRow: 0;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-0-1-hx:checked) {
+	--startRow: 0;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-0-2-hx:checked) {
+	--startRow: 0;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-0-3-hx:checked) {
+	--startRow: 0;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-0-4-hx:checked) {
+	--startRow: 0;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-0-5-hx:checked) {
+	--startRow: 0;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-0-6-hx:checked) {
+	--startRow: 0;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-0-7-hx:checked) {
+	--startRow: 0;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-0-8-hx:checked) {
+	--startRow: 0;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-0-9-hx:checked) {
+	--startRow: 0;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
 
-.bloxorz:has(#pos-0-0-hy:checked) { --startRow: 0; --startCol: 0; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-0-1-hy:checked) { --startRow: 0; --startCol: 1; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-0-2-hy:checked) { --startRow: 0; --startCol: 2; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-0-3-hy:checked) { --startRow: 0; --startCol: 3; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-0-4-hy:checked) { --startRow: 0; --startCol: 4; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-0-5-hy:checked) { --startRow: 0; --startCol: 5; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-0-6-hy:checked) { --startRow: 0; --startCol: 6; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-0-7-hy:checked) { --startRow: 0; --startCol: 7; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-0-8-hy:checked) { --startRow: 0; --startCol: 8; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-0-9-hy:checked) { --startRow: 0; --startCol: 9; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
+.bloxorz:has(#pos-0-0-hy:checked) {
+	--startRow: 0;
+	--startCol: 0;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-0-1-hy:checked) {
+	--startRow: 0;
+	--startCol: 1;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-0-2-hy:checked) {
+	--startRow: 0;
+	--startCol: 2;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-0-3-hy:checked) {
+	--startRow: 0;
+	--startCol: 3;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-0-4-hy:checked) {
+	--startRow: 0;
+	--startCol: 4;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-0-5-hy:checked) {
+	--startRow: 0;
+	--startCol: 5;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-0-6-hy:checked) {
+	--startRow: 0;
+	--startCol: 6;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-0-7-hy:checked) {
+	--startRow: 0;
+	--startCol: 7;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-0-8-hy:checked) {
+	--startRow: 0;
+	--startCol: 8;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-0-9-hy:checked) {
+	--startRow: 0;
+	--startCol: 9;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
 
 /* Row 1 */
-.bloxorz:has(#pos-1-0-v:checked) { --startRow: 1; --startCol: 0; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-1-1-v:checked) { --startRow: 1; --startCol: 1; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-1-2-v:checked) { --startRow: 1; --startCol: 2; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-1-3-v:checked) { --startRow: 1; --startCol: 3; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-1-4-v:checked) { --startRow: 1; --startCol: 4; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-1-5-v:checked) { --startRow: 1; --startCol: 5; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-1-6-v:checked) { --startRow: 1; --startCol: 6; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-1-7-v:checked) { --startRow: 1; --startCol: 7; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-1-8-v:checked) { --startRow: 1; --startCol: 8; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-1-9-v:checked) { --startRow: 1; --startCol: 9; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
+.bloxorz:has(#pos-1-0-v:checked) {
+	--startRow: 1;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-1-1-v:checked) {
+	--startRow: 1;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-1-2-v:checked) {
+	--startRow: 1;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-1-3-v:checked) {
+	--startRow: 1;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-1-4-v:checked) {
+	--startRow: 1;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-1-5-v:checked) {
+	--startRow: 1;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-1-6-v:checked) {
+	--startRow: 1;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-1-7-v:checked) {
+	--startRow: 1;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-1-8-v:checked) {
+	--startRow: 1;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-1-9-v:checked) {
+	--startRow: 1;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
 
-.bloxorz:has(#pos-1-0-hx:checked) { --startRow: 1; --startCol: 0; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-1-1-hx:checked) { --startRow: 1; --startCol: 1; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-1-2-hx:checked) { --startRow: 1; --startCol: 2; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-1-3-hx:checked) { --startRow: 1; --startCol: 3; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-1-4-hx:checked) { --startRow: 1; --startCol: 4; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-1-5-hx:checked) { --startRow: 1; --startCol: 5; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-1-6-hx:checked) { --startRow: 1; --startCol: 6; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-1-7-hx:checked) { --startRow: 1; --startCol: 7; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-1-8-hx:checked) { --startRow: 1; --startCol: 8; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-1-9-hx:checked) { --startRow: 1; --startCol: 9; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
+.bloxorz:has(#pos-1-0-hx:checked) {
+	--startRow: 1;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-1-1-hx:checked) {
+	--startRow: 1;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-1-2-hx:checked) {
+	--startRow: 1;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-1-3-hx:checked) {
+	--startRow: 1;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-1-4-hx:checked) {
+	--startRow: 1;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-1-5-hx:checked) {
+	--startRow: 1;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-1-6-hx:checked) {
+	--startRow: 1;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-1-7-hx:checked) {
+	--startRow: 1;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-1-8-hx:checked) {
+	--startRow: 1;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-1-9-hx:checked) {
+	--startRow: 1;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
 
-.bloxorz:has(#pos-1-0-hy:checked) { --startRow: 1; --startCol: 0; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-1-1-hy:checked) { --startRow: 1; --startCol: 1; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-1-2-hy:checked) { --startRow: 1; --startCol: 2; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-1-3-hy:checked) { --startRow: 1; --startCol: 3; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-1-4-hy:checked) { --startRow: 1; --startCol: 4; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-1-5-hy:checked) { --startRow: 1; --startCol: 5; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-1-6-hy:checked) { --startRow: 1; --startCol: 6; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-1-7-hy:checked) { --startRow: 1; --startCol: 7; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-1-8-hy:checked) { --startRow: 1; --startCol: 8; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-1-9-hy:checked) { --startRow: 1; --startCol: 9; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
+.bloxorz:has(#pos-1-0-hy:checked) {
+	--startRow: 1;
+	--startCol: 0;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-1-1-hy:checked) {
+	--startRow: 1;
+	--startCol: 1;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-1-2-hy:checked) {
+	--startRow: 1;
+	--startCol: 2;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-1-3-hy:checked) {
+	--startRow: 1;
+	--startCol: 3;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-1-4-hy:checked) {
+	--startRow: 1;
+	--startCol: 4;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-1-5-hy:checked) {
+	--startRow: 1;
+	--startCol: 5;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-1-6-hy:checked) {
+	--startRow: 1;
+	--startCol: 6;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-1-7-hy:checked) {
+	--startRow: 1;
+	--startCol: 7;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-1-8-hy:checked) {
+	--startRow: 1;
+	--startCol: 8;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-1-9-hy:checked) {
+	--startRow: 1;
+	--startCol: 9;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
 
 /* Row 2 */
-.bloxorz:has(#pos-2-0-v:checked) { --startRow: 2; --startCol: 0; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-2-1-v:checked) { --startRow: 2; --startCol: 1; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-2-2-v:checked) { --startRow: 2; --startCol: 2; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-2-3-v:checked) { --startRow: 2; --startCol: 3; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-2-4-v:checked) { --startRow: 2; --startCol: 4; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-2-5-v:checked) { --startRow: 2; --startCol: 5; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-2-6-v:checked) { --startRow: 2; --startCol: 6; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-2-7-v:checked) { --startRow: 2; --startCol: 7; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-2-8-v:checked) { --startRow: 2; --startCol: 8; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-2-9-v:checked) { --startRow: 2; --startCol: 9; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
+.bloxorz:has(#pos-2-0-v:checked) {
+	--startRow: 2;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-2-1-v:checked) {
+	--startRow: 2;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-2-2-v:checked) {
+	--startRow: 2;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-2-3-v:checked) {
+	--startRow: 2;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-2-4-v:checked) {
+	--startRow: 2;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-2-5-v:checked) {
+	--startRow: 2;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-2-6-v:checked) {
+	--startRow: 2;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-2-7-v:checked) {
+	--startRow: 2;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-2-8-v:checked) {
+	--startRow: 2;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-2-9-v:checked) {
+	--startRow: 2;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
 
-.bloxorz:has(#pos-2-0-hx:checked) { --startRow: 2; --startCol: 0; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-2-1-hx:checked) { --startRow: 2; --startCol: 1; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-2-2-hx:checked) { --startRow: 2; --startCol: 2; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-2-3-hx:checked) { --startRow: 2; --startCol: 3; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-2-4-hx:checked) { --startRow: 2; --startCol: 4; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-2-5-hx:checked) { --startRow: 2; --startCol: 5; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-2-6-hx:checked) { --startRow: 2; --startCol: 6; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-2-7-hx:checked) { --startRow: 2; --startCol: 7; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-2-8-hx:checked) { --startRow: 2; --startCol: 8; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-2-9-hx:checked) { --startRow: 2; --startCol: 9; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
+.bloxorz:has(#pos-2-0-hx:checked) {
+	--startRow: 2;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-2-1-hx:checked) {
+	--startRow: 2;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-2-2-hx:checked) {
+	--startRow: 2;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-2-3-hx:checked) {
+	--startRow: 2;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-2-4-hx:checked) {
+	--startRow: 2;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-2-5-hx:checked) {
+	--startRow: 2;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-2-6-hx:checked) {
+	--startRow: 2;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-2-7-hx:checked) {
+	--startRow: 2;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-2-8-hx:checked) {
+	--startRow: 2;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-2-9-hx:checked) {
+	--startRow: 2;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
 
-.bloxorz:has(#pos-2-0-hy:checked) { --startRow: 2; --startCol: 0; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-2-1-hy:checked) { --startRow: 2; --startCol: 1; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-2-2-hy:checked) { --startRow: 2; --startCol: 2; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-2-3-hy:checked) { --startRow: 2; --startCol: 3; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-2-4-hy:checked) { --startRow: 2; --startCol: 4; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-2-5-hy:checked) { --startRow: 2; --startCol: 5; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-2-6-hy:checked) { --startRow: 2; --startCol: 6; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-2-7-hy:checked) { --startRow: 2; --startCol: 7; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-2-8-hy:checked) { --startRow: 2; --startCol: 8; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-2-9-hy:checked) { --startRow: 2; --startCol: 9; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
+.bloxorz:has(#pos-2-0-hy:checked) {
+	--startRow: 2;
+	--startCol: 0;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-2-1-hy:checked) {
+	--startRow: 2;
+	--startCol: 1;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-2-2-hy:checked) {
+	--startRow: 2;
+	--startCol: 2;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-2-3-hy:checked) {
+	--startRow: 2;
+	--startCol: 3;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-2-4-hy:checked) {
+	--startRow: 2;
+	--startCol: 4;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-2-5-hy:checked) {
+	--startRow: 2;
+	--startCol: 5;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-2-6-hy:checked) {
+	--startRow: 2;
+	--startCol: 6;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-2-7-hy:checked) {
+	--startRow: 2;
+	--startCol: 7;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-2-8-hy:checked) {
+	--startRow: 2;
+	--startCol: 8;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-2-9-hy:checked) {
+	--startRow: 2;
+	--startCol: 9;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
 
 /* Row 3 */
-.bloxorz:has(#pos-3-0-v:checked) { --startRow: 3; --startCol: 0; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-3-1-v:checked) { --startRow: 3; --startCol: 1; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-3-2-v:checked) { --startRow: 3; --startCol: 2; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-3-3-v:checked) { --startRow: 3; --startCol: 3; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-3-4-v:checked) { --startRow: 3; --startCol: 4; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-3-5-v:checked) { --startRow: 3; --startCol: 5; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-3-6-v:checked) { --startRow: 3; --startCol: 6; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-3-7-v:checked) { --startRow: 3; --startCol: 7; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-3-8-v:checked) { --startRow: 3; --startCol: 8; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-3-9-v:checked) { --startRow: 3; --startCol: 9; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
+.bloxorz:has(#pos-3-0-v:checked) {
+	--startRow: 3;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-3-1-v:checked) {
+	--startRow: 3;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-3-2-v:checked) {
+	--startRow: 3;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-3-3-v:checked) {
+	--startRow: 3;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-3-4-v:checked) {
+	--startRow: 3;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-3-5-v:checked) {
+	--startRow: 3;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-3-6-v:checked) {
+	--startRow: 3;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-3-7-v:checked) {
+	--startRow: 3;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-3-8-v:checked) {
+	--startRow: 3;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-3-9-v:checked) {
+	--startRow: 3;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
 
-.bloxorz:has(#pos-3-0-hx:checked) { --startRow: 3; --startCol: 0; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-3-1-hx:checked) { --startRow: 3; --startCol: 1; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-3-2-hx:checked) { --startRow: 3; --startCol: 2; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-3-3-hx:checked) { --startRow: 3; --startCol: 3; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-3-4-hx:checked) { --startRow: 3; --startCol: 4; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-3-5-hx:checked) { --startRow: 3; --startCol: 5; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-3-6-hx:checked) { --startRow: 3; --startCol: 6; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-3-7-hx:checked) { --startRow: 3; --startCol: 7; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-3-8-hx:checked) { --startRow: 3; --startCol: 8; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-3-9-hx:checked) { --startRow: 3; --startCol: 9; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
+.bloxorz:has(#pos-3-0-hx:checked) {
+	--startRow: 3;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-3-1-hx:checked) {
+	--startRow: 3;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-3-2-hx:checked) {
+	--startRow: 3;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-3-3-hx:checked) {
+	--startRow: 3;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-3-4-hx:checked) {
+	--startRow: 3;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-3-5-hx:checked) {
+	--startRow: 3;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-3-6-hx:checked) {
+	--startRow: 3;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-3-7-hx:checked) {
+	--startRow: 3;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-3-8-hx:checked) {
+	--startRow: 3;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-3-9-hx:checked) {
+	--startRow: 3;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
 
-.bloxorz:has(#pos-3-0-hy:checked) { --startRow: 3; --startCol: 0; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-3-1-hy:checked) { --startRow: 3; --startCol: 1; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-3-2-hy:checked) { --startRow: 3; --startCol: 2; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-3-3-hy:checked) { --startRow: 3; --startCol: 3; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-3-4-hy:checked) { --startRow: 3; --startCol: 4; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-3-5-hy:checked) { --startRow: 3; --startCol: 5; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-3-6-hy:checked) { --startRow: 3; --startCol: 6; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-3-7-hy:checked) { --startRow: 3; --startCol: 7; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-3-8-hy:checked) { --startRow: 3; --startCol: 8; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-3-9-hy:checked) { --startRow: 3; --startCol: 9; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
+.bloxorz:has(#pos-3-0-hy:checked) {
+	--startRow: 3;
+	--startCol: 0;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-3-1-hy:checked) {
+	--startRow: 3;
+	--startCol: 1;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-3-2-hy:checked) {
+	--startRow: 3;
+	--startCol: 2;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-3-3-hy:checked) {
+	--startRow: 3;
+	--startCol: 3;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-3-4-hy:checked) {
+	--startRow: 3;
+	--startCol: 4;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-3-5-hy:checked) {
+	--startRow: 3;
+	--startCol: 5;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-3-6-hy:checked) {
+	--startRow: 3;
+	--startCol: 6;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-3-7-hy:checked) {
+	--startRow: 3;
+	--startCol: 7;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-3-8-hy:checked) {
+	--startRow: 3;
+	--startCol: 8;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-3-9-hy:checked) {
+	--startRow: 3;
+	--startCol: 9;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
 
 /* Row 4 */
-.bloxorz:has(#pos-4-0-v:checked) { --startRow: 4; --startCol: 0; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-4-1-v:checked) { --startRow: 4; --startCol: 1; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-4-2-v:checked) { --startRow: 4; --startCol: 2; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-4-3-v:checked) { --startRow: 4; --startCol: 3; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-4-4-v:checked) { --startRow: 4; --startCol: 4; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-4-5-v:checked) { --startRow: 4; --startCol: 5; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-4-6-v:checked) { --startRow: 4; --startCol: 6; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-4-7-v:checked) { --startRow: 4; --startCol: 7; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-4-8-v:checked) { --startRow: 4; --startCol: 8; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-4-9-v:checked) { --startRow: 4; --startCol: 9; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
+.bloxorz:has(#pos-4-0-v:checked) {
+	--startRow: 4;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-4-1-v:checked) {
+	--startRow: 4;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-4-2-v:checked) {
+	--startRow: 4;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-4-3-v:checked) {
+	--startRow: 4;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-4-4-v:checked) {
+	--startRow: 4;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-4-5-v:checked) {
+	--startRow: 4;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-4-6-v:checked) {
+	--startRow: 4;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-4-7-v:checked) {
+	--startRow: 4;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-4-8-v:checked) {
+	--startRow: 4;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-4-9-v:checked) {
+	--startRow: 4;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
 
-.bloxorz:has(#pos-4-0-hx:checked) { --startRow: 4; --startCol: 0; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-4-1-hx:checked) { --startRow: 4; --startCol: 1; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-4-2-hx:checked) { --startRow: 4; --startCol: 2; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-4-3-hx:checked) { --startRow: 4; --startCol: 3; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-4-4-hx:checked) { --startRow: 4; --startCol: 4; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-4-5-hx:checked) { --startRow: 4; --startCol: 5; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-4-6-hx:checked) { --startRow: 4; --startCol: 6; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-4-7-hx:checked) { --startRow: 4; --startCol: 7; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-4-8-hx:checked) { --startRow: 4; --startCol: 8; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-4-9-hx:checked) { --startRow: 4; --startCol: 9; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
+.bloxorz:has(#pos-4-0-hx:checked) {
+	--startRow: 4;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-4-1-hx:checked) {
+	--startRow: 4;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-4-2-hx:checked) {
+	--startRow: 4;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-4-3-hx:checked) {
+	--startRow: 4;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-4-4-hx:checked) {
+	--startRow: 4;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-4-5-hx:checked) {
+	--startRow: 4;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-4-6-hx:checked) {
+	--startRow: 4;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-4-7-hx:checked) {
+	--startRow: 4;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-4-8-hx:checked) {
+	--startRow: 4;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-4-9-hx:checked) {
+	--startRow: 4;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
 
-.bloxorz:has(#pos-4-0-hy:checked) { --startRow: 4; --startCol: 0; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-4-1-hy:checked) { --startRow: 4; --startCol: 1; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-4-2-hy:checked) { --startRow: 4; --startCol: 2; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-4-3-hy:checked) { --startRow: 4; --startCol: 3; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-4-4-hy:checked) { --startRow: 4; --startCol: 4; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-4-5-hy:checked) { --startRow: 4; --startCol: 5; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-4-6-hy:checked) { --startRow: 4; --startCol: 6; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-4-7-hy:checked) { --startRow: 4; --startCol: 7; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-4-8-hy:checked) { --startRow: 4; --startCol: 8; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-4-9-hy:checked) { --startRow: 4; --startCol: 9; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
+.bloxorz:has(#pos-4-0-hy:checked) {
+	--startRow: 4;
+	--startCol: 0;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-4-1-hy:checked) {
+	--startRow: 4;
+	--startCol: 1;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-4-2-hy:checked) {
+	--startRow: 4;
+	--startCol: 2;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-4-3-hy:checked) {
+	--startRow: 4;
+	--startCol: 3;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-4-4-hy:checked) {
+	--startRow: 4;
+	--startCol: 4;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-4-5-hy:checked) {
+	--startRow: 4;
+	--startCol: 5;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-4-6-hy:checked) {
+	--startRow: 4;
+	--startCol: 6;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-4-7-hy:checked) {
+	--startRow: 4;
+	--startCol: 7;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-4-8-hy:checked) {
+	--startRow: 4;
+	--startCol: 8;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-4-9-hy:checked) {
+	--startRow: 4;
+	--startCol: 9;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
 
 /* Row 5 */
-.bloxorz:has(#pos-5-0-v:checked) { --startRow: 5; --startCol: 0; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-5-1-v:checked) { --startRow: 5; --startCol: 1; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-5-2-v:checked) { --startRow: 5; --startCol: 2; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-5-3-v:checked) { --startRow: 5; --startCol: 3; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-5-4-v:checked) { --startRow: 5; --startCol: 4; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-5-5-v:checked) { --startRow: 5; --startCol: 5; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-5-6-v:checked) { --startRow: 5; --startCol: 6; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-5-7-v:checked) { --startRow: 5; --startCol: 7; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-5-8-v:checked) { --startRow: 5; --startCol: 8; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-5-9-v:checked) { --startRow: 5; --startCol: 9; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
+.bloxorz:has(#pos-5-0-v:checked) {
+	--startRow: 5;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-5-1-v:checked) {
+	--startRow: 5;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-5-2-v:checked) {
+	--startRow: 5;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-5-3-v:checked) {
+	--startRow: 5;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-5-4-v:checked) {
+	--startRow: 5;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-5-5-v:checked) {
+	--startRow: 5;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-5-6-v:checked) {
+	--startRow: 5;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-5-7-v:checked) {
+	--startRow: 5;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-5-8-v:checked) {
+	--startRow: 5;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-5-9-v:checked) {
+	--startRow: 5;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
 
-.bloxorz:has(#pos-5-0-hx:checked) { --startRow: 5; --startCol: 0; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-5-1-hx:checked) { --startRow: 5; --startCol: 1; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-5-2-hx:checked) { --startRow: 5; --startCol: 2; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-5-3-hx:checked) { --startRow: 5; --startCol: 3; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-5-4-hx:checked) { --startRow: 5; --startCol: 4; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-5-5-hx:checked) { --startRow: 5; --startCol: 5; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-5-6-hx:checked) { --startRow: 5; --startCol: 6; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-5-7-hx:checked) { --startRow: 5; --startCol: 7; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-5-8-hx:checked) { --startRow: 5; --startCol: 8; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-5-9-hx:checked) { --startRow: 5; --startCol: 9; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
+.bloxorz:has(#pos-5-0-hx:checked) {
+	--startRow: 5;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-5-1-hx:checked) {
+	--startRow: 5;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-5-2-hx:checked) {
+	--startRow: 5;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-5-3-hx:checked) {
+	--startRow: 5;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-5-4-hx:checked) {
+	--startRow: 5;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-5-5-hx:checked) {
+	--startRow: 5;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-5-6-hx:checked) {
+	--startRow: 5;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-5-7-hx:checked) {
+	--startRow: 5;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-5-8-hx:checked) {
+	--startRow: 5;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-5-9-hx:checked) {
+	--startRow: 5;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
 
-.bloxorz:has(#pos-5-0-hy:checked) { --startRow: 5; --startCol: 0; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-5-1-hy:checked) { --startRow: 5; --startCol: 1; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-5-2-hy:checked) { --startRow: 5; --startCol: 2; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-5-3-hy:checked) { --startRow: 5; --startCol: 3; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-5-4-hy:checked) { --startRow: 5; --startCol: 4; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-5-5-hy:checked) { --startRow: 5; --startCol: 5; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-5-6-hy:checked) { --startRow: 5; --startCol: 6; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-5-7-hy:checked) { --startRow: 5; --startCol: 7; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-5-8-hy:checked) { --startRow: 5; --startCol: 8; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-5-9-hy:checked) { --startRow: 5; --startCol: 9; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
+.bloxorz:has(#pos-5-0-hy:checked) {
+	--startRow: 5;
+	--startCol: 0;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-5-1-hy:checked) {
+	--startRow: 5;
+	--startCol: 1;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-5-2-hy:checked) {
+	--startRow: 5;
+	--startCol: 2;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-5-3-hy:checked) {
+	--startRow: 5;
+	--startCol: 3;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-5-4-hy:checked) {
+	--startRow: 5;
+	--startCol: 4;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-5-5-hy:checked) {
+	--startRow: 5;
+	--startCol: 5;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-5-6-hy:checked) {
+	--startRow: 5;
+	--startCol: 6;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-5-7-hy:checked) {
+	--startRow: 5;
+	--startCol: 7;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-5-8-hy:checked) {
+	--startRow: 5;
+	--startCol: 8;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-5-9-hy:checked) {
+	--startRow: 5;
+	--startCol: 9;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
 
 /* Row 6 */
-.bloxorz:has(#pos-6-0-v:checked) { --startRow: 6; --startCol: 0; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-6-1-v:checked) { --startRow: 6; --startCol: 1; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-6-2-v:checked) { --startRow: 6; --startCol: 2; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-6-3-v:checked) { --startRow: 6; --startCol: 3; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-6-4-v:checked) { --startRow: 6; --startCol: 4; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-6-5-v:checked) { --startRow: 6; --startCol: 5; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-6-6-v:checked) { --startRow: 6; --startCol: 6; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-6-7-v:checked) { --startRow: 6; --startCol: 7; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-6-8-v:checked) { --startRow: 6; --startCol: 8; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-6-9-v:checked) { --startRow: 6; --startCol: 9; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
+.bloxorz:has(#pos-6-0-v:checked) {
+	--startRow: 6;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-6-1-v:checked) {
+	--startRow: 6;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-6-2-v:checked) {
+	--startRow: 6;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-6-3-v:checked) {
+	--startRow: 6;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-6-4-v:checked) {
+	--startRow: 6;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-6-5-v:checked) {
+	--startRow: 6;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-6-6-v:checked) {
+	--startRow: 6;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-6-7-v:checked) {
+	--startRow: 6;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-6-8-v:checked) {
+	--startRow: 6;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-6-9-v:checked) {
+	--startRow: 6;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
 
-.bloxorz:has(#pos-6-0-hx:checked) { --startRow: 6; --startCol: 0; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-6-1-hx:checked) { --startRow: 6; --startCol: 1; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-6-2-hx:checked) { --startRow: 6; --startCol: 2; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-6-3-hx:checked) { --startRow: 6; --startCol: 3; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-6-4-hx:checked) { --startRow: 6; --startCol: 4; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-6-5-hx:checked) { --startRow: 6; --startCol: 5; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-6-6-hx:checked) { --startRow: 6; --startCol: 6; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-6-7-hx:checked) { --startRow: 6; --startCol: 7; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-6-8-hx:checked) { --startRow: 6; --startCol: 8; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-6-9-hx:checked) { --startRow: 6; --startCol: 9; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
+.bloxorz:has(#pos-6-0-hx:checked) {
+	--startRow: 6;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-6-1-hx:checked) {
+	--startRow: 6;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-6-2-hx:checked) {
+	--startRow: 6;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-6-3-hx:checked) {
+	--startRow: 6;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-6-4-hx:checked) {
+	--startRow: 6;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-6-5-hx:checked) {
+	--startRow: 6;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-6-6-hx:checked) {
+	--startRow: 6;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-6-7-hx:checked) {
+	--startRow: 6;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-6-8-hx:checked) {
+	--startRow: 6;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-6-9-hx:checked) {
+	--startRow: 6;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
 
-.bloxorz:has(#pos-6-0-hy:checked) { --startRow: 6; --startCol: 0; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-6-1-hy:checked) { --startRow: 6; --startCol: 1; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-6-2-hy:checked) { --startRow: 6; --startCol: 2; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-6-3-hy:checked) { --startRow: 6; --startCol: 3; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-6-4-hy:checked) { --startRow: 6; --startCol: 4; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-6-5-hy:checked) { --startRow: 6; --startCol: 5; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-6-6-hy:checked) { --startRow: 6; --startCol: 6; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-6-7-hy:checked) { --startRow: 6; --startCol: 7; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-6-8-hy:checked) { --startRow: 6; --startCol: 8; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-6-9-hy:checked) { --startRow: 6; --startCol: 9; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
+.bloxorz:has(#pos-6-0-hy:checked) {
+	--startRow: 6;
+	--startCol: 0;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-6-1-hy:checked) {
+	--startRow: 6;
+	--startCol: 1;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-6-2-hy:checked) {
+	--startRow: 6;
+	--startCol: 2;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-6-3-hy:checked) {
+	--startRow: 6;
+	--startCol: 3;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-6-4-hy:checked) {
+	--startRow: 6;
+	--startCol: 4;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-6-5-hy:checked) {
+	--startRow: 6;
+	--startCol: 5;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-6-6-hy:checked) {
+	--startRow: 6;
+	--startCol: 6;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-6-7-hy:checked) {
+	--startRow: 6;
+	--startCol: 7;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-6-8-hy:checked) {
+	--startRow: 6;
+	--startCol: 8;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-6-9-hy:checked) {
+	--startRow: 6;
+	--startCol: 9;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
 
 /* Row 7 */
-.bloxorz:has(#pos-7-0-v:checked) { --startRow: 7; --startCol: 0; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-7-1-v:checked) { --startRow: 7; --startCol: 1; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-7-2-v:checked) { --startRow: 7; --startCol: 2; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-7-3-v:checked) { --startRow: 7; --startCol: 3; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-7-4-v:checked) { --startRow: 7; --startCol: 4; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-7-5-v:checked) { --startRow: 7; --startCol: 5; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-7-6-v:checked) { --startRow: 7; --startCol: 6; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-7-7-v:checked) { --startRow: 7; --startCol: 7; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-7-8-v:checked) { --startRow: 7; --startCol: 8; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-7-9-v:checked) { --startRow: 7; --startCol: 9; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
+.bloxorz:has(#pos-7-0-v:checked) {
+	--startRow: 7;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-7-1-v:checked) {
+	--startRow: 7;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-7-2-v:checked) {
+	--startRow: 7;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-7-3-v:checked) {
+	--startRow: 7;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-7-4-v:checked) {
+	--startRow: 7;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-7-5-v:checked) {
+	--startRow: 7;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-7-6-v:checked) {
+	--startRow: 7;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-7-7-v:checked) {
+	--startRow: 7;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-7-8-v:checked) {
+	--startRow: 7;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-7-9-v:checked) {
+	--startRow: 7;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
 
-.bloxorz:has(#pos-7-0-hx:checked) { --startRow: 7; --startCol: 0; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-7-1-hx:checked) { --startRow: 7; --startCol: 1; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-7-2-hx:checked) { --startRow: 7; --startCol: 2; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-7-3-hx:checked) { --startRow: 7; --startCol: 3; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-7-4-hx:checked) { --startRow: 7; --startCol: 4; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-7-5-hx:checked) { --startRow: 7; --startCol: 5; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-7-6-hx:checked) { --startRow: 7; --startCol: 6; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-7-7-hx:checked) { --startRow: 7; --startCol: 7; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-7-8-hx:checked) { --startRow: 7; --startCol: 8; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-7-9-hx:checked) { --startRow: 7; --startCol: 9; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
+.bloxorz:has(#pos-7-0-hx:checked) {
+	--startRow: 7;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-7-1-hx:checked) {
+	--startRow: 7;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-7-2-hx:checked) {
+	--startRow: 7;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-7-3-hx:checked) {
+	--startRow: 7;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-7-4-hx:checked) {
+	--startRow: 7;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-7-5-hx:checked) {
+	--startRow: 7;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-7-6-hx:checked) {
+	--startRow: 7;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-7-7-hx:checked) {
+	--startRow: 7;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-7-8-hx:checked) {
+	--startRow: 7;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-7-9-hx:checked) {
+	--startRow: 7;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
 
-.bloxorz:has(#pos-7-0-hy:checked) { --startRow: 7; --startCol: 0; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-7-1-hy:checked) { --startRow: 7; --startCol: 1; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-7-2-hy:checked) { --startRow: 7; --startCol: 2; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-7-3-hy:checked) { --startRow: 7; --startCol: 3; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-7-4-hy:checked) { --startRow: 7; --startCol: 4; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-7-5-hy:checked) { --startRow: 7; --startCol: 5; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-7-6-hy:checked) { --startRow: 7; --startCol: 6; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-7-7-hy:checked) { --startRow: 7; --startCol: 7; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-7-8-hy:checked) { --startRow: 7; --startCol: 8; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-7-9-hy:checked) { --startRow: 7; --startCol: 9; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
+.bloxorz:has(#pos-7-0-hy:checked) {
+	--startRow: 7;
+	--startCol: 0;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-7-1-hy:checked) {
+	--startRow: 7;
+	--startCol: 1;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-7-2-hy:checked) {
+	--startRow: 7;
+	--startCol: 2;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-7-3-hy:checked) {
+	--startRow: 7;
+	--startCol: 3;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-7-4-hy:checked) {
+	--startRow: 7;
+	--startCol: 4;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-7-5-hy:checked) {
+	--startRow: 7;
+	--startCol: 5;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-7-6-hy:checked) {
+	--startRow: 7;
+	--startCol: 6;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-7-7-hy:checked) {
+	--startRow: 7;
+	--startCol: 7;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-7-8-hy:checked) {
+	--startRow: 7;
+	--startCol: 8;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-7-9-hy:checked) {
+	--startRow: 7;
+	--startCol: 9;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
 
 /* Row 8 */
-.bloxorz:has(#pos-8-0-v:checked) { --startRow: 8; --startCol: 0; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-8-1-v:checked) { --startRow: 8; --startCol: 1; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-8-2-v:checked) { --startRow: 8; --startCol: 2; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-8-3-v:checked) { --startRow: 8; --startCol: 3; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-8-4-v:checked) { --startRow: 8; --startCol: 4; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-8-5-v:checked) { --startRow: 8; --startCol: 5; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-8-6-v:checked) { --startRow: 8; --startCol: 6; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-8-7-v:checked) { --startRow: 8; --startCol: 7; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-8-8-v:checked) { --startRow: 8; --startCol: 8; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-8-9-v:checked) { --startRow: 8; --startCol: 9; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
+.bloxorz:has(#pos-8-0-v:checked) {
+	--startRow: 8;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-8-1-v:checked) {
+	--startRow: 8;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-8-2-v:checked) {
+	--startRow: 8;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-8-3-v:checked) {
+	--startRow: 8;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-8-4-v:checked) {
+	--startRow: 8;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-8-5-v:checked) {
+	--startRow: 8;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-8-6-v:checked) {
+	--startRow: 8;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-8-7-v:checked) {
+	--startRow: 8;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-8-8-v:checked) {
+	--startRow: 8;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-8-9-v:checked) {
+	--startRow: 8;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
 
-.bloxorz:has(#pos-8-0-hx:checked) { --startRow: 8; --startCol: 0; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-8-1-hx:checked) { --startRow: 8; --startCol: 1; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-8-2-hx:checked) { --startRow: 8; --startCol: 2; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-8-3-hx:checked) { --startRow: 8; --startCol: 3; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-8-4-hx:checked) { --startRow: 8; --startCol: 4; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-8-5-hx:checked) { --startRow: 8; --startCol: 5; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-8-6-hx:checked) { --startRow: 8; --startCol: 6; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-8-7-hx:checked) { --startRow: 8; --startCol: 7; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-8-8-hx:checked) { --startRow: 8; --startCol: 8; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-8-9-hx:checked) { --startRow: 8; --startCol: 9; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
+.bloxorz:has(#pos-8-0-hx:checked) {
+	--startRow: 8;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-8-1-hx:checked) {
+	--startRow: 8;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-8-2-hx:checked) {
+	--startRow: 8;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-8-3-hx:checked) {
+	--startRow: 8;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-8-4-hx:checked) {
+	--startRow: 8;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-8-5-hx:checked) {
+	--startRow: 8;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-8-6-hx:checked) {
+	--startRow: 8;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-8-7-hx:checked) {
+	--startRow: 8;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-8-8-hx:checked) {
+	--startRow: 8;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-8-9-hx:checked) {
+	--startRow: 8;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
 
-.bloxorz:has(#pos-8-0-hy:checked) { --startRow: 8; --startCol: 0; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-8-1-hy:checked) { --startRow: 8; --startCol: 1; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-8-2-hy:checked) { --startRow: 8; --startCol: 2; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-8-3-hy:checked) { --startRow: 8; --startCol: 3; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-8-4-hy:checked) { --startRow: 8; --startCol: 4; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-8-5-hy:checked) { --startRow: 8; --startCol: 5; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-8-6-hy:checked) { --startRow: 8; --startCol: 6; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-8-7-hy:checked) { --startRow: 8; --startCol: 7; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-8-8-hy:checked) { --startRow: 8; --startCol: 8; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-8-9-hy:checked) { --startRow: 8; --startCol: 9; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
+.bloxorz:has(#pos-8-0-hy:checked) {
+	--startRow: 8;
+	--startCol: 0;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-8-1-hy:checked) {
+	--startRow: 8;
+	--startCol: 1;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-8-2-hy:checked) {
+	--startRow: 8;
+	--startCol: 2;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-8-3-hy:checked) {
+	--startRow: 8;
+	--startCol: 3;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-8-4-hy:checked) {
+	--startRow: 8;
+	--startCol: 4;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-8-5-hy:checked) {
+	--startRow: 8;
+	--startCol: 5;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-8-6-hy:checked) {
+	--startRow: 8;
+	--startCol: 6;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-8-7-hy:checked) {
+	--startRow: 8;
+	--startCol: 7;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-8-8-hy:checked) {
+	--startRow: 8;
+	--startCol: 8;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-8-9-hy:checked) {
+	--startRow: 8;
+	--startCol: 9;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
 
 /* Row 9 */
-.bloxorz:has(#pos-9-0-v:checked) { --startRow: 9; --startCol: 0; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-9-1-v:checked) { --startRow: 9; --startCol: 1; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-9-2-v:checked) { --startRow: 9; --startCol: 2; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-9-3-v:checked) { --startRow: 9; --startCol: 3; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-9-4-v:checked) { --startRow: 9; --startCol: 4; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-9-5-v:checked) { --startRow: 9; --startCol: 5; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-9-6-v:checked) { --startRow: 9; --startCol: 6; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-9-7-v:checked) { --startRow: 9; --startCol: 7; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-9-8-v:checked) { --startRow: 9; --startCol: 8; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
-.bloxorz:has(#pos-9-9-v:checked) { --startRow: 9; --startCol: 9; --rot-x: 0; --rot-y: 0; --angle: 0deg; --tx: 0px; --ty: 0px; --tz: 0px;}
+.bloxorz:has(#pos-9-0-v:checked) {
+	--startRow: 9;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-9-1-v:checked) {
+	--startRow: 9;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-9-2-v:checked) {
+	--startRow: 9;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-9-3-v:checked) {
+	--startRow: 9;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-9-4-v:checked) {
+	--startRow: 9;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-9-5-v:checked) {
+	--startRow: 9;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-9-6-v:checked) {
+	--startRow: 9;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-9-7-v:checked) {
+	--startRow: 9;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-9-8-v:checked) {
+	--startRow: 9;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
+.bloxorz:has(#pos-9-9-v:checked) {
+	--startRow: 9;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 0;
+	--angle: 0deg;
+	--tx: 0px;
+	--ty: 0px;
+	--tz: 0px;
+}
 
-.bloxorz:has(#pos-9-0-hx:checked) { --startRow: 9; --startCol: 0; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-9-1-hx:checked) { --startRow: 9; --startCol: 1; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-9-2-hx:checked) { --startRow: 9; --startCol: 2; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-9-3-hx:checked) { --startRow: 9; --startCol: 3; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-9-4-hx:checked) { --startRow: 9; --startCol: 4; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-9-5-hx:checked) { --startRow: 9; --startCol: 5; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-9-6-hx:checked) { --startRow: 9; --startCol: 6; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-9-7-hx:checked) { --startRow: 9; --startCol: 7; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-9-8-hx:checked) { --startRow: 9; --startCol: 8; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
-.bloxorz:has(#pos-9-9-hx:checked) { --startRow: 9; --startCol: 9; --rot-x: 0; --rot-y: 1; --angle: 90deg; --tx: 20px; --ty: 0px; --tz: 20px;}
+.bloxorz:has(#pos-9-0-hx:checked) {
+	--startRow: 9;
+	--startCol: 0;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-9-1-hx:checked) {
+	--startRow: 9;
+	--startCol: 1;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-9-2-hx:checked) {
+	--startRow: 9;
+	--startCol: 2;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-9-3-hx:checked) {
+	--startRow: 9;
+	--startCol: 3;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-9-4-hx:checked) {
+	--startRow: 9;
+	--startCol: 4;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-9-5-hx:checked) {
+	--startRow: 9;
+	--startCol: 5;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-9-6-hx:checked) {
+	--startRow: 9;
+	--startCol: 6;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-9-7-hx:checked) {
+	--startRow: 9;
+	--startCol: 7;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-9-8-hx:checked) {
+	--startRow: 9;
+	--startCol: 8;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
+.bloxorz:has(#pos-9-9-hx:checked) {
+	--startRow: 9;
+	--startCol: 9;
+	--rot-x: 0;
+	--rot-y: 1;
+	--angle: 90deg;
+	--tx: 20px;
+	--ty: 0px;
+	--tz: 20px;
+}
 
-.bloxorz:has(#pos-9-0-hy:checked) { --startRow: 9; --startCol: 0; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-9-1-hy:checked) { --startRow: 9; --startCol: 1; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-9-2-hy:checked) { --startRow: 9; --startCol: 2; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-9-3-hy:checked) { --startRow: 9; --startCol: 3; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-9-4-hy:checked) { --startRow: 9; --startCol: 4; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-9-5-hy:checked) { --startRow: 9; --startCol: 5; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-9-6-hy:checked) { --startRow: 9; --startCol: 6; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-9-7-hy:checked) { --startRow: 9; --startCol: 7; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-9-8-hy:checked) { --startRow: 9; --startCol: 8; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-.bloxorz:has(#pos-9-9-hy:checked) { --startRow: 9; --startCol: 9; --rot-x: 1; --rot-y: 0; --angle: 90deg; --tx: 0px; --ty: -20px; --tz: -20px;}
-
+.bloxorz:has(#pos-9-0-hy:checked) {
+	--startRow: 9;
+	--startCol: 0;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-9-1-hy:checked) {
+	--startRow: 9;
+	--startCol: 1;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-9-2-hy:checked) {
+	--startRow: 9;
+	--startCol: 2;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-9-3-hy:checked) {
+	--startRow: 9;
+	--startCol: 3;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-9-4-hy:checked) {
+	--startRow: 9;
+	--startCol: 4;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-9-5-hy:checked) {
+	--startRow: 9;
+	--startCol: 5;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-9-6-hy:checked) {
+	--startRow: 9;
+	--startCol: 6;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-9-7-hy:checked) {
+	--startRow: 9;
+	--startCol: 7;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-9-8-hy:checked) {
+	--startRow: 9;
+	--startCol: 8;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
+.bloxorz:has(#pos-9-9-hy:checked) {
+	--startRow: 9;
+	--startCol: 9;
+	--rot-x: 1;
+	--rot-y: 0;
+	--angle: 90deg;
+	--tx: 0px;
+	--ty: -20px;
+	--tz: -20px;
+}
 
 /* Arrow visibility based on position */
 .bloxorz .arrows {
-  display: none;
+	display: none;
 }
 
 /* Row 0 */
-.bloxorz:has(#pos-0-0-v:checked) .arrows[data-from="pos-0-0-v"] { display: grid; }
-.bloxorz:has(#pos-0-1-v:checked) .arrows[data-from="pos-0-1-v"] { display: grid; }
-.bloxorz:has(#pos-0-2-v:checked) .arrows[data-from="pos-0-2-v"] { display: grid; }
-.bloxorz:has(#pos-0-3-v:checked) .arrows[data-from="pos-0-3-v"] { display: grid; }
-.bloxorz:has(#pos-0-4-v:checked) .arrows[data-from="pos-0-4-v"] { display: grid; }
-.bloxorz:has(#pos-0-5-v:checked) .arrows[data-from="pos-0-5-v"] { display: grid; }
-.bloxorz:has(#pos-0-6-v:checked) .arrows[data-from="pos-0-6-v"] { display: grid; }
-.bloxorz:has(#pos-0-7-v:checked) .arrows[data-from="pos-0-7-v"] { display: grid; }
-.bloxorz:has(#pos-0-8-v:checked) .arrows[data-from="pos-0-8-v"] { display: grid; }
-.bloxorz:has(#pos-0-9-v:checked) .arrows[data-from="pos-0-9-v"] { display: grid; }
+.bloxorz:has(#pos-0-0-v:checked) .arrows[data-from='pos-0-0-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-1-v:checked) .arrows[data-from='pos-0-1-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-2-v:checked) .arrows[data-from='pos-0-2-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-3-v:checked) .arrows[data-from='pos-0-3-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-4-v:checked) .arrows[data-from='pos-0-4-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-5-v:checked) .arrows[data-from='pos-0-5-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-6-v:checked) .arrows[data-from='pos-0-6-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-7-v:checked) .arrows[data-from='pos-0-7-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-8-v:checked) .arrows[data-from='pos-0-8-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-9-v:checked) .arrows[data-from='pos-0-9-v'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-0-0-hx:checked) .arrows[data-from="pos-0-0-hx"] { display: grid; }
-.bloxorz:has(#pos-0-1-hx:checked) .arrows[data-from="pos-0-1-hx"] { display: grid; }
-.bloxorz:has(#pos-0-2-hx:checked) .arrows[data-from="pos-0-2-hx"] { display: grid; }
-.bloxorz:has(#pos-0-3-hx:checked) .arrows[data-from="pos-0-3-hx"] { display: grid; }
-.bloxorz:has(#pos-0-4-hx:checked) .arrows[data-from="pos-0-4-hx"] { display: grid; }
-.bloxorz:has(#pos-0-5-hx:checked) .arrows[data-from="pos-0-5-hx"] { display: grid; }
-.bloxorz:has(#pos-0-6-hx:checked) .arrows[data-from="pos-0-6-hx"] { display: grid; }
-.bloxorz:has(#pos-0-7-hx:checked) .arrows[data-from="pos-0-7-hx"] { display: grid; }
-.bloxorz:has(#pos-0-8-hx:checked) .arrows[data-from="pos-0-8-hx"] { display: grid; }
-.bloxorz:has(#pos-0-9-hx:checked) .arrows[data-from="pos-0-9-hx"] { display: grid; }
+.bloxorz:has(#pos-0-0-hx:checked) .arrows[data-from='pos-0-0-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-1-hx:checked) .arrows[data-from='pos-0-1-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-2-hx:checked) .arrows[data-from='pos-0-2-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-3-hx:checked) .arrows[data-from='pos-0-3-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-4-hx:checked) .arrows[data-from='pos-0-4-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-5-hx:checked) .arrows[data-from='pos-0-5-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-6-hx:checked) .arrows[data-from='pos-0-6-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-7-hx:checked) .arrows[data-from='pos-0-7-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-8-hx:checked) .arrows[data-from='pos-0-8-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-9-hx:checked) .arrows[data-from='pos-0-9-hx'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-0-0-hy:checked) .arrows[data-from="pos-0-0-hy"] { display: grid; }
-.bloxorz:has(#pos-0-1-hy:checked) .arrows[data-from="pos-0-1-hy"] { display: grid; }
-.bloxorz:has(#pos-0-2-hy:checked) .arrows[data-from="pos-0-2-hy"] { display: grid; }
-.bloxorz:has(#pos-0-3-hy:checked) .arrows[data-from="pos-0-3-hy"] { display: grid; }
-.bloxorz:has(#pos-0-4-hy:checked) .arrows[data-from="pos-0-4-hy"] { display: grid; }
-.bloxorz:has(#pos-0-5-hy:checked) .arrows[data-from="pos-0-5-hy"] { display: grid; }
-.bloxorz:has(#pos-0-6-hy:checked) .arrows[data-from="pos-0-6-hy"] { display: grid; }
-.bloxorz:has(#pos-0-7-hy:checked) .arrows[data-from="pos-0-7-hy"] { display: grid; }
-.bloxorz:has(#pos-0-8-hy:checked) .arrows[data-from="pos-0-8-hy"] { display: grid; }
-.bloxorz:has(#pos-0-9-hy:checked) .arrows[data-from="pos-0-9-hy"] { display: grid; }
+.bloxorz:has(#pos-0-0-hy:checked) .arrows[data-from='pos-0-0-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-1-hy:checked) .arrows[data-from='pos-0-1-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-2-hy:checked) .arrows[data-from='pos-0-2-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-3-hy:checked) .arrows[data-from='pos-0-3-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-4-hy:checked) .arrows[data-from='pos-0-4-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-5-hy:checked) .arrows[data-from='pos-0-5-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-6-hy:checked) .arrows[data-from='pos-0-6-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-7-hy:checked) .arrows[data-from='pos-0-7-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-8-hy:checked) .arrows[data-from='pos-0-8-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-0-9-hy:checked) .arrows[data-from='pos-0-9-hy'] {
+	display: grid;
+}
 
 /* Row 1 */
-.bloxorz:has(#pos-1-0-v:checked) .arrows[data-from="pos-1-0-v"] { display: grid; }
-.bloxorz:has(#pos-1-1-v:checked) .arrows[data-from="pos-1-1-v"] { display: grid; }
-.bloxorz:has(#pos-1-2-v:checked) .arrows[data-from="pos-1-2-v"] { display: grid; }
-.bloxorz:has(#pos-1-3-v:checked) .arrows[data-from="pos-1-3-v"] { display: grid; }
-.bloxorz:has(#pos-1-4-v:checked) .arrows[data-from="pos-1-4-v"] { display: grid; }
-.bloxorz:has(#pos-1-5-v:checked) .arrows[data-from="pos-1-5-v"] { display: grid; }
-.bloxorz:has(#pos-1-6-v:checked) .arrows[data-from="pos-1-6-v"] { display: grid; }
-.bloxorz:has(#pos-1-7-v:checked) .arrows[data-from="pos-1-7-v"] { display: grid; }
-.bloxorz:has(#pos-1-8-v:checked) .arrows[data-from="pos-1-8-v"] { display: grid; }
-.bloxorz:has(#pos-1-9-v:checked) .arrows[data-from="pos-1-9-v"] { display: grid; }
+.bloxorz:has(#pos-1-0-v:checked) .arrows[data-from='pos-1-0-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-1-v:checked) .arrows[data-from='pos-1-1-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-2-v:checked) .arrows[data-from='pos-1-2-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-3-v:checked) .arrows[data-from='pos-1-3-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-4-v:checked) .arrows[data-from='pos-1-4-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-5-v:checked) .arrows[data-from='pos-1-5-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-6-v:checked) .arrows[data-from='pos-1-6-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-7-v:checked) .arrows[data-from='pos-1-7-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-8-v:checked) .arrows[data-from='pos-1-8-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-9-v:checked) .arrows[data-from='pos-1-9-v'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-1-0-hx:checked) .arrows[data-from="pos-1-0-hx"] { display: grid; }
-.bloxorz:has(#pos-1-1-hx:checked) .arrows[data-from="pos-1-1-hx"] { display: grid; }
-.bloxorz:has(#pos-1-2-hx:checked) .arrows[data-from="pos-1-2-hx"] { display: grid; }
-.bloxorz:has(#pos-1-3-hx:checked) .arrows[data-from="pos-1-3-hx"] { display: grid; }
-.bloxorz:has(#pos-1-4-hx:checked) .arrows[data-from="pos-1-4-hx"] { display: grid; }
-.bloxorz:has(#pos-1-5-hx:checked) .arrows[data-from="pos-1-5-hx"] { display: grid; }
-.bloxorz:has(#pos-1-6-hx:checked) .arrows[data-from="pos-1-6-hx"] { display: grid; }
-.bloxorz:has(#pos-1-7-hx:checked) .arrows[data-from="pos-1-7-hx"] { display: grid; }
-.bloxorz:has(#pos-1-8-hx:checked) .arrows[data-from="pos-1-8-hx"] { display: grid; }
-.bloxorz:has(#pos-1-9-hx:checked) .arrows[data-from="pos-1-9-hx"] { display: grid; }
+.bloxorz:has(#pos-1-0-hx:checked) .arrows[data-from='pos-1-0-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-1-hx:checked) .arrows[data-from='pos-1-1-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-2-hx:checked) .arrows[data-from='pos-1-2-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-3-hx:checked) .arrows[data-from='pos-1-3-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-4-hx:checked) .arrows[data-from='pos-1-4-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-5-hx:checked) .arrows[data-from='pos-1-5-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-6-hx:checked) .arrows[data-from='pos-1-6-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-7-hx:checked) .arrows[data-from='pos-1-7-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-8-hx:checked) .arrows[data-from='pos-1-8-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-9-hx:checked) .arrows[data-from='pos-1-9-hx'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-1-0-hy:checked) .arrows[data-from="pos-1-0-hy"] { display: grid; }
-.bloxorz:has(#pos-1-1-hy:checked) .arrows[data-from="pos-1-1-hy"] { display: grid; }
-.bloxorz:has(#pos-1-2-hy:checked) .arrows[data-from="pos-1-2-hy"] { display: grid; }
-.bloxorz:has(#pos-1-3-hy:checked) .arrows[data-from="pos-1-3-hy"] { display: grid; }
-.bloxorz:has(#pos-1-4-hy:checked) .arrows[data-from="pos-1-4-hy"] { display: grid; }
-.bloxorz:has(#pos-1-5-hy:checked) .arrows[data-from="pos-1-5-hy"] { display: grid; }
-.bloxorz:has(#pos-1-6-hy:checked) .arrows[data-from="pos-1-6-hy"] { display: grid; }
-.bloxorz:has(#pos-1-7-hy:checked) .arrows[data-from="pos-1-7-hy"] { display: grid; }
-.bloxorz:has(#pos-1-8-hy:checked) .arrows[data-from="pos-1-8-hy"] { display: grid; }
-.bloxorz:has(#pos-1-9-hy:checked) .arrows[data-from="pos-1-9-hy"] { display: grid; }
+.bloxorz:has(#pos-1-0-hy:checked) .arrows[data-from='pos-1-0-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-1-hy:checked) .arrows[data-from='pos-1-1-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-2-hy:checked) .arrows[data-from='pos-1-2-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-3-hy:checked) .arrows[data-from='pos-1-3-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-4-hy:checked) .arrows[data-from='pos-1-4-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-5-hy:checked) .arrows[data-from='pos-1-5-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-6-hy:checked) .arrows[data-from='pos-1-6-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-7-hy:checked) .arrows[data-from='pos-1-7-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-8-hy:checked) .arrows[data-from='pos-1-8-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-1-9-hy:checked) .arrows[data-from='pos-1-9-hy'] {
+	display: grid;
+}
 
 /* Row 2 */
-.bloxorz:has(#pos-2-0-v:checked) .arrows[data-from="pos-2-0-v"] { display: grid; }
-.bloxorz:has(#pos-2-1-v:checked) .arrows[data-from="pos-2-1-v"] { display: grid; }
-.bloxorz:has(#pos-2-2-v:checked) .arrows[data-from="pos-2-2-v"] { display: grid; }
-.bloxorz:has(#pos-2-3-v:checked) .arrows[data-from="pos-2-3-v"] { display: grid; }
-.bloxorz:has(#pos-2-4-v:checked) .arrows[data-from="pos-2-4-v"] { display: grid; }
-.bloxorz:has(#pos-2-5-v:checked) .arrows[data-from="pos-2-5-v"] { display: grid; }
-.bloxorz:has(#pos-2-6-v:checked) .arrows[data-from="pos-2-6-v"] { display: grid; }
-.bloxorz:has(#pos-2-7-v:checked) .arrows[data-from="pos-2-7-v"] { display: grid; }
-.bloxorz:has(#pos-2-8-v:checked) .arrows[data-from="pos-2-8-v"] { display: grid; }
-.bloxorz:has(#pos-2-9-v:checked) .arrows[data-from="pos-2-9-v"] { display: grid; }
+.bloxorz:has(#pos-2-0-v:checked) .arrows[data-from='pos-2-0-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-1-v:checked) .arrows[data-from='pos-2-1-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-2-v:checked) .arrows[data-from='pos-2-2-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-3-v:checked) .arrows[data-from='pos-2-3-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-4-v:checked) .arrows[data-from='pos-2-4-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-5-v:checked) .arrows[data-from='pos-2-5-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-6-v:checked) .arrows[data-from='pos-2-6-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-7-v:checked) .arrows[data-from='pos-2-7-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-8-v:checked) .arrows[data-from='pos-2-8-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-9-v:checked) .arrows[data-from='pos-2-9-v'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-2-0-hx:checked) .arrows[data-from="pos-2-0-hx"] { display: grid; }
-.bloxorz:has(#pos-2-1-hx:checked) .arrows[data-from="pos-2-1-hx"] { display: grid; }
-.bloxorz:has(#pos-2-2-hx:checked) .arrows[data-from="pos-2-2-hx"] { display: grid; }
-.bloxorz:has(#pos-2-3-hx:checked) .arrows[data-from="pos-2-3-hx"] { display: grid; }
-.bloxorz:has(#pos-2-4-hx:checked) .arrows[data-from="pos-2-4-hx"] { display: grid; }
-.bloxorz:has(#pos-2-5-hx:checked) .arrows[data-from="pos-2-5-hx"] { display: grid; }
-.bloxorz:has(#pos-2-6-hx:checked) .arrows[data-from="pos-2-6-hx"] { display: grid; }
-.bloxorz:has(#pos-2-7-hx:checked) .arrows[data-from="pos-2-7-hx"] { display: grid; }
-.bloxorz:has(#pos-2-8-hx:checked) .arrows[data-from="pos-2-8-hx"] { display: grid; }
-.bloxorz:has(#pos-2-9-hx:checked) .arrows[data-from="pos-2-9-hx"] { display: grid; }
+.bloxorz:has(#pos-2-0-hx:checked) .arrows[data-from='pos-2-0-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-1-hx:checked) .arrows[data-from='pos-2-1-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-2-hx:checked) .arrows[data-from='pos-2-2-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-3-hx:checked) .arrows[data-from='pos-2-3-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-4-hx:checked) .arrows[data-from='pos-2-4-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-5-hx:checked) .arrows[data-from='pos-2-5-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-6-hx:checked) .arrows[data-from='pos-2-6-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-7-hx:checked) .arrows[data-from='pos-2-7-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-8-hx:checked) .arrows[data-from='pos-2-8-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-9-hx:checked) .arrows[data-from='pos-2-9-hx'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-2-0-hy:checked) .arrows[data-from="pos-2-0-hy"] { display: grid; }
-.bloxorz:has(#pos-2-1-hy:checked) .arrows[data-from="pos-2-1-hy"] { display: grid; }
-.bloxorz:has(#pos-2-2-hy:checked) .arrows[data-from="pos-2-2-hy"] { display: grid; }
-.bloxorz:has(#pos-2-3-hy:checked) .arrows[data-from="pos-2-3-hy"] { display: grid; }
-.bloxorz:has(#pos-2-4-hy:checked) .arrows[data-from="pos-2-4-hy"] { display: grid; }
-.bloxorz:has(#pos-2-5-hy:checked) .arrows[data-from="pos-2-5-hy"] { display: grid; }
-.bloxorz:has(#pos-2-6-hy:checked) .arrows[data-from="pos-2-6-hy"] { display: grid; }
-.bloxorz:has(#pos-2-7-hy:checked) .arrows[data-from="pos-2-7-hy"] { display: grid; }
-.bloxorz:has(#pos-2-8-hy:checked) .arrows[data-from="pos-2-8-hy"] { display: grid; }
-.bloxorz:has(#pos-2-9-hy:checked) .arrows[data-from="pos-2-9-hy"] { display: grid; }
+.bloxorz:has(#pos-2-0-hy:checked) .arrows[data-from='pos-2-0-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-1-hy:checked) .arrows[data-from='pos-2-1-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-2-hy:checked) .arrows[data-from='pos-2-2-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-3-hy:checked) .arrows[data-from='pos-2-3-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-4-hy:checked) .arrows[data-from='pos-2-4-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-5-hy:checked) .arrows[data-from='pos-2-5-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-6-hy:checked) .arrows[data-from='pos-2-6-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-7-hy:checked) .arrows[data-from='pos-2-7-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-8-hy:checked) .arrows[data-from='pos-2-8-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-2-9-hy:checked) .arrows[data-from='pos-2-9-hy'] {
+	display: grid;
+}
 
 /* Row 3 */
-.bloxorz:has(#pos-3-0-v:checked) .arrows[data-from="pos-3-0-v"] { display: grid; }
-.bloxorz:has(#pos-3-1-v:checked) .arrows[data-from="pos-3-1-v"] { display: grid; }
-.bloxorz:has(#pos-3-2-v:checked) .arrows[data-from="pos-3-2-v"] { display: grid; }
-.bloxorz:has(#pos-3-3-v:checked) .arrows[data-from="pos-3-3-v"] { display: grid; }
-.bloxorz:has(#pos-3-4-v:checked) .arrows[data-from="pos-3-4-v"] { display: grid; }
-.bloxorz:has(#pos-3-5-v:checked) .arrows[data-from="pos-3-5-v"] { display: grid; }
-.bloxorz:has(#pos-3-6-v:checked) .arrows[data-from="pos-3-6-v"] { display: grid; }
-.bloxorz:has(#pos-3-7-v:checked) .arrows[data-from="pos-3-7-v"] { display: grid; }
-.bloxorz:has(#pos-3-8-v:checked) .arrows[data-from="pos-3-8-v"] { display: grid; }
-.bloxorz:has(#pos-3-9-v:checked) .arrows[data-from="pos-3-9-v"] { display: grid; }
+.bloxorz:has(#pos-3-0-v:checked) .arrows[data-from='pos-3-0-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-1-v:checked) .arrows[data-from='pos-3-1-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-2-v:checked) .arrows[data-from='pos-3-2-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-3-v:checked) .arrows[data-from='pos-3-3-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-4-v:checked) .arrows[data-from='pos-3-4-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-5-v:checked) .arrows[data-from='pos-3-5-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-6-v:checked) .arrows[data-from='pos-3-6-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-7-v:checked) .arrows[data-from='pos-3-7-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-8-v:checked) .arrows[data-from='pos-3-8-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-9-v:checked) .arrows[data-from='pos-3-9-v'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-3-0-hx:checked) .arrows[data-from="pos-3-0-hx"] { display: grid; }
-.bloxorz:has(#pos-3-1-hx:checked) .arrows[data-from="pos-3-1-hx"] { display: grid; }
-.bloxorz:has(#pos-3-2-hx:checked) .arrows[data-from="pos-3-2-hx"] { display: grid; }
-.bloxorz:has(#pos-3-3-hx:checked) .arrows[data-from="pos-3-3-hx"] { display: grid; }
-.bloxorz:has(#pos-3-4-hx:checked) .arrows[data-from="pos-3-4-hx"] { display: grid; }
-.bloxorz:has(#pos-3-5-hx:checked) .arrows[data-from="pos-3-5-hx"] { display: grid; }
-.bloxorz:has(#pos-3-6-hx:checked) .arrows[data-from="pos-3-6-hx"] { display: grid; }
-.bloxorz:has(#pos-3-7-hx:checked) .arrows[data-from="pos-3-7-hx"] { display: grid; }
-.bloxorz:has(#pos-3-8-hx:checked) .arrows[data-from="pos-3-8-hx"] { display: grid; }
-.bloxorz:has(#pos-3-9-hx:checked) .arrows[data-from="pos-3-9-hx"] { display: grid; }
+.bloxorz:has(#pos-3-0-hx:checked) .arrows[data-from='pos-3-0-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-1-hx:checked) .arrows[data-from='pos-3-1-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-2-hx:checked) .arrows[data-from='pos-3-2-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-3-hx:checked) .arrows[data-from='pos-3-3-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-4-hx:checked) .arrows[data-from='pos-3-4-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-5-hx:checked) .arrows[data-from='pos-3-5-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-6-hx:checked) .arrows[data-from='pos-3-6-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-7-hx:checked) .arrows[data-from='pos-3-7-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-8-hx:checked) .arrows[data-from='pos-3-8-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-9-hx:checked) .arrows[data-from='pos-3-9-hx'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-3-0-hy:checked) .arrows[data-from="pos-3-0-hy"] { display: grid; }
-.bloxorz:has(#pos-3-1-hy:checked) .arrows[data-from="pos-3-1-hy"] { display: grid; }
-.bloxorz:has(#pos-3-2-hy:checked) .arrows[data-from="pos-3-2-hy"] { display: grid; }
-.bloxorz:has(#pos-3-3-hy:checked) .arrows[data-from="pos-3-3-hy"] { display: grid; }
-.bloxorz:has(#pos-3-4-hy:checked) .arrows[data-from="pos-3-4-hy"] { display: grid; }
-.bloxorz:has(#pos-3-5-hy:checked) .arrows[data-from="pos-3-5-hy"] { display: grid; }
-.bloxorz:has(#pos-3-6-hy:checked) .arrows[data-from="pos-3-6-hy"] { display: grid; }
-.bloxorz:has(#pos-3-7-hy:checked) .arrows[data-from="pos-3-7-hy"] { display: grid; }
-.bloxorz:has(#pos-3-8-hy:checked) .arrows[data-from="pos-3-8-hy"] { display: grid; }
-.bloxorz:has(#pos-3-9-hy:checked) .arrows[data-from="pos-3-9-hy"] { display: grid; }
+.bloxorz:has(#pos-3-0-hy:checked) .arrows[data-from='pos-3-0-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-1-hy:checked) .arrows[data-from='pos-3-1-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-2-hy:checked) .arrows[data-from='pos-3-2-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-3-hy:checked) .arrows[data-from='pos-3-3-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-4-hy:checked) .arrows[data-from='pos-3-4-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-5-hy:checked) .arrows[data-from='pos-3-5-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-6-hy:checked) .arrows[data-from='pos-3-6-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-7-hy:checked) .arrows[data-from='pos-3-7-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-8-hy:checked) .arrows[data-from='pos-3-8-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-3-9-hy:checked) .arrows[data-from='pos-3-9-hy'] {
+	display: grid;
+}
 
 /* Row 4 */
-.bloxorz:has(#pos-4-0-v:checked) .arrows[data-from="pos-4-0-v"] { display: grid; }
-.bloxorz:has(#pos-4-1-v:checked) .arrows[data-from="pos-4-1-v"] { display: grid; }
-.bloxorz:has(#pos-4-2-v:checked) .arrows[data-from="pos-4-2-v"] { display: grid; }
-.bloxorz:has(#pos-4-3-v:checked) .arrows[data-from="pos-4-3-v"] { display: grid; }
-.bloxorz:has(#pos-4-4-v:checked) .arrows[data-from="pos-4-4-v"] { display: grid; }
-.bloxorz:has(#pos-4-5-v:checked) .arrows[data-from="pos-4-5-v"] { display: grid; }
-.bloxorz:has(#pos-4-6-v:checked) .arrows[data-from="pos-4-6-v"] { display: grid; }
-.bloxorz:has(#pos-4-7-v:checked) .arrows[data-from="pos-4-7-v"] { display: grid; }
-.bloxorz:has(#pos-4-8-v:checked) .arrows[data-from="pos-4-8-v"] { display: grid; }
-.bloxorz:has(#pos-4-9-v:checked) .arrows[data-from="pos-4-9-v"] { display: grid; }
+.bloxorz:has(#pos-4-0-v:checked) .arrows[data-from='pos-4-0-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-1-v:checked) .arrows[data-from='pos-4-1-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-2-v:checked) .arrows[data-from='pos-4-2-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-3-v:checked) .arrows[data-from='pos-4-3-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-4-v:checked) .arrows[data-from='pos-4-4-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-5-v:checked) .arrows[data-from='pos-4-5-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-6-v:checked) .arrows[data-from='pos-4-6-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-7-v:checked) .arrows[data-from='pos-4-7-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-8-v:checked) .arrows[data-from='pos-4-8-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-9-v:checked) .arrows[data-from='pos-4-9-v'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-4-0-hx:checked) .arrows[data-from="pos-4-0-hx"] { display: grid; }
-.bloxorz:has(#pos-4-1-hx:checked) .arrows[data-from="pos-4-1-hx"] { display: grid; }
-.bloxorz:has(#pos-4-2-hx:checked) .arrows[data-from="pos-4-2-hx"] { display: grid; }
-.bloxorz:has(#pos-4-3-hx:checked) .arrows[data-from="pos-4-3-hx"] { display: grid; }
-.bloxorz:has(#pos-4-4-hx:checked) .arrows[data-from="pos-4-4-hx"] { display: grid; }
-.bloxorz:has(#pos-4-5-hx:checked) .arrows[data-from="pos-4-5-hx"] { display: grid; }
-.bloxorz:has(#pos-4-6-hx:checked) .arrows[data-from="pos-4-6-hx"] { display: grid; }
-.bloxorz:has(#pos-4-7-hx:checked) .arrows[data-from="pos-4-7-hx"] { display: grid; }
-.bloxorz:has(#pos-4-8-hx:checked) .arrows[data-from="pos-4-8-hx"] { display: grid; }
-.bloxorz:has(#pos-4-9-hx:checked) .arrows[data-from="pos-4-9-hx"] { display: grid; }
+.bloxorz:has(#pos-4-0-hx:checked) .arrows[data-from='pos-4-0-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-1-hx:checked) .arrows[data-from='pos-4-1-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-2-hx:checked) .arrows[data-from='pos-4-2-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-3-hx:checked) .arrows[data-from='pos-4-3-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-4-hx:checked) .arrows[data-from='pos-4-4-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-5-hx:checked) .arrows[data-from='pos-4-5-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-6-hx:checked) .arrows[data-from='pos-4-6-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-7-hx:checked) .arrows[data-from='pos-4-7-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-8-hx:checked) .arrows[data-from='pos-4-8-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-9-hx:checked) .arrows[data-from='pos-4-9-hx'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-4-0-hy:checked) .arrows[data-from="pos-4-0-hy"] { display: grid; }
-.bloxorz:has(#pos-4-1-hy:checked) .arrows[data-from="pos-4-1-hy"] { display: grid; }
-.bloxorz:has(#pos-4-2-hy:checked) .arrows[data-from="pos-4-2-hy"] { display: grid; }
-.bloxorz:has(#pos-4-3-hy:checked) .arrows[data-from="pos-4-3-hy"] { display: grid; }
-.bloxorz:has(#pos-4-4-hy:checked) .arrows[data-from="pos-4-4-hy"] { display: grid; }
-.bloxorz:has(#pos-4-5-hy:checked) .arrows[data-from="pos-4-5-hy"] { display: grid; }
-.bloxorz:has(#pos-4-6-hy:checked) .arrows[data-from="pos-4-6-hy"] { display: grid; }
-.bloxorz:has(#pos-4-7-hy:checked) .arrows[data-from="pos-4-7-hy"] { display: grid; }
-.bloxorz:has(#pos-4-8-hy:checked) .arrows[data-from="pos-4-8-hy"] { display: grid; }
-.bloxorz:has(#pos-4-9-hy:checked) .arrows[data-from="pos-4-9-hy"] { display: grid; }
+.bloxorz:has(#pos-4-0-hy:checked) .arrows[data-from='pos-4-0-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-1-hy:checked) .arrows[data-from='pos-4-1-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-2-hy:checked) .arrows[data-from='pos-4-2-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-3-hy:checked) .arrows[data-from='pos-4-3-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-4-hy:checked) .arrows[data-from='pos-4-4-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-5-hy:checked) .arrows[data-from='pos-4-5-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-6-hy:checked) .arrows[data-from='pos-4-6-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-7-hy:checked) .arrows[data-from='pos-4-7-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-8-hy:checked) .arrows[data-from='pos-4-8-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-4-9-hy:checked) .arrows[data-from='pos-4-9-hy'] {
+	display: grid;
+}
 
 /* Row 5 */
-.bloxorz:has(#pos-5-0-v:checked) .arrows[data-from="pos-5-0-v"] { display: grid; }
-.bloxorz:has(#pos-5-1-v:checked) .arrows[data-from="pos-5-1-v"] { display: grid; }
-.bloxorz:has(#pos-5-2-v:checked) .arrows[data-from="pos-5-2-v"] { display: grid; }
-.bloxorz:has(#pos-5-3-v:checked) .arrows[data-from="pos-5-3-v"] { display: grid; }
-.bloxorz:has(#pos-5-4-v:checked) .arrows[data-from="pos-5-4-v"] { display: grid; }
-.bloxorz:has(#pos-5-5-v:checked) .arrows[data-from="pos-5-5-v"] { display: grid; }
-.bloxorz:has(#pos-5-6-v:checked) .arrows[data-from="pos-5-6-v"] { display: grid; }
-.bloxorz:has(#pos-5-7-v:checked) .arrows[data-from="pos-5-7-v"] { display: grid; }
-.bloxorz:has(#pos-5-8-v:checked) .arrows[data-from="pos-5-8-v"] { display: grid; }
-.bloxorz:has(#pos-5-9-v:checked) .arrows[data-from="pos-5-9-v"] { display: grid; }
+.bloxorz:has(#pos-5-0-v:checked) .arrows[data-from='pos-5-0-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-1-v:checked) .arrows[data-from='pos-5-1-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-2-v:checked) .arrows[data-from='pos-5-2-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-3-v:checked) .arrows[data-from='pos-5-3-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-4-v:checked) .arrows[data-from='pos-5-4-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-5-v:checked) .arrows[data-from='pos-5-5-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-6-v:checked) .arrows[data-from='pos-5-6-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-7-v:checked) .arrows[data-from='pos-5-7-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-8-v:checked) .arrows[data-from='pos-5-8-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-9-v:checked) .arrows[data-from='pos-5-9-v'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-5-0-hx:checked) .arrows[data-from="pos-5-0-hx"] { display: grid; }
-.bloxorz:has(#pos-5-1-hx:checked) .arrows[data-from="pos-5-1-hx"] { display: grid; }
-.bloxorz:has(#pos-5-2-hx:checked) .arrows[data-from="pos-5-2-hx"] { display: grid; }
-.bloxorz:has(#pos-5-3-hx:checked) .arrows[data-from="pos-5-3-hx"] { display: grid; }
-.bloxorz:has(#pos-5-4-hx:checked) .arrows[data-from="pos-5-4-hx"] { display: grid; }
-.bloxorz:has(#pos-5-5-hx:checked) .arrows[data-from="pos-5-5-hx"] { display: grid; }
-.bloxorz:has(#pos-5-6-hx:checked) .arrows[data-from="pos-5-6-hx"] { display: grid; }
-.bloxorz:has(#pos-5-7-hx:checked) .arrows[data-from="pos-5-7-hx"] { display: grid; }
-.bloxorz:has(#pos-5-8-hx:checked) .arrows[data-from="pos-5-8-hx"] { display: grid; }
-.bloxorz:has(#pos-5-9-hx:checked) .arrows[data-from="pos-5-9-hx"] { display: grid; }
+.bloxorz:has(#pos-5-0-hx:checked) .arrows[data-from='pos-5-0-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-1-hx:checked) .arrows[data-from='pos-5-1-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-2-hx:checked) .arrows[data-from='pos-5-2-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-3-hx:checked) .arrows[data-from='pos-5-3-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-4-hx:checked) .arrows[data-from='pos-5-4-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-5-hx:checked) .arrows[data-from='pos-5-5-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-6-hx:checked) .arrows[data-from='pos-5-6-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-7-hx:checked) .arrows[data-from='pos-5-7-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-8-hx:checked) .arrows[data-from='pos-5-8-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-9-hx:checked) .arrows[data-from='pos-5-9-hx'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-5-0-hy:checked) .arrows[data-from="pos-5-0-hy"] { display: grid; }
-.bloxorz:has(#pos-5-1-hy:checked) .arrows[data-from="pos-5-1-hy"] { display: grid; }
-.bloxorz:has(#pos-5-2-hy:checked) .arrows[data-from="pos-5-2-hy"] { display: grid; }
-.bloxorz:has(#pos-5-3-hy:checked) .arrows[data-from="pos-5-3-hy"] { display: grid; }
-.bloxorz:has(#pos-5-4-hy:checked) .arrows[data-from="pos-5-4-hy"] { display: grid; }
-.bloxorz:has(#pos-5-5-hy:checked) .arrows[data-from="pos-5-5-hy"] { display: grid; }
-.bloxorz:has(#pos-5-6-hy:checked) .arrows[data-from="pos-5-6-hy"] { display: grid; }
-.bloxorz:has(#pos-5-7-hy:checked) .arrows[data-from="pos-5-7-hy"] { display: grid; }
-.bloxorz:has(#pos-5-8-hy:checked) .arrows[data-from="pos-5-8-hy"] { display: grid; }
-.bloxorz:has(#pos-5-9-hy:checked) .arrows[data-from="pos-5-9-hy"] { display: grid; }
+.bloxorz:has(#pos-5-0-hy:checked) .arrows[data-from='pos-5-0-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-1-hy:checked) .arrows[data-from='pos-5-1-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-2-hy:checked) .arrows[data-from='pos-5-2-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-3-hy:checked) .arrows[data-from='pos-5-3-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-4-hy:checked) .arrows[data-from='pos-5-4-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-5-hy:checked) .arrows[data-from='pos-5-5-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-6-hy:checked) .arrows[data-from='pos-5-6-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-7-hy:checked) .arrows[data-from='pos-5-7-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-8-hy:checked) .arrows[data-from='pos-5-8-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-5-9-hy:checked) .arrows[data-from='pos-5-9-hy'] {
+	display: grid;
+}
 
 /* Row 6 */
-.bloxorz:has(#pos-6-0-v:checked) .arrows[data-from="pos-6-0-v"] { display: grid; }
-.bloxorz:has(#pos-6-1-v:checked) .arrows[data-from="pos-6-1-v"] { display: grid; }
-.bloxorz:has(#pos-6-2-v:checked) .arrows[data-from="pos-6-2-v"] { display: grid; }
-.bloxorz:has(#pos-6-3-v:checked) .arrows[data-from="pos-6-3-v"] { display: grid; }
-.bloxorz:has(#pos-6-4-v:checked) .arrows[data-from="pos-6-4-v"] { display: grid; }
-.bloxorz:has(#pos-6-5-v:checked) .arrows[data-from="pos-6-5-v"] { display: grid; }
-.bloxorz:has(#pos-6-6-v:checked) .arrows[data-from="pos-6-6-v"] { display: grid; }
-.bloxorz:has(#pos-6-7-v:checked) .arrows[data-from="pos-6-7-v"] { display: grid; }
-.bloxorz:has(#pos-6-8-v:checked) .arrows[data-from="pos-6-8-v"] { display: grid; }
-.bloxorz:has(#pos-6-9-v:checked) .arrows[data-from="pos-6-9-v"] { display: grid; }
+.bloxorz:has(#pos-6-0-v:checked) .arrows[data-from='pos-6-0-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-1-v:checked) .arrows[data-from='pos-6-1-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-2-v:checked) .arrows[data-from='pos-6-2-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-3-v:checked) .arrows[data-from='pos-6-3-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-4-v:checked) .arrows[data-from='pos-6-4-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-5-v:checked) .arrows[data-from='pos-6-5-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-6-v:checked) .arrows[data-from='pos-6-6-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-7-v:checked) .arrows[data-from='pos-6-7-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-8-v:checked) .arrows[data-from='pos-6-8-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-9-v:checked) .arrows[data-from='pos-6-9-v'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-6-0-hx:checked) .arrows[data-from="pos-6-0-hx"] { display: grid; }
-.bloxorz:has(#pos-6-1-hx:checked) .arrows[data-from="pos-6-1-hx"] { display: grid; }
-.bloxorz:has(#pos-6-2-hx:checked) .arrows[data-from="pos-6-2-hx"] { display: grid; }
-.bloxorz:has(#pos-6-3-hx:checked) .arrows[data-from="pos-6-3-hx"] { display: grid; }
-.bloxorz:has(#pos-6-4-hx:checked) .arrows[data-from="pos-6-4-hx"] { display: grid; }
-.bloxorz:has(#pos-6-5-hx:checked) .arrows[data-from="pos-6-5-hx"] { display: grid; }
-.bloxorz:has(#pos-6-6-hx:checked) .arrows[data-from="pos-6-6-hx"] { display: grid; }
-.bloxorz:has(#pos-6-7-hx:checked) .arrows[data-from="pos-6-7-hx"] { display: grid; }
-.bloxorz:has(#pos-6-8-hx:checked) .arrows[data-from="pos-6-8-hx"] { display: grid; }
-.bloxorz:has(#pos-6-9-hx:checked) .arrows[data-from="pos-6-9-hx"] { display: grid; }
+.bloxorz:has(#pos-6-0-hx:checked) .arrows[data-from='pos-6-0-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-1-hx:checked) .arrows[data-from='pos-6-1-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-2-hx:checked) .arrows[data-from='pos-6-2-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-3-hx:checked) .arrows[data-from='pos-6-3-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-4-hx:checked) .arrows[data-from='pos-6-4-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-5-hx:checked) .arrows[data-from='pos-6-5-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-6-hx:checked) .arrows[data-from='pos-6-6-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-7-hx:checked) .arrows[data-from='pos-6-7-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-8-hx:checked) .arrows[data-from='pos-6-8-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-9-hx:checked) .arrows[data-from='pos-6-9-hx'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-6-0-hy:checked) .arrows[data-from="pos-6-0-hy"] { display: grid; }
-.bloxorz:has(#pos-6-1-hy:checked) .arrows[data-from="pos-6-1-hy"] { display: grid; }
-.bloxorz:has(#pos-6-2-hy:checked) .arrows[data-from="pos-6-2-hy"] { display: grid; }
-.bloxorz:has(#pos-6-3-hy:checked) .arrows[data-from="pos-6-3-hy"] { display: grid; }
-.bloxorz:has(#pos-6-4-hy:checked) .arrows[data-from="pos-6-4-hy"] { display: grid; }
-.bloxorz:has(#pos-6-5-hy:checked) .arrows[data-from="pos-6-5-hy"] { display: grid; }
-.bloxorz:has(#pos-6-6-hy:checked) .arrows[data-from="pos-6-6-hy"] { display: grid; }
-.bloxorz:has(#pos-6-7-hy:checked) .arrows[data-from="pos-6-7-hy"] { display: grid; }
-.bloxorz:has(#pos-6-8-hy:checked) .arrows[data-from="pos-6-8-hy"] { display: grid; }
-.bloxorz:has(#pos-6-9-hy:checked) .arrows[data-from="pos-6-9-hy"] { display: grid; }
+.bloxorz:has(#pos-6-0-hy:checked) .arrows[data-from='pos-6-0-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-1-hy:checked) .arrows[data-from='pos-6-1-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-2-hy:checked) .arrows[data-from='pos-6-2-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-3-hy:checked) .arrows[data-from='pos-6-3-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-4-hy:checked) .arrows[data-from='pos-6-4-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-5-hy:checked) .arrows[data-from='pos-6-5-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-6-hy:checked) .arrows[data-from='pos-6-6-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-7-hy:checked) .arrows[data-from='pos-6-7-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-8-hy:checked) .arrows[data-from='pos-6-8-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-6-9-hy:checked) .arrows[data-from='pos-6-9-hy'] {
+	display: grid;
+}
 
 /* Row 7 */
-.bloxorz:has(#pos-7-0-v:checked) .arrows[data-from="pos-7-0-v"] { display: grid; }
-.bloxorz:has(#pos-7-1-v:checked) .arrows[data-from="pos-7-1-v"] { display: grid; }
-.bloxorz:has(#pos-7-2-v:checked) .arrows[data-from="pos-7-2-v"] { display: grid; }
-.bloxorz:has(#pos-7-3-v:checked) .arrows[data-from="pos-7-3-v"] { display: grid; }
-.bloxorz:has(#pos-7-4-v:checked) .arrows[data-from="pos-7-4-v"] { display: grid; }
-.bloxorz:has(#pos-7-5-v:checked) .arrows[data-from="pos-7-5-v"] { display: grid; }
-.bloxorz:has(#pos-7-6-v:checked) .arrows[data-from="pos-7-6-v"] { display: grid; }
-.bloxorz:has(#pos-7-7-v:checked) .arrows[data-from="pos-7-7-v"] { display: grid; }
-.bloxorz:has(#pos-7-8-v:checked) .arrows[data-from="pos-7-8-v"] { display: grid; }
-.bloxorz:has(#pos-7-9-v:checked) .arrows[data-from="pos-7-9-v"] { display: grid; }
+.bloxorz:has(#pos-7-0-v:checked) .arrows[data-from='pos-7-0-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-1-v:checked) .arrows[data-from='pos-7-1-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-2-v:checked) .arrows[data-from='pos-7-2-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-3-v:checked) .arrows[data-from='pos-7-3-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-4-v:checked) .arrows[data-from='pos-7-4-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-5-v:checked) .arrows[data-from='pos-7-5-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-6-v:checked) .arrows[data-from='pos-7-6-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-7-v:checked) .arrows[data-from='pos-7-7-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-8-v:checked) .arrows[data-from='pos-7-8-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-9-v:checked) .arrows[data-from='pos-7-9-v'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-7-0-hx:checked) .arrows[data-from="pos-7-0-hx"] { display: grid; }
-.bloxorz:has(#pos-7-1-hx:checked) .arrows[data-from="pos-7-1-hx"] { display: grid; }
-.bloxorz:has(#pos-7-2-hx:checked) .arrows[data-from="pos-7-2-hx"] { display: grid; }
-.bloxorz:has(#pos-7-3-hx:checked) .arrows[data-from="pos-7-3-hx"] { display: grid; }
-.bloxorz:has(#pos-7-4-hx:checked) .arrows[data-from="pos-7-4-hx"] { display: grid; }
-.bloxorz:has(#pos-7-5-hx:checked) .arrows[data-from="pos-7-5-hx"] { display: grid; }
-.bloxorz:has(#pos-7-6-hx:checked) .arrows[data-from="pos-7-6-hx"] { display: grid; }
-.bloxorz:has(#pos-7-7-hx:checked) .arrows[data-from="pos-7-7-hx"] { display: grid; }
-.bloxorz:has(#pos-7-8-hx:checked) .arrows[data-from="pos-7-8-hx"] { display: grid; }
-.bloxorz:has(#pos-7-9-hx:checked) .arrows[data-from="pos-7-9-hx"] { display: grid; }
+.bloxorz:has(#pos-7-0-hx:checked) .arrows[data-from='pos-7-0-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-1-hx:checked) .arrows[data-from='pos-7-1-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-2-hx:checked) .arrows[data-from='pos-7-2-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-3-hx:checked) .arrows[data-from='pos-7-3-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-4-hx:checked) .arrows[data-from='pos-7-4-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-5-hx:checked) .arrows[data-from='pos-7-5-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-6-hx:checked) .arrows[data-from='pos-7-6-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-7-hx:checked) .arrows[data-from='pos-7-7-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-8-hx:checked) .arrows[data-from='pos-7-8-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-9-hx:checked) .arrows[data-from='pos-7-9-hx'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-7-0-hy:checked) .arrows[data-from="pos-7-0-hy"] { display: grid; }
-.bloxorz:has(#pos-7-1-hy:checked) .arrows[data-from="pos-7-1-hy"] { display: grid; }
-.bloxorz:has(#pos-7-2-hy:checked) .arrows[data-from="pos-7-2-hy"] { display: grid; }
-.bloxorz:has(#pos-7-3-hy:checked) .arrows[data-from="pos-7-3-hy"] { display: grid; }
-.bloxorz:has(#pos-7-4-hy:checked) .arrows[data-from="pos-7-4-hy"] { display: grid; }
-.bloxorz:has(#pos-7-5-hy:checked) .arrows[data-from="pos-7-5-hy"] { display: grid; }
-.bloxorz:has(#pos-7-6-hy:checked) .arrows[data-from="pos-7-6-hy"] { display: grid; }
-.bloxorz:has(#pos-7-7-hy:checked) .arrows[data-from="pos-7-7-hy"] { display: grid; }
-.bloxorz:has(#pos-7-8-hy:checked) .arrows[data-from="pos-7-8-hy"] { display: grid; }
-.bloxorz:has(#pos-7-9-hy:checked) .arrows[data-from="pos-7-9-hy"] { display: grid; }
+.bloxorz:has(#pos-7-0-hy:checked) .arrows[data-from='pos-7-0-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-1-hy:checked) .arrows[data-from='pos-7-1-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-2-hy:checked) .arrows[data-from='pos-7-2-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-3-hy:checked) .arrows[data-from='pos-7-3-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-4-hy:checked) .arrows[data-from='pos-7-4-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-5-hy:checked) .arrows[data-from='pos-7-5-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-6-hy:checked) .arrows[data-from='pos-7-6-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-7-hy:checked) .arrows[data-from='pos-7-7-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-8-hy:checked) .arrows[data-from='pos-7-8-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-7-9-hy:checked) .arrows[data-from='pos-7-9-hy'] {
+	display: grid;
+}
 
 /* Row 8 */
-.bloxorz:has(#pos-8-0-v:checked) .arrows[data-from="pos-8-0-v"] { display: grid; }
-.bloxorz:has(#pos-8-1-v:checked) .arrows[data-from="pos-8-1-v"] { display: grid; }
-.bloxorz:has(#pos-8-2-v:checked) .arrows[data-from="pos-8-2-v"] { display: grid; }
-.bloxorz:has(#pos-8-3-v:checked) .arrows[data-from="pos-8-3-v"] { display: grid; }
-.bloxorz:has(#pos-8-4-v:checked) .arrows[data-from="pos-8-4-v"] { display: grid; }
-.bloxorz:has(#pos-8-5-v:checked) .arrows[data-from="pos-8-5-v"] { display: grid; }
-.bloxorz:has(#pos-8-6-v:checked) .arrows[data-from="pos-8-6-v"] { display: grid; }
-.bloxorz:has(#pos-8-7-v:checked) .arrows[data-from="pos-8-7-v"] { display: grid; }
-.bloxorz:has(#pos-8-8-v:checked) .arrows[data-from="pos-8-8-v"] { display: grid; }
-.bloxorz:has(#pos-8-9-v:checked) .arrows[data-from="pos-8-9-v"] { display: grid; }
+.bloxorz:has(#pos-8-0-v:checked) .arrows[data-from='pos-8-0-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-1-v:checked) .arrows[data-from='pos-8-1-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-2-v:checked) .arrows[data-from='pos-8-2-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-3-v:checked) .arrows[data-from='pos-8-3-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-4-v:checked) .arrows[data-from='pos-8-4-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-5-v:checked) .arrows[data-from='pos-8-5-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-6-v:checked) .arrows[data-from='pos-8-6-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-7-v:checked) .arrows[data-from='pos-8-7-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-8-v:checked) .arrows[data-from='pos-8-8-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-9-v:checked) .arrows[data-from='pos-8-9-v'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-8-0-hx:checked) .arrows[data-from="pos-8-0-hx"] { display: grid; }
-.bloxorz:has(#pos-8-1-hx:checked) .arrows[data-from="pos-8-1-hx"] { display: grid; }
-.bloxorz:has(#pos-8-2-hx:checked) .arrows[data-from="pos-8-2-hx"] { display: grid; }
-.bloxorz:has(#pos-8-3-hx:checked) .arrows[data-from="pos-8-3-hx"] { display: grid; }
-.bloxorz:has(#pos-8-4-hx:checked) .arrows[data-from="pos-8-4-hx"] { display: grid; }
-.bloxorz:has(#pos-8-5-hx:checked) .arrows[data-from="pos-8-5-hx"] { display: grid; }
-.bloxorz:has(#pos-8-6-hx:checked) .arrows[data-from="pos-8-6-hx"] { display: grid; }
-.bloxorz:has(#pos-8-7-hx:checked) .arrows[data-from="pos-8-7-hx"] { display: grid; }
-.bloxorz:has(#pos-8-8-hx:checked) .arrows[data-from="pos-8-8-hx"] { display: grid; }
-.bloxorz:has(#pos-8-9-hx:checked) .arrows[data-from="pos-8-9-hx"] { display: grid; }
+.bloxorz:has(#pos-8-0-hx:checked) .arrows[data-from='pos-8-0-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-1-hx:checked) .arrows[data-from='pos-8-1-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-2-hx:checked) .arrows[data-from='pos-8-2-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-3-hx:checked) .arrows[data-from='pos-8-3-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-4-hx:checked) .arrows[data-from='pos-8-4-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-5-hx:checked) .arrows[data-from='pos-8-5-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-6-hx:checked) .arrows[data-from='pos-8-6-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-7-hx:checked) .arrows[data-from='pos-8-7-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-8-hx:checked) .arrows[data-from='pos-8-8-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-9-hx:checked) .arrows[data-from='pos-8-9-hx'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-8-0-hy:checked) .arrows[data-from="pos-8-0-hy"] { display: grid; }
-.bloxorz:has(#pos-8-1-hy:checked) .arrows[data-from="pos-8-1-hy"] { display: grid; }
-.bloxorz:has(#pos-8-2-hy:checked) .arrows[data-from="pos-8-2-hy"] { display: grid; }
-.bloxorz:has(#pos-8-3-hy:checked) .arrows[data-from="pos-8-3-hy"] { display: grid; }
-.bloxorz:has(#pos-8-4-hy:checked) .arrows[data-from="pos-8-4-hy"] { display: grid; }
-.bloxorz:has(#pos-8-5-hy:checked) .arrows[data-from="pos-8-5-hy"] { display: grid; }
-.bloxorz:has(#pos-8-6-hy:checked) .arrows[data-from="pos-8-6-hy"] { display: grid; }
-.bloxorz:has(#pos-8-7-hy:checked) .arrows[data-from="pos-8-7-hy"] { display: grid; }
-.bloxorz:has(#pos-8-8-hy:checked) .arrows[data-from="pos-8-8-hy"] { display: grid; }
-.bloxorz:has(#pos-8-9-hy:checked) .arrows[data-from="pos-8-9-hy"] { display: grid; }
+.bloxorz:has(#pos-8-0-hy:checked) .arrows[data-from='pos-8-0-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-1-hy:checked) .arrows[data-from='pos-8-1-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-2-hy:checked) .arrows[data-from='pos-8-2-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-3-hy:checked) .arrows[data-from='pos-8-3-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-4-hy:checked) .arrows[data-from='pos-8-4-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-5-hy:checked) .arrows[data-from='pos-8-5-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-6-hy:checked) .arrows[data-from='pos-8-6-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-7-hy:checked) .arrows[data-from='pos-8-7-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-8-hy:checked) .arrows[data-from='pos-8-8-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-8-9-hy:checked) .arrows[data-from='pos-8-9-hy'] {
+	display: grid;
+}
 
 /* Row 9 */
-.bloxorz:has(#pos-9-0-v:checked) .arrows[data-from="pos-9-0-v"] { display: grid; }
-.bloxorz:has(#pos-9-1-v:checked) .arrows[data-from="pos-9-1-v"] { display: grid; }
-.bloxorz:has(#pos-9-2-v:checked) .arrows[data-from="pos-9-2-v"] { display: grid; }
-.bloxorz:has(#pos-9-3-v:checked) .arrows[data-from="pos-9-3-v"] { display: grid; }
-.bloxorz:has(#pos-9-4-v:checked) .arrows[data-from="pos-9-4-v"] { display: grid; }
-.bloxorz:has(#pos-9-5-v:checked) .arrows[data-from="pos-9-5-v"] { display: grid; }
-.bloxorz:has(#pos-9-6-v:checked) .arrows[data-from="pos-9-6-v"] { display: grid; }
-.bloxorz:has(#pos-9-7-v:checked) .arrows[data-from="pos-9-7-v"] { display: grid; }
-.bloxorz:has(#pos-9-8-v:checked) .arrows[data-from="pos-9-8-v"] { display: grid; }
-.bloxorz:has(#pos-9-9-v:checked) .arrows[data-from="pos-9-9-v"] { display: grid; }
+.bloxorz:has(#pos-9-0-v:checked) .arrows[data-from='pos-9-0-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-1-v:checked) .arrows[data-from='pos-9-1-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-2-v:checked) .arrows[data-from='pos-9-2-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-3-v:checked) .arrows[data-from='pos-9-3-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-4-v:checked) .arrows[data-from='pos-9-4-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-5-v:checked) .arrows[data-from='pos-9-5-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-6-v:checked) .arrows[data-from='pos-9-6-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-7-v:checked) .arrows[data-from='pos-9-7-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-8-v:checked) .arrows[data-from='pos-9-8-v'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-9-v:checked) .arrows[data-from='pos-9-9-v'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-9-0-hx:checked) .arrows[data-from="pos-9-0-hx"] { display: grid; }
-.bloxorz:has(#pos-9-1-hx:checked) .arrows[data-from="pos-9-1-hx"] { display: grid; }
-.bloxorz:has(#pos-9-2-hx:checked) .arrows[data-from="pos-9-2-hx"] { display: grid; }
-.bloxorz:has(#pos-9-3-hx:checked) .arrows[data-from="pos-9-3-hx"] { display: grid; }
-.bloxorz:has(#pos-9-4-hx:checked) .arrows[data-from="pos-9-4-hx"] { display: grid; }
-.bloxorz:has(#pos-9-5-hx:checked) .arrows[data-from="pos-9-5-hx"] { display: grid; }
-.bloxorz:has(#pos-9-6-hx:checked) .arrows[data-from="pos-9-6-hx"] { display: grid; }
-.bloxorz:has(#pos-9-7-hx:checked) .arrows[data-from="pos-9-7-hx"] { display: grid; }
-.bloxorz:has(#pos-9-8-hx:checked) .arrows[data-from="pos-9-8-hx"] { display: grid; }
-.bloxorz:has(#pos-9-9-hx:checked) .arrows[data-from="pos-9-9-hx"] { display: grid; }
+.bloxorz:has(#pos-9-0-hx:checked) .arrows[data-from='pos-9-0-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-1-hx:checked) .arrows[data-from='pos-9-1-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-2-hx:checked) .arrows[data-from='pos-9-2-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-3-hx:checked) .arrows[data-from='pos-9-3-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-4-hx:checked) .arrows[data-from='pos-9-4-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-5-hx:checked) .arrows[data-from='pos-9-5-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-6-hx:checked) .arrows[data-from='pos-9-6-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-7-hx:checked) .arrows[data-from='pos-9-7-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-8-hx:checked) .arrows[data-from='pos-9-8-hx'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-9-hx:checked) .arrows[data-from='pos-9-9-hx'] {
+	display: grid;
+}
 
-.bloxorz:has(#pos-9-0-hy:checked) .arrows[data-from="pos-9-0-hy"] { display: grid; }
-.bloxorz:has(#pos-9-1-hy:checked) .arrows[data-from="pos-9-1-hy"] { display: grid; }
-.bloxorz:has(#pos-9-2-hy:checked) .arrows[data-from="pos-9-2-hy"] { display: grid; }
-.bloxorz:has(#pos-9-3-hy:checked) .arrows[data-from="pos-9-3-hy"] { display: grid; }
-.bloxorz:has(#pos-9-4-hy:checked) .arrows[data-from="pos-9-4-hy"] { display: grid; }
-.bloxorz:has(#pos-9-5-hy:checked) .arrows[data-from="pos-9-5-hy"] { display: grid; }
-.bloxorz:has(#pos-9-6-hy:checked) .arrows[data-from="pos-9-6-hy"] { display: grid; }
-.bloxorz:has(#pos-9-7-hy:checked) .arrows[data-from="pos-9-7-hy"] { display: grid; }
-.bloxorz:has(#pos-9-8-hy:checked) .arrows[data-from="pos-9-8-hy"] { display: grid; }
-.bloxorz:has(#pos-9-9-hy:checked) .arrows[data-from="pos-9-9-hy"] { display: grid; }
+.bloxorz:has(#pos-9-0-hy:checked) .arrows[data-from='pos-9-0-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-1-hy:checked) .arrows[data-from='pos-9-1-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-2-hy:checked) .arrows[data-from='pos-9-2-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-3-hy:checked) .arrows[data-from='pos-9-3-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-4-hy:checked) .arrows[data-from='pos-9-4-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-5-hy:checked) .arrows[data-from='pos-9-5-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-6-hy:checked) .arrows[data-from='pos-9-6-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-7-hy:checked) .arrows[data-from='pos-9-7-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-8-hy:checked) .arrows[data-from='pos-9-8-hy'] {
+	display: grid;
+}
+.bloxorz:has(#pos-9-9-hy:checked) .arrows[data-from='pos-9-9-hy'] {
+	display: grid;
+}
