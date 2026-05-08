@@ -1,0 +1,60 @@
+---
+interface Props {
+	src: string | string[];
+	wrapperClass?: string;
+	width?: number;
+	height?: number;
+	controls?: boolean;
+	muted?: boolean;
+	playsinline?: boolean;
+	autoplay?: boolean;
+	loop?: boolean;
+	preload?: 'none' | 'metadata' | 'auto';
+	poster?: string;
+	[key: string]: any;
+}
+
+const TYPE_MAP: Record<string, string> = {
+	webm: 'video/webm',
+	mp4: 'video/mp4',
+	mov: 'video/quicktime',
+	ogg: 'video/ogg',
+	ogv: 'video/ogg'
+};
+
+const {
+	src,
+	wrapperClass = '',
+	width,
+	height,
+	controls = true,
+	muted = true,
+	playsinline = true,
+	autoplay,
+	loop,
+	preload,
+	poster,
+	...rest
+} = Astro.props;
+
+const sources = (Array.isArray(src) ? src : [src]).map((s) => {
+	const ext = s.split('.').pop()?.toLowerCase() ?? '';
+	return { src: s, type: TYPE_MAP[ext] };
+});
+---
+
+<video
+	class={wrapperClass}
+	width={width}
+	height={height}
+	controls={controls}
+	muted={muted}
+	playsinline={playsinline}
+	autoplay={autoplay}
+	loop={loop}
+	preload={preload}
+	poster={poster}
+	{...rest}
+>
+	{sources.map((s) => <source src={s.src} type={s.type} />)}
+</video>

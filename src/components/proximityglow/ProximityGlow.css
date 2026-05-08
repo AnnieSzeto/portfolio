@@ -209,4 +209,26 @@
 	#prox-glow .pg-hint-mobile {
 		display: block;
 	}
+
+	/*
+	 * iOS Safari: background-attachment: fixed forces a slow compositing path
+	 * per layer. Multiple stacked fixed-bg pseudo-elements per card tank scroll
+	 * perf, so swap to local backgrounds on touch devices and ease the blur.
+	 */
+	#prox-glow {
+		--pg-blur: 12;
+	}
+	#prox-glow .pg-glows::before,
+	#prox-glow .pg-glows::after,
+	#prox-glow .pg-card::before,
+	#prox-glow .pg-card::after,
+	#prox-glow .pg-card-title::after {
+		background-attachment: scroll;
+		background-size: cover;
+	}
+}
+
+#prox-glow .pg-card {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 380px;
 }

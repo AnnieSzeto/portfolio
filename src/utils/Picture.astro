@@ -1,0 +1,83 @@
+---
+interface Breakpoint {
+	src: string;
+	breakpoint: number;
+}
+
+type Format = 'avif' | 'webp';
+
+interface Props {
+	src: string;
+	alt?: string;
+	width?: number;
+	height?: number;
+	crop?: boolean;
+	imgClasses?: string;
+	loading?: 'lazy' | 'eager';
+	wrapperClass?: string;
+	additionalBreakPoints?: Breakpoint[];
+	decoding?: 'auto' | 'async' | 'sync';
+	fetchpriority?: 'auto' | 'high' | 'low';
+	formats?: Format[];
+	[key: string]: any;
+}
+
+const {
+	src,
+	alt = '',
+	width,
+	height,
+	crop = false,
+	imgClasses = '',
+	loading = 'lazy',
+	wrapperClass = '',
+	additionalBreakPoints = [],
+	decoding = 'auto',
+	fetchpriority = 'auto',
+	formats = ['avif', 'webp'],
+	...rest
+} = Astro.props;
+
+const RASTER_EXT = /\.(png|jpe?g|gif)$/i;
+const isLocal = (s: string) => !/^(https?:|data:)/i.test(s);
+const swapExt = (s: string, ext: string) => s.replace(RASTER_EXT, '.' + ext);
+const isGif = (s: string) => /\.gif$/i.test(s);
+
+const formatSources = (s: string, media?: string) => {
+	if (!isLocal(s) || !RASTER_EXT.test(s)) return [];
+	return formats
+		.filter((f) => !(isGif(s) && f === 'avif'))
+		.map((f) => ({
+			type: `image/${f}`,
+			srcset: swapExt(s, f),
+			media
+		}));
+};
+
+const sortedBreakpoints = [...additionalBreakPoints].sort((a, b) => a.breakpoint - b.breakpoint);
+const sources: { type?: string; srcset: string; media?: string }[] = [];
+
+for (const bp of sortedBreakpoints) {
+	const media = `(max-width: ${bp.breakpoint}px)`;
+	for (const s of formatSources(bp.src, media)) sources.push(s);
+	sources.push({ srcset: bp.src, media });
+}
+for (const s of formatSources(src)) sources.push(s);
+
+const imgClass = `${imgClasses}${crop ? ' object-cover' : ''}`.trim();
+---
+
+<picture class={wrapperClass} {...rest}>
+	{sources.map((s) => <source type={s.type} media={s.media} srcset={s.srcset} />)}
+	<img
+		src={src}
+		alt={alt}
+		loading={loading}
+		width={width}
+		height={height}
+		class={imgClass}
+		decoding={decoding}
+		fetchpriority={fetchpriority}
+		onerror="this.src='https://placehold.co/600x400/b54e4e/ff5e5e?text=Image+Not+Found'"
+	/>
+</picture>

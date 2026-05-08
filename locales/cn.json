@@ -110,16 +110,16 @@
 			"start": {
 				"title": "起点: 香港",
 				"imgs": [
-					{ "url": "/images/timeline/hk1-lg.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk2-sm.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk3-sm.JPG", "aspect": 1.66 },
-					{ "url": "/images/timeline/hk4-sm.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk9-md.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk5-sm.JPG", "aspect": 1.6 },
-					{ "url": "/images/timeline/hk6-sm.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk10-md.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk7-sm.JPG", "aspect": 0.75 },
-					{ "url": "/images/timeline/hk8-md.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk1-lg.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk2-sm.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk3-sm.jpg", "aspect": 1.66 },
+					{ "url": "/images/timeline/hk4-sm.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk9-md.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk5-sm.jpg", "aspect": 1.6 },
+					{ "url": "/images/timeline/hk6-sm.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk10-md.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk7-sm.jpg", "aspect": 0.75 },
+					{ "url": "/images/timeline/hk8-md.jpg", "aspect": 1.33 },
 					{ "url": "/images/timeline/hk11-md.jpg", "aspect": 1.33 },
 					{ "url": "/images/timeline/hk12-sm.jpg", "aspect": 0.75 }
 				]
@@ -133,7 +133,7 @@
 						"很专注地修读了数学和理科——A-Level 选了数学、进阶数学、物理和化学——大概也是从那时开始觉得工程是个理所当然的下一步。",
 						"IGCSE 也修了 Fine Arts——艺术和设计一直都是我长期的兴趣，课业以外也持续在玩，最近主要是在弄数位艺术。"
 					],
-					"img": ["/images/timeline/harrow-4.JPG", "/images/timeline/harrow-3.JPG"]
+					"img": ["/images/timeline/harrow-4.jpg", "/images/timeline/harrow-3.jpg"]
 				},
 				{ "title": "伦敦", "subtitle": "英国" },
 				{
@@ -204,7 +204,7 @@
 					"title": "以一等荣誉毕业，获得生物工程 MEng 学位",
 					"subtitle": "生物医学工程：计算方向",
 					"date": "2024 年秋",
-					"img": ["/images/timeline/grad-2.JPG"]
+					"img": ["/images/timeline/grad-2.jpg"]
 				},
 				{ "title": "曼彻斯特", "subtitle": "英国" },
 				{
@@ -249,7 +249,7 @@
 					"text": [
 						"和另外两位同事一起做了一个响应式实时仪表板，展示来自世界各地的黑色星期五购物活动。"
 					],
-					"video": ["/bf-data-stream.mp4"],
+					"video": ["/bf-data-stream.webm", "/bf-data-stream.mp4"],
 					"skills": ["实时数据流", "数据可视化", "响应式设计"],
 					"progs": ["html", "css", "ts", "react"]
 				},

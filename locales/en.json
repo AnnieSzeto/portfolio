@@ -113,16 +113,16 @@
 			"start": {
 				"title": "Starting Point — HONG KONG",
 				"imgs": [
-					{ "url": "/images/timeline/hk1-lg.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk2-sm.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk3-sm.JPG", "aspect": 1.66 },
-					{ "url": "/images/timeline/hk4-sm.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk9-md.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk5-sm.JPG", "aspect": 1.6 },
-					{ "url": "/images/timeline/hk6-sm.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk10-md.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk7-sm.JPG", "aspect": 0.75 },
-					{ "url": "/images/timeline/hk8-md.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk1-lg.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk2-sm.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk3-sm.jpg", "aspect": 1.66 },
+					{ "url": "/images/timeline/hk4-sm.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk9-md.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk5-sm.jpg", "aspect": 1.6 },
+					{ "url": "/images/timeline/hk6-sm.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk10-md.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk7-sm.jpg", "aspect": 0.75 },
+					{ "url": "/images/timeline/hk8-md.jpg", "aspect": 1.33 },
 					{ "url": "/images/timeline/hk11-md.jpg", "aspect": 1.33 },
 					{ "url": "/images/timeline/hk12-sm.jpg", "aspect": 0.75 }
 				]
@@ -136,7 +136,7 @@
 						"Leaned hard into the maths and sciences—Maths, Further Maths, Physics, and Chemistry at A-Level—which is roughly when engineering started looking like the obvious next step.",
 						"Took Fine Arts at IGCSE too—art and design has been a long-running interest of mine, and one I've kept up outside of academics, mostly dabbling in digital art these days."
 					],
-					"img": ["/images/timeline/harrow-4.JPG", "/images/timeline/harrow-3.JPG"]
+					"img": ["/images/timeline/harrow-4.jpg", "/images/timeline/harrow-3.jpg"]
 				},
 				{ "title": "LONDON", "subtitle": "United Kingdom" },
 				{
@@ -219,7 +219,7 @@
 					"title": "Graduated with MEng First Class Honours in BioEngineering",
 					"subtitle": "Biomedical Engineering: Computational Stream",
 					"date": "Fall 2024",
-					"img": ["/images/timeline/grad-2.JPG"]
+					"img": ["/images/timeline/grad-2.jpg"]
 				},
 				{ "title": "MANCHESTER", "subtitle": "United Kingdom" },
 				{
@@ -264,7 +264,7 @@
 					"text": [
 						"Worked with two others on a responsive live dashboard showing Black Friday purchase activity from around the world."
 					],
-					"video": ["/bf-data-stream.mp4"],
+					"video": ["/bf-data-stream.webm", "/bf-data-stream.mp4"],
 					"skills": ["Live Data Streaming", "Data Visualisation", "Responsive Design"],
 					"progs": ["html", "css", "ts", "react"]
 				},

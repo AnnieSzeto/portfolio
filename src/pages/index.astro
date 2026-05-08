@@ -1,5 +1,6 @@
 ---
-import Picture from '@utils/Picture';
+import Picture from '@utils/Picture.astro';
+import Video from '@utils/Video.astro';
 import Icon from '@utils/Icon.astro';
 import Layout from '../layouts/Layout.astro';
 import Gameoflife from '@components/conways/GameOfLife.tsx';
@@ -15,7 +16,7 @@ interface TimelinePoints {
 	demo?: string;
 	img?: string[];
 	inlineimg?: string;
-	video?: string;
+	video?: string[];
 	skills?: string[];
 	progs?: string[];
 }
@@ -79,8 +80,7 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 							src={pic.url}
 							wrapperClass="hkpics h-full"
 							imgClasses="w-auto h-full object-cover"
-							style={{ '--offset': pic.offset, '--total-width': totalWidth }}
-							client:load
+							style={`--offset: ${pic.offset}; --total-width: ${totalWidth}`}
 						/>
 					))
 				}
@@ -142,16 +142,12 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 							</div>
 						</div>
 						{points.video && (
-							<video
-								class="timelinepic w-[95%] max-w-full self-end md:w-[40vw] md:self-auto"
-								controls="controls"
-								muted
-								playsinline
-								width="800"
-								height="600"
-							>
-								<source src={points.video} />
-							</video>
+							<Video
+								src={points.video}
+								wrapperClass="timelinepic w-[95%] max-w-full self-end md:w-[40vw] md:self-auto"
+								width={800}
+								height={600}
+							/>
 						)}
 						{points.img &&
 							(points.img.length > 1 ? (
@@ -163,7 +159,6 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 								>
 									{points.img.map((imgSrc) => (
 										<Picture
-											client:load
 											src={imgSrc}
 											wrapperClass=" w-[85vw] sm:w-[90vw] border border-transparent flex justify-center h-auto shrink-0 snap-center md:w-full"
 										/>
@@ -171,7 +166,6 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 								</Carousel>
 							) : (
 								<Picture
-									client:load
 									src={points.img[0]}
 									wrapperClass="timelinepic max-w-full w-[95%] self-end md:self-auto md:w-[40vw] flex"
 									imgClasses="md:max-h-130 max-w-[100%] md:max-w-[43vw] w-full h-auto md:w-auto md:h-full"
@@ -210,7 +204,6 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 				</div>
 			</div>
 			<Picture
-				client:load
 				src={lang.pages.timeline.end.imglg
 					? lang.pages.timeline.end.imglg
 					: 'https://placehold.co/800x500/gray/white'}
@@ -227,79 +220,95 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 </Layout>
 
 <script>
-	let ticking = false;
+	const observeReveal = (query: string, threshold: number) => {
+		const els = document.querySelectorAll<HTMLElement>(query);
+		if (!els.length) return;
 
-	function updateScrollReveal(threshold: number, query: string) {
-		document.querySelectorAll(query).forEach((element) => {
-			const rect = element.getBoundingClientRect();
-			const windowHeight = window.innerHeight;
+		const margin = `-${threshold * 100}% 0px -${threshold * 100}% 0px`;
+		const io = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries) {
+					const el = e.target as HTMLElement;
+					const video =
+						el instanceof HTMLVideoElement
+							? el
+							: el.querySelector<HTMLVideoElement>('video');
+					let above = false;
 
-			if (rect.top > windowHeight * (1 - threshold)) {
-				element.classList.remove('seen');
-				element.classList.add('unseen');
-			} else if (rect.bottom < windowHeight * threshold) {
-				element.classList.remove('unseen');
-				element.classList.add('seen');
-			} else {
-				element.classList.remove('seen', 'unseen');
-			}
+					if (e.isIntersecting) {
+						el.classList.remove('seen', 'unseen');
+					} else {
+						above = e.boundingClientRect.top < (e.rootBounds?.top ?? 0);
+						el.classList.toggle('seen', above);
+						el.classList.toggle('unseen', !above);
+					}
 
-			const video = element instanceof HTMLVideoElement ? element : element.querySelector('video');
-			if (video) {
-				if (
-					element.classList.contains('seen') ||
-					(!element.classList.contains('unseen') && !element.classList.contains('seen'))
-				) {
-					if (video.paused) video.play().catch(() => {});
-				} else {
-					if (!video.paused) video.pause();
+					if (video) {
+						const shouldPlay = e.isIntersecting || above;
+						if (shouldPlay && video.paused) video.play().catch(() => {});
+						else if (!shouldPlay && !video.paused) video.pause();
+					}
 				}
+			},
+			{ rootMargin: margin, threshold: 0 }
+		);
+
+		els.forEach((el) => io.observe(el));
+	};
+
+	const timeline = document.querySelector<HTMLElement>('.timeline');
+	const progressBar = document.getElementById('timeline-progress');
+	let dotOffsets: { el: HTMLElement; offset: number }[] = [];
+
+	const computeDotOffsets = () => {
+		if (!timeline) return;
+		const tlTop = timeline.getBoundingClientRect().top + window.scrollY;
+		dotOffsets = Array.from(document.querySelectorAll<HTMLElement>('.timelinedot')).map(
+			(el) => {
+				const r = el.getBoundingClientRect();
+				return { el, offset: r.top + window.scrollY - tlTop };
 			}
-		});
-	}
+		);
+	};
 
-	function updateTimelineProgress() {
-		const timeline = document.querySelector('.timeline');
-		const progressBar = document.getElementById('timeline-progress');
-
+	let ticking = false;
+	const updateTimelineProgress = () => {
 		if (!timeline || !progressBar) return;
+		const rect = timeline.getBoundingClientRect();
+		const clamped = Math.max(0, Math.min(window.innerHeight * 0.5 - rect.top, rect.height));
+		progressBar.style.height = `${clamped}px`;
 
-		const timelineRect = timeline.getBoundingClientRect();
-		const viewportMiddle = window.innerHeight * 0.5; // 50vh mark
+		for (const { el, offset } of dotOffsets) {
+			const lit = offset < clamped;
+			el.classList.toggle('text-highlight', lit);
+			el.classList.toggle('text-secondary', !lit);
+		}
+	};
 
-		const progressHeight = viewportMiddle - timelineRect.top;
-		const clampedHeight = Math.max(0, Math.min(progressHeight, timelineRect.height));
-
-		progressBar.style.height = `${clampedHeight}px`;
-
-		// Update icon colors based on progress
-		const icons = document.querySelectorAll('.timelinedot');
-		icons.forEach((icon) => {
-			const iconRect = icon.getBoundingClientRect();
-			const iconTop = iconRect.top - timelineRect.top;
-
-			if (iconTop < clampedHeight) {
-				icon.classList.remove('text-secondary');
-				icon.classList.add('text-highlight');
-			} else {
-				icon.classList.add('text-secondary');
-				icon.classList.remove('text-highlight');
-			}
-		});
-	}
-
-	window.addEventListener('scroll', () => {
-		if (!ticking) {
+	window.addEventListener(
+		'scroll',
+		() => {
+			if (ticking) return;
+			ticking = true;
 			requestAnimationFrame(() => {
-				updateScrollReveal(0.2, '.scroll-reveal');
-				updateScrollReveal(0, '.timeline li');
 				updateTimelineProgress();
 				ticking = false;
 			});
-			ticking = true;
-		}
+		},
+		{ passive: true }
+	);
+
+	let resizeTimer: ReturnType<typeof setTimeout> | null = null;
+	window.addEventListener('resize', () => {
+		if (resizeTimer) clearTimeout(resizeTimer);
+		resizeTimer = setTimeout(() => {
+			computeDotOffsets();
+			updateTimelineProgress();
+		}, 100);
 	});
-	updateScrollReveal(0.2, '.scroll-reveal');
-	updateScrollReveal(0.05, '.timeline li');
+
+	observeReveal('.scroll-reveal', 0.2);
+	observeReveal('.timeline li', 0.05);
+	computeDotOffsets();
 	updateTimelineProgress();
 </script>

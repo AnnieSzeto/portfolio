@@ -110,16 +110,16 @@
 			"start": {
 				"title": "起點: 香港",
 				"imgs": [
-					{ "url": "/images/timeline/hk1-lg.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk2-sm.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk3-sm.JPG", "aspect": 1.66 },
-					{ "url": "/images/timeline/hk4-sm.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk9-md.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk5-sm.JPG", "aspect": 1.6 },
-					{ "url": "/images/timeline/hk6-sm.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk10-md.JPG", "aspect": 1.33 },
-					{ "url": "/images/timeline/hk7-sm.JPG", "aspect": 0.75 },
-					{ "url": "/images/timeline/hk8-md.JPG", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk1-lg.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk2-sm.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk3-sm.jpg", "aspect": 1.66 },
+					{ "url": "/images/timeline/hk4-sm.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk9-md.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk5-sm.jpg", "aspect": 1.6 },
+					{ "url": "/images/timeline/hk6-sm.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk10-md.jpg", "aspect": 1.33 },
+					{ "url": "/images/timeline/hk7-sm.jpg", "aspect": 0.75 },
+					{ "url": "/images/timeline/hk8-md.jpg", "aspect": 1.33 },
 					{ "url": "/images/timeline/hk11-md.jpg", "aspect": 1.33 },
 					{ "url": "/images/timeline/hk12-sm.jpg", "aspect": 0.75 }
 				]
@@ -133,7 +133,7 @@
 						"集中喺數學同理科嗰邊——A-Level 揀咗數學、進階數學、物理、化學——大概都係嗰陣覺得讀工程係好順理成章嘅下一步。",
 						"IGCSE 都有揀 Fine Arts——藝術同設計一直都係我長期嘅興趣，課堂以外都繼續玩，最近主要係搞下數位藝術。"
 					],
-					"img": ["/images/timeline/harrow-4.JPG", "/images/timeline/harrow-3.JPG"]
+					"img": ["/images/timeline/harrow-4.jpg", "/images/timeline/harrow-3.jpg"]
 				},
 				{ "title": "倫敦", "subtitle": "英國" },
 				{
@@ -204,7 +204,7 @@
 					"title": "以一級榮譽畢業，攞到生物工程 MEng 學位",
 					"subtitle": "生物醫學工程：計算方向",
 					"date": "2024 年秋",
-					"img": ["/images/timeline/grad-2.JPG"]
+					"img": ["/images/timeline/grad-2.jpg"]
 				},
 				{ "title": "曼徹斯特", "subtitle": "英國" },
 				{
@@ -249,7 +249,7 @@
 					"text": [
 						"同另外兩位同事一齊做咗一個響應式實時儀表板，展示嚟自世界各地嘅黑色星期五購物活動。"
 					],
-					"video": ["/bf-data-stream.mp4"],
+					"video": ["/bf-data-stream.webm", "/bf-data-stream.mp4"],
 					"skills": ["實時數據流", "數據可視化", "響應式設計"],
 					"progs": ["html", "css", "ts", "react"]
 				},
