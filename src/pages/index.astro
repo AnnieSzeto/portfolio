@@ -81,6 +81,8 @@ const pointsInTime: TimelinePoints[] = lang.pages.timeline.pts;
 							wrapperClass="hkpics h-full"
 							imgClasses="w-auto h-full object-cover"
 							style={`--offset: ${pic.offset}; --total-width: ${totalWidth}`}
+							loading="eager"
+							decoding="async"
 						/>
 					))
 				}
