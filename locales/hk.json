@@ -97,6 +97,7 @@
 			},
 			"proxglow": {
 				"sources": [
+          { "text": "睇 Codepen", "link": "https://codepen.io/AnnieSzeto/pen/gbLrQZr" },
 					{
 						"text": "靈感嚟自：jh3y 嘅 proximity glow",
 						"link": "https://codepen.io/jh3y/pen/QWYPaax"
