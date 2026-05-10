@@ -28,7 +28,7 @@
 	"home": {
 		"title": "欢迎 :)",
 		"name": "Annie Szeto",
-		"status": "Graduate Software Engineer @ THG Ingenuity",
+		"status": "Software Engineer @ THG Ingenuity",
 		"content": ["这是我的兴趣网页，用来收藏我过去做过的东西。", "随便看看吧！"],
 		"info": [
 			{ "icon": "globe", "text": "目前在英国曼彻斯特" },
