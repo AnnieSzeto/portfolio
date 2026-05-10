@@ -55,11 +55,8 @@ gcloud run deploy portfolio \
 
 
 ## Notes for myself
-
 - Interactive Form Component
 - Dynamic List with Filtering
-- Modal Dialog Box
-- Image Carousel
 - Tabbed Navigation
 - Accordion Component
 - Notification Toasts
@@ -67,18 +64,13 @@ gcloud run deploy portfolio \
 - User Profile Card
 - Search Bar with Suggestions
 ### og
-- css game?
 - want to try my own on a iframe injection that is injecting sth i did before
 - gmaps demonstration like with the flatsharing
-- carousel esque thing with the intersection observer
-- infinite scrolling css logo thing -see the link ilina sent b4
 - n8n? try get a chat bot or sth?
-- insert old projects like wordle
 - should showcase backend capabilities like bookstore proj
 - do sth with data strream
 
 ### formatting
-- fade in and out when scrolling
 - the bg image where it scrolls slower
 - and need image/video with text clipping zoom, see	https://www.youtube.com/watch?v=hhnzPijhHio
 - look into csrf and cors (alongside csp)
