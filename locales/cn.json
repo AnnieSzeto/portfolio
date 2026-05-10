@@ -51,7 +51,7 @@
 					{
 						"icon": "github",
 						"text": "Github",
-						"link": "https://github.com/AnnieSzeto/portfolio/tree/main/src/components/wordle"
+						"link": "https://github.com/AnnieSzeto/mini-wordle"
 					}
 				]
 			},
@@ -73,7 +73,7 @@
 					{
 						"icon": "github",
 						"text": "Github",
-						"link": "https://github.com/AnnieSzeto/portfolio/tree/main/src/components/connectfour"
+						"link": "https://github.com/AnnieSzeto/connect4"
 					}
 				],
 				"description": [
