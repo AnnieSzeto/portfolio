@@ -234,6 +234,7 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
 	const bloxorzContainer = document.querySelector('.bloxorz');
 	if (bloxorzContainer) {
 		bloxorzContainer.addEventListener('keydown', (e: Event) => {
+			e.preventDefault();
 			const keyboardEvent = e as KeyboardEvent;
 
 			const direction = keyMap[keyboardEvent.key];
