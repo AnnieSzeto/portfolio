@@ -233,43 +233,38 @@ const { row: endRow, col: endCol } = getCoord(grid, 3);
 
 	const bloxorzContainer = document.querySelector('.bloxorz');
 	if (bloxorzContainer) {
-		bloxorzContainer.addEventListener('keydown', (e: Event) => {
-			const keyboardEvent = e as KeyboardEvent;
+		const toggleArrows = (direction: string, active: boolean) =>
+			bloxorzContainer
+				.querySelectorAll<HTMLLabelElement>(`label[data-dir="${direction}"]`)
+				.forEach((label) => label.classList.toggle('activated', active));
 
-			const direction = keyMap[keyboardEvent.key];
+		bloxorzContainer.addEventListener('keydown', (e: Event) => {
+			const direction = keyMap[(e as KeyboardEvent).key];
+			if (!direction) return;
+			e.preventDefault(); // stop arrow keys from scrolling
+
 			const checkedInput = document.querySelector<HTMLInputElement>(
 				'input[name="position"]:checked'
 			);
-			if (!direction || !checkedInput) return;
+			if (!checkedInput) return;
 
 			const targetLabel = document.querySelector<HTMLLabelElement>(
 				`.arrows[data-from="${checkedInput.id}"] label[data-dir="${direction}"]`
 			);
-			const dirLabels = bloxorzContainer.querySelectorAll<HTMLLabelElement>(
-				`label[data-dir="${direction}"]`
-			);
-			if (!targetLabel || !dirLabels) return;
+			if (!targetLabel) return;
 
-			dirLabels?.forEach((label) => label.classList.add('activated'));
+			toggleArrows(direction, true);
+
 			const targetInputId = targetLabel.getAttribute('for');
-			if (targetInputId) {
-				const targetInput = document.getElementById(targetInputId) as HTMLInputElement;
-				if (targetInput && !targetInput.disabled) {
-					e.preventDefault();
-					targetInput.click();
-				}
+			const targetInput = targetInputId ? document.getElementById(targetInputId) : null;
+			if (targetInput instanceof HTMLInputElement && !targetInput.disabled) {
+				targetInput.click();
 			}
 		});
 
 		bloxorzContainer.addEventListener('keyup', (e: Event) => {
-			const keyboardEvent = e as KeyboardEvent;
-			const direction = keyMap[keyboardEvent.key];
-			if (!direction) return;
-			const dirLabels = bloxorzContainer.querySelectorAll<HTMLLabelElement>(
-				`label[data-dir="${direction}"]`
-			);
-			if (!dirLabels) return;
-			dirLabels?.forEach((label) => label.classList.remove('activated'));
+			const direction = keyMap[(e as KeyboardEvent).key];
+			if (direction) toggleArrows(direction, false);
 		});
 	}
 </script>

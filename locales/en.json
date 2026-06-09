@@ -60,7 +60,8 @@
 			},
 			"bloxorz": {
 				"description": [
-					"Only JS used is to allow for keyboard event listeners if you have one (e.g. for desktop), otherwise pure CSS only.",
+					"I've always wanted to try my hand at a CSS-only game after seeing the mind-blowing creations CSS masters have shared online. What better challenge than Bloxorz — a puzzle game I've been fond of since childhood?",
+					"The only JS used is to allow for keyboard event listeners if you have one (e.g. for desktop), otherwise pure CSS only.",
 					"How to play: try to get the cuboid into the the hole with the green dot by rolling it around with the arrow keys! You can use your keyboard arrow keys if you have one with you."
 				],
 				"sources": [
@@ -100,7 +101,7 @@
 			},
 			"proxglow": {
 				"sources": [
-          { "text": "View on Codepen", "link": "https://codepen.io/AnnieSzeto/pen/gbLrQZr" },
+					{ "text": "View on Codepen", "link": "https://codepen.io/AnnieSzeto/pen/gbLrQZr" },
 					{
 						"text": "Inspiration: jh3y's proximity glow",
 						"link": "https://codepen.io/jh3y/pen/QWYPaax"

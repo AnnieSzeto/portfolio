@@ -26,7 +26,10 @@ const LanguageSettingsModal: React.FC<LanguageSettingsModalProps> = ({ data }) =
 			{i18n(() => lang.modal.languagemodal.language)}
 			<fieldset className="flex items-center gap-10">
 				{languages.map((option) => (
-					<label className="radio-lang flex cursor-pointer flex-col items-center gap-2">
+					<label
+						key={option.code}
+						className="radio-lang flex cursor-pointer flex-col items-center gap-2"
+					>
 						<div className="flex items-center justify-center">
 							<input
 								style={
