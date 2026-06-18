@@ -1,6 +1,7 @@
 ---
 import Bloxorz from '@components/bloxorz/Bloxorz.astro';
 import ConnectFourUI from '@components/connectfour/connectfourUI';
+import SpaceInvaders from '@components/spaceinvaders/SpaceInvaders.astro';
 import Wordle from '@components/wordle/Wordle';
 import Sauce from '@elements/Sauce.astro';
 import Layout from '@layout/Layout.astro';
@@ -29,12 +30,21 @@ const { i18n, lang } = Astro.locals;
 	</section>
 
 	<section class="project-card">
-		<Wordle i18n={i18n} lang={lang} client:load />
+		<SpaceInvaders>
+			<div class="px-5">
+				because this is a rite of passage all compsci students go through... i can't be considered a
+				software engineer without making one myself can i?
+			</div>
+		</SpaceInvaders>
+	</section>
+
+	<section class="project-card">
+		<Wordle i18n={i18n} lang={lang} client:visible />
 		<Sauce method={lang.pages.miniprojects.view} sources={lang.pages.miniprojects.wordle.sources} />
 	</section>
 
 	<section class="project-card">
-		<ConnectFourUI i18n={i18n} lang={lang} client:load>
+		<ConnectFourUI i18n={i18n} lang={lang} client:visible>
 			<div class="my-8 flex flex-col gap-3 px-5 text-justify text-base">
 				{lang.pages.miniprojects.connectfour.description.map((p: string) => <p>{i18n(() => p)}</p>)}
 			</div>

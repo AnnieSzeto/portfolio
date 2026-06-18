@@ -5,9 +5,10 @@ import { useI18n } from 'src/hooks/usei18n.ts';
 import { score } from '@stores/connectfour.ts';
 import Icon from '@utils/Icon.tsx';
 import Checkbox from '@elements/Checkbox.tsx';
+import { GameOver } from '@components/gameTypes.ts';
 
 import { Board, GameConfig, Counter, Player } from './core.ts';
-import { GameOver, InvalidMoveException } from './errors.ts';
+import { InvalidMoveException } from './errors.ts';
 import { ConnectFourBot } from './minimax.ts';
 import './connectfour.css';
 

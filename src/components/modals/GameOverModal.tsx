@@ -1,5 +1,4 @@
 // import { sanitizeHtml } from "@utils/index";
-
 import { GameOver } from '@components/gameTypes';
 
 interface GameOverModalProps {
@@ -18,7 +17,11 @@ const GameOverModal: React.FC<GameOverModalProps> = ({ data }) => {
 			aria-modal={true}
 		>
 			<h2 className="sticky top-0 z-1 pt-4 text-lg font-bold uppercase">
-				{data.type === GameOver.WIN ? 'Congratulations! :D' : 'Game Over! :('}
+				{data.type === GameOver.WIN
+					? 'Congratulations! :D'
+					: data.type === GameOver.LOSE
+						? 'Game Over! :('
+						: 'Game Over'}
 			</h2>
 			{data.message}
 		</div>

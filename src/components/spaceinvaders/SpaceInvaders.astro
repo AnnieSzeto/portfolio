@@ -1,0 +1,67 @@
+---
+import './spaceinvaders.css';
+import './spaceinvaders.ts';
+---
+
+<div
+	id="spaceinv"
+	class="spaceinv bg-main-opaque relative flex flex-col items-center justify-center overflow-hidden rounded-lg px-2 py-8 outline-none"
+	tabindex="0"
+>
+	<h2 class="flex items-center justify-center gap-2 text-4xl font-bold">Space Invaders</h2>
+	<slot />
+	<canvas
+		id="spaceinv-canvas"
+		class="aspect-5/4 w-full border-2"
+		style="image-rendering: pixelated;"></canvas>
+
+	<img id="spaceinv-player" class="hidden" src="images/sample-sprite.png" />
+
+	<img id="spaceinv-layer1" class="hidden" src="images/bgsample2.png" />
+	<img id="spaceinv-layer2" class="hidden" src="images/bgsample1.png" />
+	<img id="spaceinv-layer3" class="hidden" src="images/bgsample.png" />
+
+	<img id="spaceinv-heart" class="hidden" src="images/heart.png" />
+</div>
+
+<script>
+	import { score } from '@stores/spaceinvaders';
+	import { GameOver } from '@components/gameTypes';
+	import { SpaceInvaders } from './spaceinvaders';
+
+	window.addEventListener('load', () => {
+		const sectionwrapper = document.getElementById('spaceinv');
+		const canvas = document.getElementById('spaceinv-canvas') as HTMLCanvasElement;
+		const ctx = canvas.getContext('2d');
+		const highscore = Number(score.get().highscore);
+		if (!ctx || !sectionwrapper) return; // exit if no context
+
+		canvas.width = 500;
+		canvas.height = 400;
+
+		const game = new SpaceInvaders(canvas.width, canvas.height, sectionwrapper, highscore);
+		let lastTime = 0;
+
+		const animate = (timeStamp: number) => {
+			const deltaTime = timeStamp - lastTime;
+			lastTime = timeStamp;
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+			game.update(deltaTime);
+			game.draw(ctx);
+			if (!game.gameOver) requestAnimationFrame(animate);
+			else {
+				if (game.score > highscore) {
+					score.setKey('highscore', String(game.score));
+				}
+
+				window.components.modal.open('gameover', {
+					type: GameOver.OTHER,
+					message: `Score: ${game.score}   —  \n Best: ${Math.max(game.score, highscore)}`
+				});
+			}
+		};
+		animate(0);
+
+		console.log('loaded');
+	});
+</script>

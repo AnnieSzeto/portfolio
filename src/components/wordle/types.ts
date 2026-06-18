@@ -1,4 +1,5 @@
-import type { RefObject } from "react";
+import type { RefObject } from 'react';
+import type { GameOver } from '@components/gameTypes';
 
 export enum wordleGrade {
 	CORRECT = 2,
@@ -36,11 +37,6 @@ export type wordleLetters =
 	| 'y'
 	| 'z';
 
-export enum GameOver {
-	WIN = 'win',
-	LOSE = 'lose'
-}
-
 export const wordleColours = {
 	[wordleGrade.CORRECT]: 'bg-success',
 	[wordleGrade.CLOSE]: 'bg-warning',
@@ -63,7 +59,6 @@ export interface WordleBoxProps {
 	index: number;
 	grade: wordleGrade;
 }
-
 
 export interface WordleKeyboardProps {
 	i18n: (callback: () => string, ...params: any[]) => string;
