@@ -4,9 +4,11 @@ import { useStore } from '@nanostores/react';
 import { useI18n } from 'src/hooks/usei18n';
 import Icon from '@utils/Icon';
 import { wordle, resetWordOfTheDay, focusOnInput } from '@stores/wordle';
+import type { GameOver } from '@components/gameTypes';
+
 import WordleLine from './WordleLine';
 import WordleKeyboard from './WordleKeyboard';
-import type { GameOver, WordleProps, wordleRows } from './types';
+import type { WordleProps, wordleRows } from './types';
 import './wordle.css';
 
 const WordleNotification: React.FC = () => {

@@ -11,8 +11,3 @@ export class TimeoutError extends Error {
 		this.name = 'TimeoutError';
 	}
 }
-
-export enum GameOver {
-	WIN = 'win',
-	LOSE = 'lose'
-}

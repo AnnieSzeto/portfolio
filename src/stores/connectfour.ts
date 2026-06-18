@@ -5,4 +5,4 @@ const initialScore = {
 	bot: '0'
 };
 
-export const score = persistentMap('wordle:', initialScore);
+export const score = persistentMap('connectfour:', initialScore);

@@ -5,12 +5,8 @@ import {
 	InvalidWordLengthError,
 	WordNotFoundError
 } from '@components/wordle/errors';
-import {
-	GameOver,
-	wordleGrade,
-	type SubmitGuessResult,
-	type wordleRows
-} from '@components/wordle/types';
+import { GameOver } from '@components/gameTypes';
+import { wordleGrade, type SubmitGuessResult, type wordleRows } from '@components/wordle/types';
 
 import raw from './words_alpha.txt?raw';
 

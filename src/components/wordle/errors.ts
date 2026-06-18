@@ -1,4 +1,4 @@
-import { GameOver } from './types';
+import { GameOver } from '@components/gameTypes';
 
 export class InvalidWordLengthError extends Error {
 	constructor(public readonly length: number) {

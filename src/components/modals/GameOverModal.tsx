@@ -1,5 +1,6 @@
 // import { sanitizeHtml } from "@utils/index";
-import { GameOver } from '@components/wordle/types';
+
+import { GameOver } from '@components/gameTypes';
 
 interface GameOverModalProps {
 	data: {
